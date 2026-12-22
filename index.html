@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AKA Logistics Korba | Operations Desk</title>
+<style>
+:root{--navy:#10243a;--blue:#1769aa;--bg:#f3f6fa;--line:#e3e9f0;--ink:#1d2b3a;--muted:#6b7b8c;--white:#fff;--red:#c0392b}
+*{box-sizing:border-box}body{margin:0;font:15px/1.5 Inter,Segoe UI,Arial,sans-serif;background:var(--bg);color:var(--ink)}
+header{background:linear-gradient(120deg,#10243a,#174c72);color:white;padding:22px 28px;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.brand{font-size:22px;font-weight:750;letter-spacing:.3px}.sub{color:#c5d8e8;font-size:13px}.wrap{max-width:1200px;margin:24px auto;padding:0 18px}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:18px}.toolbar input{flex:1;min-width:210px}
+input,select,textarea{width:100%;padding:11px 12px;border:1px solid #ccd6e0;border-radius:8px;background:#fff;font:inherit;color:inherit}textarea{min-height:80px;resize:vertical}
+button{border:0;border-radius:8px;padding:10px 14px;background:var(--blue);color:#fff;font-weight:650;cursor:pointer}button:hover{filter:brightness(.94)}button.secondary{background:#e8eef4;color:#263c50}button.danger{background:#fff0ee;color:var(--red)}
+.layout{display:grid;grid-template-columns:220px 1fr;gap:18px}.side,.panel,.stat{background:white;border:1px solid var(--line);border-radius:12px}
+.side{padding:10px;height:max-content}.nav{display:block;width:100%;text-align:left;margin:3px 0;background:transparent;color:#33485d}.nav.active{background:#eaf3fb;color:#12578f}
+main{min-width:0}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:16px}.stat{padding:15px}.stat small{color:var(--muted)}.stat strong{display:block;font-size:25px;margin-top:4px}
+.panel{padding:18px}.panelhead{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px}h2{font-size:19px;margin:0}table{width:100%;border-collapse:collapse;min-width:620px}th,td{text-align:left;padding:12px 10px;border-bottom:1px solid var(--line);vertical-align:top}th{font-size:12px;text-transform:uppercase;letter-spacing:.5px;color:var(--muted);background:#f8fafc}
+.tablewrap{overflow:auto}.empty{text-align:center;color:var(--muted);padding:30px}.actions{display:flex;gap:6px}.actions button{padding:6px 9px;font-size:12px}
+.modal{display:none;position:fixed;inset:0;background:#0b1b2bcc;z-index:5;align-items:center;justify-content:center;padding:16px}.modal.show{display:flex}.dialog{background:#fff;border-radius:14px;width:min(560px,100%);padding:20px;max-height:90vh;overflow:auto}.fields{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:15px 0}.field.full{grid-column:1/-1}.field label{display:block;font-size:13px;font-weight:650;margin-bottom:5px}.foot{display:flex;justify-content:flex-end;gap:8px}.hint{color:var(--muted);font-size:12px;margin-top:16px}
+@media(max-width:760px){.layout{grid-template-columns:1fr}.side{display:flex;overflow:auto;gap:4px}.nav{white-space:nowrap;width:auto}.stats{grid-template-columns:repeat(2,1fr)}.fields{grid-template-columns:1fr}.field.full{grid-column:auto}}
+</style>
+</head>
+<body>
+<header><div><div class="brand">AKA LOGISTICS, KORBA</div><div class="sub">Operations & Data Management Desk</div></div><div class="sub" id="today"></div></header>
+<div class="wrap">
+<div class="toolbar"><input id="search" placeholder="Search records in this section..." aria-label="Search records"><button class="secondary" id="exportBtn">Export CSV</button><button id="addBtn">+ Add Record</button></div>
+<div class="layout"><aside class="side" id="nav"></aside><main><section class="stats"><div class="stat"><small>Total Records</small><strong id="total">0</strong></div><div class="stat"><small>AMM Reports</small><strong id="amm">0</strong></div><div class="stat"><small>Follow-ups</small><strong id="follow">0</strong></div><div class="stat"><small>Backlog</small><strong id="backlog">0</strong></div></section>
+<section class="panel"><div class="panelhead"><h2 id="sectionTitle">AMM Reports</h2><span class="sub" id="count"></span></div><div class="tablewrap"><table><thead id="thead"></thead><tbody id="tbody"></tbody></table></div></section>
+<p class="hint">Starter version: records are saved in this browser on this device. For shared access across multiple devices/users, connect a cloud database such as Supabase before entering confidential business data.</p>
+</main></div></div>
+<div class="modal" id="modal"><div class="dialog"><div class="panelhead"><h2 id="formTitle">Add record</h2><button class="secondary" id="closeBtn">Close</button></div><form id="recordForm"><div class="fields" id="fields"></div><div class="foot"><button type="button" class="secondary" id="cancelBtn">Cancel</button><button type="submit">Save record</button></div></form></div></div>
+<script>
+const sections={
+"AMM Reports":["Date","Report No.","Vehicle/Trip","Party","Amount","Status","Remarks"],
+"Source Data":["Date","Source","Reference No.","Vehicle/Trip","Quantity","Rate","Remarks"],
+"Daily Work":["Date","Work Details","Assigned To","Priority","Status","Remarks"],
+"Follow-up":["Date","Party/Contact","Subject","Next Follow-up","Assigned To","Status","Remarks"],
+"Notices":["Date","Notice Type","Reference No.","Due Date","Status","Remarks"],
+"Backlog":["Date","Pending Work","Department","Priority","Target Date","Status","Remarks"],
+"Billing":["Date","Invoice No.","Party","Amount","Due Date","Payment Status","Remarks"]
+};
+let active=Object.keys(sections)[0], data=JSON.parse(localStorage.getItem("akaLogisticsData")||"{}"), editId=null;
+Object.keys(sections).forEach(k=>data[k]??=[]);
+const $=id=>document.getElementById(id);
+function save(){localStorage.setItem("akaLogisticsData",JSON.stringify(data));renderStats()}
+function renderNav(){$("nav").innerHTML=Object.keys(sections).map(s=>'<button class="nav '+(s===active?'active':'')+'" data-s="'+s.replace(/"/g,'&quot;')+'">'+s+'</button>').join("");$("nav").querySelectorAll("button").forEach(b=>b.onclick=()=>{active=b.dataset.s;$("search").value="";render()})}
+function renderStats(){$("total").textContent=Object.values(data).reduce((n,a)=>n+a.length,0);$("amm").textContent=data["AMM Reports"].length;$("follow").textContent=data["Follow-up"].length;$("backlog").textContent=data.Backlog.length}
+function render(){renderNav();$("sectionTitle").textContent=active;$("count").textContent=data[active].length+" records";const cols=sections[active];$("thead").innerHTML="<tr>"+cols.map(c=>"<th>"+c+"</th>").join("")+"<th>Actions</th></tr>";let q=$("search").value.toLowerCase();let rows=data[active].filter(r=>cols.some(c=>(r[c]||"").toLowerCase().includes(q)));$("tbody").innerHTML=rows.length?rows.map(r=>"<tr>"+cols.map(c=>"<td>"+esc(r[c]||"")+"</td>").join("")+'<td><div class="actions"><button class="secondary" data-edit="'+r.id+'">Edit</button><button class="danger" data-del="'+r.id+'">Delete</button></div></td></tr>').join(""):'<tr><td class="empty" colspan="'+(cols.length+1)+'">No records found. Click “Add Record” to begin.</td></tr>';document.querySelectorAll("[data-edit]").forEach(b=>b.onclick=()=>openForm(b.dataset.edit));document.querySelectorAll("[data-del]").forEach(b=>b.onclick=()=>removeRecord(b.dataset.del));renderStats()}
+function esc(v){return String(v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function openForm(id){editId=id||null;let rec=id?data[active].find(x=>x.id===id):{};$("formTitle").textContent=id?"Edit record":"Add "+active+" record";$("fields").innerHTML=sections[active].map((c,i)=>'<div class="field '+(c==="Remarks"||c==="Work Details"||c==="Pending Work"?"full":"")+'"><label>'+c+'</label><input name="'+esc(c)+'" value="'+esc(rec?.[c]||"")+'" '+(c.includes("Date")||c==="Due Date"||c==="Target Date"||c==="Next Follow-up"?"type=date":'')+'></div>').join("");$("modal").classList.add("show")}
+function closeForm(){$("modal").classList.remove("show");editId=null}
+function removeRecord(id){if(confirm("Delete this record permanently from this browser?")){data[active]=data[active].filter(r=>r.id!==id);save();render()}}
+$("recordForm").onsubmit=e=>{e.preventDefault();let obj=Object.fromEntries(new FormData(e.target));if(editId){let i=data[active].findIndex(r=>r.id===editId);data[active][i]={...data[active][i],...obj}}else data[active].push({id:crypto.randomUUID(),...obj});save();closeForm();render()};
+$("addBtn").onclick=()=>openForm();$("closeBtn").onclick=closeForm;$("cancelBtn").onclick=closeForm;$("search").oninput=render;
+$("exportBtn").onclick=()=>{let cols=sections[active],lines=[cols,...data[active].map(r=>cols.map(c=>r[c]||""))].map(row=>row.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(","));let blob=new Blob(["\ufeff"+lines.join("\r\n")],{type:"text/csv;charset=utf-8"}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download=active.toLowerCase().replace(/\s+/g,"-")+".csv";a.click();URL.revokeObjectURL(url)};
+$("today").textContent=new Date().toLocaleDateString("en-IN",{weekday:"short",day:"2-digit",month:"short",year:"numeric"});render();
+</script></body></html>
