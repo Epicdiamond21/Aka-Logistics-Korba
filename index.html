@@ -122,7 +122,7 @@ tbody tr:hover{background:#f6f8ff}
 </style>
 </head>
 <body>
-<header><div><div class="brand">AKA LOGISTICS, KORBA</div><div class="sub">Operations & Data Management Desk</div></div><div><div class="status" id="topStatus">Secure Cloud Data</div><button id="logout" class="secondary" style="display:none">Logout</button></div></header>
+<header><div><div class="brand">AKA LOGISTICS, KORBA</div><div class="sub">Operations & Data Management Desk</div></div><div><div class="status" id="topStatus">Secure Cloud Data</div><button id="adminBtn" class="secondary" style="display:none">Admin: Reset Password</button><button id="logout" class="secondary" style="display:none">Logout</button></div></header>
 <section class="auth" id="authBox"><h2>Employee Login</h2><p>Enter your username and password. New employees should register first.</p>
 <label>Username</label><input id="username" type="text" autocomplete="username" placeholder="e.g. rahul, shyam or bunty" maxlength="24">
 <label>Password</label><div class="password-wrap"><input id="password" type="password" autocomplete="current-password" placeholder="At least 8 characters"><button type="button" id="togglePassword" class="secondary password-toggle" aria-label="Show password">Show</button></div>
@@ -133,6 +133,7 @@ tbody tr:hover{background:#f6f8ff}
 <div class="layout"><aside class="side" id="nav"></aside><main><section class="stats"><div class="stat"><small>Total Records</small><strong id="total">0</strong></div><div class="stat"><small>Road MIS</small><strong id="road">0</strong></div><div class="stat"><small>Rail MIS</small><strong id="rail">0</strong></div><div class="stat"><small>Follow-ups</small><strong id="follow">0</strong></div></section>
 <section class="panel"><div class="panelhead"><h2 id="sectionTitle">Road MIS</h2><span class="sub" id="count"></span></div><div class="tablewrap"><table><thead id="thead"></thead><tbody id="tbody"></tbody></table></div></section>
 <p class="hint">Cloud sync enabled. Records are stored in your Supabase project and available after login from other devices.</p></main></div></div>
+<div class="modal" id="adminModal"><div class="dialog"><div class="panelhead"><h2>Admin Password Reset</h2><button type="button" class="secondary" id="adminClose">Close</button></div><p class="hint">Reset an employee password. Share the temporary password with that employee privately.</p><label>Employee username</label><input id="resetUsername" placeholder="e.g. rahul" maxlength="24"><label>New temporary password</label><input id="resetPassword" type="password" placeholder="At least 8 characters" minlength="8"><div class="foot" style="margin-top:16px"><button type="button" id="resetSubmit">Reset Password</button></div><p id="resetMsg" role="status"></p></div></div>
 <div class="modal" id="modal"><div class="dialog"><div class="panelhead"><h2 id="formTitle">Add record</h2><button class="secondary" id="closeBtn">Close</button></div><form id="recordForm"><div class="fields" id="fields"></div><div class="foot"><button type="button" class="secondary" id="cancelBtn">Cancel</button><button type="submit" id="saveBtn">Save record</button></div></form></div></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
@@ -146,7 +147,7 @@ function esc(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&l
 function msg(t){$("authMsg").textContent=t}
 async function loadRecords(){const {data:rows,error}=await db.from("aka_records").select("*").order("created_at",{ascending:false});if(error)throw error;data={};Object.keys(sections).forEach(s=>data[s]=[]);rows.forEach(r=>{if(data[r.section])data[r.section].push({id:r.id,...r.data})});render()}
 $("togglePassword").onclick=()=>{const p=$("password"),b=$("togglePassword");const show=p.type==="password";p.type=show?"text":"password";b.textContent=show?"Hide":"Show";b.setAttribute("aria-label",show?"Hide password":"Show password")};
-async function checkSession(){const {data:{session}}=await db.auth.getSession();if(session){$("authBox").style.display="none";$("app").style.display="block";$("logout").style.display="inline-block";$("topStatus").textContent="Logged in • Cloud database";try{await loadRecords()}catch(e){alert("Database load error: "+e.message)}}else{$("authBox").style.display="block";$("app").style.display="none";$("logout").style.display="none";$("topStatus").textContent="Secure Cloud Data"}}
+async function checkSession(){const {data:{session}}=await db.auth.getSession();if(session){$("authBox").style.display="none";$("app").style.display="block";$("logout").style.display="inline-block";$("adminBtn").style.display=session.user.app_metadata?.role==="admin"?"inline-block":"none";$("topStatus").textContent="Logged in • Cloud database";try{await loadRecords()}catch(e){alert("Database load error: "+e.message)}}else{$("authBox").style.display="block";$("app").style.display="none";$("logout").style.display="none";$("adminBtn").style.display="none";$("topStatus").textContent="Secure Cloud Data"}}
 const USER_EMAIL_DOMAIN="aka-logistics-korba.com";
 function usernameToEmail(){const u=$("username").value.trim().toLowerCase();if(!/^[a-z0-9._]{3,24}$/.test(u)){msg("Username must be 3-24 characters and contain only a-z, 0-9, dots or underscores.");return null}return u+"@"+USER_EMAIL_DOMAIN}
 $("loginBtn").onclick=async()=>{const email=usernameToEmail();if(!email)return;const password=$("password").value;if(!password){msg("Please enter your password.");return}msg("Logging in...");const {error}=await db.auth.signInWithPassword({email,password});msg(error?"Login failed. Please check your username and password.":"Login successful.");if(!error)await checkSession()};
@@ -159,7 +160,23 @@ function openForm(id){editId=id||null;const rec=id?(data[active]||[]).find(x=>x.
 function closeForm(){$("modal").classList.remove("show");editId=null}
 async function removeRecord(id){if(!confirm("Delete this record from the cloud database?"))return;const {error}=await db.from("aka_records").delete().eq("id",id);if(error){alert(error.message);return}await loadRecords()}
 $("recordForm").onsubmit=async e=>{e.preventDefault();const payload={section:active,data:Object.fromEntries(new FormData(e.target))};$("saveBtn").disabled=true;const result=editId?await db.from("aka_records").update({data:payload.data,updated_at:new Date().toISOString()}).eq("id",editId):await db.from("aka_records").insert(payload);$("saveBtn").disabled=false;if(result.error){alert(result.error.message);return}closeForm();await loadRecords()};
-$("addBtn").onclick=()=>openForm();$("closeBtn").onclick=closeForm;$("cancelBtn").onclick=closeForm;$("search").oninput=render;
+
+$("adminBtn").onclick=()=>{$("resetUsername").value="";$("resetPassword").value="";$("resetMsg").textContent="";$("adminModal").classList.add("show")};
+$("adminClose").onclick=()=> $("adminModal").classList.remove("show");
+$("resetSubmit").onclick=async()=>{
+ const username=$("resetUsername").value.trim().toLowerCase(),password=$("resetPassword").value;
+ if(!/^[a-z0-9._]{3,24}$/.test(username)){$("resetMsg").textContent="Enter a valid employee username.";return}
+ if(password.length<8){$("resetMsg").textContent="Temporary password must be at least 8 characters.";return}
+ $("resetSubmit").disabled=true;$("resetMsg").textContent="Resetting password...";
+ try{
+  const {data:{session}}=await db.auth.getSession();
+  const {data,error}=await db.functions.invoke("admin-reset-password",{body:{username,password},headers:{Authorization:"Bearer "+session.access_token}});
+  if(error)throw error;
+  $("resetMsg").textContent=data?.message||"Password reset successful.";
+ }catch(e){$("resetMsg").textContent="Reset failed: "+(e.message||"Please check Edge Function setup.");}
+ finally{$("resetSubmit").disabled=false}
+};
+\n$("addBtn").onclick=()=>openForm();$("closeBtn").onclick=closeForm;$("cancelBtn").onclick=closeForm;$("search").oninput=render;
 $("exportBtn").onclick=()=>{const cols=sections[active],lines=[cols,...(data[active]||[]).map(r=>cols.map(c=>r[c]||""))].map(row=>row.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(","));const blob=new Blob(["\ufeff"+lines.join("\r\n")],{type:"text/csv;charset=utf-8"}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download=active.toLowerCase().replace(/\s+/g,"-")+".csv";a.click();URL.revokeObjectURL(url)};
 db.auth.onAuthStateChange(()=>{setTimeout(checkSession,0)});checkSession();
 </script></body></html>
