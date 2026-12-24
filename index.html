@@ -50,6 +50,75 @@ table{min-width:680px}th{background:#f5f7fc;color:#65748c;font-size:11px;letter-
 @media(max-width:520px){header{padding:17px 16px}.wrap{margin:18px auto}.toolbar{display:grid;grid-template-columns:1fr 1fr}.toolbar input{grid-column:1/-1;min-width:0}.toolbar button{width:100%;padding:10px 8px;font-size:13px}.stats{gap:9px}.stat{padding:13px}.stat small{font-size:10px}.panel{padding:13px}.panelhead{align-items:flex-start}table{min-width:640px}.auth{margin:28px 14px}.auth .actions{flex-direction:column}.auth button{width:100%}.dialog{padding:17px}.fields{gap:10px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;scroll-behavior:auto!important}}
 
+
+/* Professional operations dashboard theme */
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap');
+:root{--ink:#15233b;--muted:#718096;--blue:#315efb;--line:#e6ebf3;--bg:#f4f7fc}
+html{scroll-behavior:smooth}
+body{font-family:'DM Sans',sans-serif;letter-spacing:-.12px;background:linear-gradient(180deg,#f2f6ff 0,#f7f9fc 340px,#f7f9fc 100%);color:var(--ink)}
+header{min-height:82px;padding:17px clamp(18px,4vw,58px);background:linear-gradient(112deg,#101d35 0%,#173b70 65%,#2859c9 100%);box-shadow:0 10px 34px #10274c24}
+.brand{font-family:'Manrope',sans-serif;font-size:23px;font-weight:800;letter-spacing:.7px}
+.sub{font-size:12px;letter-spacing:.25px}
+#topStatus{display:inline-flex;align-items:center;gap:7px;padding:6px 11px;border:1px solid #ffffff30;border-radius:30px;background:#ffffff12;font-size:11px;letter-spacing:.25px}
+#topStatus:before{content:'';width:7px;height:7px;border-radius:50%;background:#6ee7b7;box-shadow:0 0 0 3px #6ee7b722}
+#logout{margin-left:10px}
+.wrap{max-width:1480px;margin:30px auto;padding:0 clamp(14px,3.2vw,42px)}
+.welcome{position:relative;overflow:hidden;display:flex;align-items:center;justify-content:space-between;min-height:190px;padding:30px clamp(22px,4vw,44px);margin-bottom:24px;border-radius:22px;color:#fff;background:linear-gradient(112deg,#142846 0%,#1d477f 58%,#3769db 100%);box-shadow:0 18px 45px #173b7026}
+.welcome:before,.welcome:after{content:'';position:absolute;border:1px solid #ffffff18;border-radius:50%;pointer-events:none}
+.welcome:before{width:340px;height:340px;right:80px;top:-205px}
+.welcome:after{width:260px;height:260px;right:-70px;bottom:-190px}
+.welcome>div{position:relative;z-index:1}
+.welcome-kicker{display:inline-block;margin-bottom:10px;color:#bcd0ff;font-size:10px;font-weight:800;letter-spacing:2px}
+.welcome h1{margin:0;font-family:'Manrope',sans-serif;font-size:clamp(25px,3.5vw,39px);line-height:1.12;letter-spacing:-1.5px;font-weight:800}
+.welcome h1 em{font-style:normal;color:#a9c4ff}
+.welcome p{margin:12px 0 0;color:#d2def4;font-size:13px}
+.welcome-mark{display:flex;align-items:center;gap:12px;margin-right:4%;padding:17px 20px;border:1px solid #ffffff30;border-radius:16px;background:#ffffff10;backdrop-filter:blur(8px);transform:rotate(-4deg)}
+.welcome-mark span{font-family:'Manrope';font-size:34px;font-weight:800;letter-spacing:-2px}
+.welcome-mark small{font-size:9px;line-height:1.45;letter-spacing:1.6px;color:#d3e0ff;font-weight:700}
+.toolbar{gap:10px;margin-bottom:18px}
+.toolbar input{min-height:46px;padding-left:16px;border-radius:12px;background:#fff;box-shadow:0 5px 18px #1b35500a}
+.toolbar button{min-height:44px;padding:0 18px}
+#addBtn{background:linear-gradient(110deg,#315efb,#2349d8);box-shadow:0 7px 16px #315efb30}
+#exportBtn{border:1px solid #e0e7f2;background:#fff;color:#3c4d68}
+.layout{grid-template-columns:242px minmax(0,1fr);gap:20px}
+.side{padding:13px 11px;border:1px solid #e8edf5;border-radius:17px;background:#fff;box-shadow:0 8px 28px #19375b0a}
+.side:before{content:'WORKSPACE';display:block;padding:9px 13px 12px;color:#98a4b7;font-size:9px;font-weight:800;letter-spacing:1.8px}
+.nav{position:relative;display:flex;align-items:center;gap:11px;min-height:43px;padding:10px 13px;margin:3px 0;border-radius:10px;font-size:13px;font-weight:650;color:#65738a;transition:all .18s}
+.nav:before{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:7px;background:#f1f4f9;color:#71819a;font-size:13px}
+.nav[data-s="Road MIS"]:before{content:'↗'}
+.nav[data-s="Rail MIS"]:before{content:'▤'}
+.nav[data-s="Source Data"]:before{content:'◫'}
+.nav[data-s="Daily Work"]:before{content:'✓'}
+.nav[data-s="Follow-up"]:before{content:'◷'}
+.nav[data-s="Notices"]:before{content:'!'}
+.nav[data-s="Backlog"]:before{content:'≡'}
+.nav[data-s="Billing"]:before{content:'₹'}
+.nav:hover{background:#f5f7fc;color:#2549bb;transform:translateX(2px);box-shadow:none}
+.nav.active{background:linear-gradient(100deg,#edf2ff,#f5f7ff);color:#254bd7;box-shadow:inset 3px 0 #315efb}
+.nav.active:before{background:#dfe8ff;color:#315efb}
+.stats{gap:13px;margin-bottom:19px}
+.stat{position:relative;min-height:105px;padding:18px 19px;border:1px solid #e8edf5;border-radius:15px;background:#fff;box-shadow:0 7px 22px #1c35530a}
+.stat small{font-size:10px;letter-spacing:1px;color:#8793a6}
+.stat strong{margin-top:8px;font-family:'Manrope';font-size:30px;font-weight:800;color:#1b3157}
+.stat:after{width:68px;height:68px;right:-15px;top:-18px;background:#315efb08}
+.panel{padding:22px;border:1px solid #e7ecf4;border-radius:17px;background:#fff;box-shadow:0 9px 30px #1c35530a}
+.panelhead{margin-bottom:17px;padding-bottom:15px;border-bottom:1px solid #edf0f5}
+.panelhead h2{font-family:'Manrope';font-size:19px;font-weight:800;letter-spacing:-.6px}
+#count{color:#8491a5;font-size:11px}
+table{min-width:720px}
+th{padding:13px 12px;background:#f6f8fc;color:#7a879a;font-size:9px;letter-spacing:1px}
+td{padding:13px 12px;font-size:12px}
+tbody tr{transition:background .15s}
+tbody tr:hover{background:#f6f8ff}
+.actions button{font-size:11px}
+.empty{padding:40px 20px!important;color:#8b97a9;font-size:13px}
+.hint{margin-top:15px;border:1px solid #e1eaff;border-radius:12px;background:#f0f5ff;color:#637695;font-size:11px}
+.auth{border:1px solid #e6ebf3;border-radius:20px;box-shadow:0 24px 75px #19335d16}
+.auth h2{font-family:'Manrope';font-weight:800}
+.dialog{border:1px solid #e8edf5}
+@media(max-width:820px){.welcome{min-height:165px}.welcome-mark{margin-right:0}.layout{grid-template-columns:1fr}.side{display:flex;align-items:center;overflow-x:auto;padding:8px}.side:before{display:none}.nav{flex:0 0 auto;width:auto;margin:0}.nav.active{box-shadow:inset 0 -3px #315efb}}
+@media(max-width:560px){header{gap:10px}.brand{font-size:18px}.welcome{min-height:155px;padding:23px 20px;border-radius:17px}.welcome-mark{display:none}.welcome h1{font-size:27px}.welcome p{max-width:260px;font-size:12px}.wrap{margin:19px auto}.toolbar{display:grid;grid-template-columns:1fr 1fr}.toolbar input{grid-column:1/-1}.toolbar button{width:100%;padding:0 8px}.stats{gap:8px}.stat{min-height:88px;padding:13px}.stat strong{font-size:25px}.panel{padding:14px}.panelhead h2{font-size:17px}}
+
 </style>
 </head>
 <body>
@@ -59,9 +128,10 @@ table{min-width:680px}th{background:#f5f7fc;color:#65748c;font-size:11px;letter-
 <label>Password</label><div class="password-wrap"><input id="password" type="password" autocomplete="current-password" placeholder="At least 8 characters"><button type="button" id="togglePassword" class="secondary password-toggle" aria-label="Show password">Show</button></div>
 <div class="actions"><button id="loginBtn">Login</button><button id="signupBtn" class="secondary">Register New User</button></div><p id="authMsg" role="status"></p></section>
 <div id="app" class="wrap">
+<section class="welcome"><div><span class="welcome-kicker">OPERATIONS OVERVIEW</span><h1>Manage your logistics,<br><em>with clarity.</em></h1><p>One workspace for road movement, rail dispatch and daily operations.</p></div><div class="welcome-mark" aria-hidden="true"><span>AKA</span><small>LOGISTICS<br>KORBA</small></div></section>
 <div class="toolbar"><input id="search" placeholder="Search records in this section..."><button class="secondary" id="exportBtn">Export CSV</button><button id="addBtn">+ Add Record</button></div>
 <div class="layout"><aside class="side" id="nav"></aside><main><section class="stats"><div class="stat"><small>Total Records</small><strong id="total">0</strong></div><div class="stat"><small>Road MIS</small><strong id="road">0</strong></div><div class="stat"><small>Rail MIS</small><strong id="rail">0</strong></div><div class="stat"><small>Follow-ups</small><strong id="follow">0</strong></div></section>
-<section class="panel"><div class="panelhead"><h2 id="sectionTitle">AMM Reports</h2><span class="sub" id="count"></span></div><div class="tablewrap"><table><thead id="thead"></thead><tbody id="tbody"></tbody></table></div></section>
+<section class="panel"><div class="panelhead"><h2 id="sectionTitle">Road MIS</h2><span class="sub" id="count"></span></div><div class="tablewrap"><table><thead id="thead"></thead><tbody id="tbody"></tbody></table></div></section>
 <p class="hint">Cloud sync enabled. Records are stored in your Supabase project and available after login from other devices.</p></main></div></div>
 <div class="modal" id="modal"><div class="dialog"><div class="panelhead"><h2 id="formTitle">Add record</h2><button class="secondary" id="closeBtn">Close</button></div><form id="recordForm"><div class="fields" id="fields"></div><div class="foot"><button type="button" class="secondary" id="cancelBtn">Cancel</button><button type="submit" id="saveBtn">Save record</button></div></form></div></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
