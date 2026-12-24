@@ -28,6 +28,7 @@ header{position:relative;background:linear-gradient(115deg,#101c35 0%,#183b72 58
 .auth h2{font-size:25px;letter-spacing:-.5px}.auth p{line-height:1.65}
 input{border:1px solid #dce3ef;border-radius:11px;padding:12px 14px;outline:none;transition:border-color .18s,box-shadow .18s}
 input:focus{border-color:#6b8bff;box-shadow:0 0 0 4px #315efb18}
+.password-wrap{display:flex;align-items:center;gap:7px}.password-wrap input{flex:1;min-width:0}.password-toggle{flex:0 0 auto;padding:6px 10px;font-size:12px;line-height:1.2;border-radius:7px}
 button{border-radius:10px;padding:11px 16px;transition:transform .15s,box-shadow .15s,background .15s}
 button:hover{transform:translateY(-1px);box-shadow:0 5px 14px #17233b18}
 button:focus-visible{outline:3px solid #9db2ff;outline-offset:2px}
@@ -55,7 +56,7 @@ table{min-width:680px}th{background:#f5f7fc;color:#65748c;font-size:11px;letter-
 <header><div><div class="brand">AKA LOGISTICS, KORBA</div><div class="sub">Operations & Data Management Desk</div></div><div><div class="status" id="topStatus">Secure Cloud Data</div><button id="logout" class="secondary" style="display:none">Logout</button></div></header>
 <section class="auth" id="authBox"><h2>Employee Login</h2><p>Enter your username and password. New employees should register first.</p>
 <label>Username</label><input id="username" type="text" autocomplete="username" placeholder="e.g. rahul, shyam or bunty" maxlength="24">
-<label>Password</label><input id="password" type="password" autocomplete="current-password" placeholder="At least 8 characters">
+<label>Password</label><div class="password-wrap"><input id="password" type="password" autocomplete="current-password" placeholder="At least 8 characters"><button type="button" id="togglePassword" class="secondary password-toggle" aria-label="Show password">Show</button></div>
 <div class="actions"><button id="loginBtn">Login</button><button id="signupBtn" class="secondary">Register New User</button></div><p id="authMsg" role="status"></p></section>
 <div id="app" class="wrap">
 <div class="toolbar"><input id="search" placeholder="Search records in this section..."><button class="secondary" id="exportBtn">Export CSV</button><button id="addBtn">+ Add Record</button></div>
@@ -74,6 +75,7 @@ const $=id=>document.getElementById(id);
 function esc(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 function msg(t){$("authMsg").textContent=t}
 async function loadRecords(){const {data:rows,error}=await db.from("aka_records").select("*").order("created_at",{ascending:false});if(error)throw error;data={};Object.keys(sections).forEach(s=>data[s]=[]);rows.forEach(r=>{if(data[r.section])data[r.section].push({id:r.id,...r.data})});render()}
+$("togglePassword").onclick=()=>{const p=$("password"),b=$("togglePassword");const show=p.type==="password";p.type=show?"text":"password";b.textContent=show?"Hide":"Show";b.setAttribute("aria-label",show?"Hide password":"Show password")};
 async function checkSession(){const {data:{session}}=await db.auth.getSession();if(session){$("authBox").style.display="none";$("app").style.display="block";$("logout").style.display="inline-block";$("topStatus").textContent="Logged in • Cloud database";try{await loadRecords()}catch(e){alert("Database load error: "+e.message)}}else{$("authBox").style.display="block";$("app").style.display="none";$("logout").style.display="none";$("topStatus").textContent="Secure Cloud Data"}}
 const USER_EMAIL_DOMAIN="aka-logistics-korba.com";
 function usernameToEmail(){const u=$("username").value.trim().toLowerCase();if(!/^[a-z0-9._]{3,24}$/.test(u)){msg("Username must be 3-24 characters and contain only a-z, 0-9, dots or underscores.");return null}return u+"@"+USER_EMAIL_DOMAIN}
