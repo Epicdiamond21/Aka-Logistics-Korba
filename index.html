@@ -53,10 +53,10 @@ table{min-width:680px}th{background:#f5f7fc;color:#65748c;font-size:11px;letter-
 </head>
 <body>
 <header><div><div class="brand">AKA LOGISTICS, KORBA</div><div class="sub">Operations & Data Management Desk</div></div><div><div class="status" id="topStatus">Secure Cloud Data</div><button id="logout" class="secondary" style="display:none">Logout</button></div></header>
-<section class="auth" id="authBox"><h2>Account Login</h2><p>अपने कंपनी डेटा को देखने और बदलने के लिए Login करें। पहली बार हैं तो Create account चुनें।</p>
-<label>Email</label><input id="email" type="email" autocomplete="username" placeholder="आपका email">
-<label>Password</label><input id="password" type="password" autocomplete="current-password" placeholder="Password">
-<div class="actions"><button id="loginBtn">Login</button><button id="signupBtn" class="secondary">Create account</button></div><p id="authMsg" role="status"></p></section>
+<section class="auth" id="authBox"><h2>Employee Login</h2><p>अपना Username और Password डालें। नए कर्मचारी पहली बार Register करें।</p>
+<label>Username</label><input id="username" type="text" autocomplete="username" placeholder="जैसे rahul, shyam या bunty" maxlength="24">
+<label>Password</label><input id="password" type="password" autocomplete="current-password" placeholder="कम से कम 8 अक्षर">
+<div class="actions"><button id="loginBtn">Login</button><button id="signupBtn" class="secondary">Register New User</button></div><p id="authMsg" role="status"></p><p class="hint">Username में केवल a-z, 0-9, dot और underscore इस्तेमाल करें।</p></section>
 <div id="app" class="wrap">
 <div class="toolbar"><input id="search" placeholder="इस section में record खोजें..."><button class="secondary" id="exportBtn">Export CSV</button><button id="addBtn">+ Add Record</button></div>
 <div class="layout"><aside class="side" id="nav"></aside><main><section class="stats"><div class="stat"><small>Total Records</small><strong id="total">0</strong></div><div class="stat"><small>AMM Reports</small><strong id="amm">0</strong></div><div class="stat"><small>Follow-ups</small><strong id="follow">0</strong></div><div class="stat"><small>Backlog</small><strong id="backlog">0</strong></div></section>
@@ -75,8 +75,10 @@ function esc(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&l
 function msg(t){$("authMsg").textContent=t}
 async function loadRecords(){const {data:rows,error}=await db.from("aka_records").select("*").order("created_at",{ascending:false});if(error)throw error;data={};Object.keys(sections).forEach(s=>data[s]=[]);rows.forEach(r=>{if(data[r.section])data[r.section].push({id:r.id,...r.data})});render()}
 async function checkSession(){const {data:{session}}=await db.auth.getSession();if(session){$("authBox").style.display="none";$("app").style.display="block";$("logout").style.display="inline-block";$("topStatus").textContent="Logged in • Cloud database";try{await loadRecords()}catch(e){alert("Database load error: "+e.message)}}else{$("authBox").style.display="block";$("app").style.display="none";$("logout").style.display="none";$("topStatus").textContent="Secure Cloud Data"}}
-$("loginBtn").onclick=async()=>{msg("Logging in...");const {error}=await db.auth.signInWithPassword({email:$("email").value.trim(),password:$("password").value});msg(error?error.message:"Login successful.");if(!error)await checkSession()};
-$("signupBtn").onclick=async()=>{msg("Creating account...");const {data,error}=await db.auth.signUp({email:$("email").value.trim(),password:$("password").value});msg(error?error.message:(data.session?"Account created.":"Account created. Check your email for the confirmation link, then login."));if(data.session)await checkSession()};
+const USER_EMAIL_DOMAIN="aka-logistics-korba.com";
+function usernameToEmail(){const u=$("username").value.trim().toLowerCase();if(!/^[a-z0-9._]{3,24}$/.test(u)){msg("Username 3-24 characters ka ho: a-z, 0-9, dot ya underscore.");return null}return u+"@"+USER_EMAIL_DOMAIN}
+$("loginBtn").onclick=async()=>{const email=usernameToEmail();if(!email)return;const password=$("password").value;if(!password){msg("Password enter karein.");return}msg("Logging in...");const {error}=await db.auth.signInWithPassword({email,password});msg(error?"Login failed. Username/password check karein.":"Login successful.");if(!error)await checkSession()};
+$("signupBtn").onclick=async()=>{const email=usernameToEmail();if(!email)return;const password=$("password").value;if(password.length<8){msg("Password kam se kam 8 characters ka rakhein.");return}msg("Account create ho raha hai...");const {data,error}=await db.auth.signUp({email,password,options:{data:{username:$("username").value.trim().toLowerCase()}}});msg(error?error.message:(data.session?"Registration successful. Ab login karein.":"Registration request submitted. Email confirmation off hona zaroori hai; Supabase Auth settings check karein."));if(data.session)await checkSession()};
 $("logout").onclick=async()=>{await db.auth.signOut();await checkSession()};
 function renderNav(){$("nav").innerHTML=Object.keys(sections).map(s=>'<button class="nav '+(s===active?'active':'')+'" data-s="'+esc(s)+'">'+esc(s)+'</button>').join("");$("nav").querySelectorAll("button").forEach(b=>b.onclick=()=>{active=b.dataset.s;$("search").value="";render()})}
 function renderStats(){$("total").textContent=Object.values(data).reduce((n,a)=>n+a.length,0);$("amm").textContent=(data["AMM Reports"]||[]).length;$("follow").textContent=(data["Follow-up"]||[]).length;$("backlog").textContent=(data.Backlog||[]).length}
