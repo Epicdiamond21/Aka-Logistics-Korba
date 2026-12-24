@@ -66,7 +66,7 @@ table{min-width:680px}th{background:#f5f7fc;color:#65748c;font-size:11px;letter-
 <div class="modal" id="modal"><div class="dialog"><div class="panelhead"><h2 id="formTitle">Add record</h2><button class="secondary" id="closeBtn">Close</button></div><form id="recordForm"><div class="fields" id="fields"></div><div class="foot"><button type="button" class="secondary" id="cancelBtn">Cancel</button><button type="submit" id="saveBtn">Save record</button></div></form></div></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
-const SUPABASE_URL="https://ghpxourwyrmsdlutvbw.supabase.co";
+const SUPABASE_URL="https://ghpxourwyrrmsdlutvbw.supabase.co";
 const SUPABASE_KEY="sb_publishable_pL9McHPedfVjEGgIw2wY9w_tZraWoQJ";
 const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 const sections={"AMM Reports":["Date","Report No.","Vehicle/Trip","Party","Amount","Status","Remarks"],"Source Data":["Date","Source","Reference No.","Vehicle/Trip","Quantity","Rate","Remarks"],"Daily Work":["Date","Work Details","Assigned To","Priority","Status","Remarks"],"Follow-up":["Date","Party/Contact","Subject","Next Follow-up","Assigned To","Status","Remarks"],"Notices":["Date","Notice Type","Reference No.","Due Date","Status","Remarks"],"Backlog":["Date","Pending Work","Department","Priority","Target Date","Status","Remarks"],"Billing":["Date","Invoice No.","Party","Amount","Due Date","Payment Status","Remarks"]};
