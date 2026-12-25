@@ -180,16 +180,24 @@ function find(){
  const last=lift.reduce((a,l)=>Math.max(a,l[0]),0);
  const total=lift.reduce((a,l)=>a+l[5],0), trips=lift.reduce((a,l)=>a+l[4],0);
  const card=(label,value)=>"<div class='do-kpi'><span>"+label+"</span><strong>"+value+"</strong></div>";
- $("res").innerHTML="<section class='do-result'><h2>DO DETAILS — "+esc(r[0])+"</h2><div class='do-kpis'>"+
+ $("res").innerHTML="<section class='do-result'><h2>DO DETAILS — "+esc(r[0])+"</h2><button type='button' id='saveThisDoImage'>Save This DO as Image</button><div class='do-kpis'>"+
   card("Mine",esc(r[1]))+card("Destination",esc(r[2]))+card("Transporter",esc(r[3]||"-"))+
   card("SO Quantity",f(r[4])+" MT")+card("Total Lifted (from lifting sheet)",f(total,2)+" MT")+
-  card("Balance (DO List)",f(r[7],2)+" MT")+card("Total Trips",f(trips))+
+  card("Balance (DO List)",f(r[7],2)+" MT")+card("Validity",dlab(r[5]))+card("Balance Days",f(r[8]))+card("Total Trips",f(trips))+
   card("Last Lifting",dlab(last))+card("Status",esc(r[10]))+"</div>"+
   "<h3>Date-wise Lifting ("+lift.length+" entries)</h3>"+
   (lift.length?"<div class='table-wrap'><table><thead><tr><th>Date</th><th>DO / SO No.</th><th>Destination</th><th>Mine</th><th>Trips</th><th>Lifted Qty (MT)</th></tr></thead><tbody>"+
   lift.map(l=>"<tr>"+[dlab(l[0]),l[1],l[2],l[3],f(l[4]),f(l[5],2)].map(v=>"<td>"+esc(v)+"</td>").join("")+"</tr>").join("")+
   "</tbody><tfoot><tr><th colspan='4'>TOTAL</th><th>"+f(trips)+"</th><th>"+f(total,2)+" MT</th></tr></tfoot></table></div>":"<p>Is DO ki date-wise lifting entry nahi mili.</p>")+
   "</section>";
+ $("saveThisDoImage").onclick=saveThisDoImage;
+}
+function saveThisDoImage(){
+ const node=document.querySelector("#res .do-result");if(!node)return;
+ const clone=node.cloneNode(true);const btn=clone.querySelector("button");if(btn)btn.remove();
+ const html=new XMLSerializer().serializeToString(clone);
+ const svg='<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1000"><foreignObject width="1200" height="1000"><div xmlns="http://www.w3.org/1999/xhtml" style="background:white;padding:24px;font-family:Arial;color:#102943;width:1150px">'+html+'</div></foreignObject></svg>';
+ const img=new Image();img.onload=()=>{const c=document.createElement("canvas");c.width=2400;c.height=2000;const g=c.getContext("2d");g.fillStyle="#fff";g.fillRect(0,0,c.width,c.height);g.drawImage(img,0,0,2400,2000);c.toBlob(blob=>save(blob,"AKA_DO_"+String(window.__currentDoNumber||"details")+".png"),"image/png");};img.onerror=()=>alert("Image export failed. Please try again.");img.src="data:image/svg+xml;charset=utf-8,"+encodeURIComponent(svg);
 }
 $("q").oninput=find;
 function init(){const uniq=i=>[...new Set(D.L.map(r=>r[i]).concat(D.O.map(r=>r[i===3?1:2])))].filter(Boolean).sort();
