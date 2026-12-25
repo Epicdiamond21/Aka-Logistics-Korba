@@ -1,7 +1,8 @@
--- Replace YOUR_ADMIN_USERNAME with the username you use to log in.
+-- Assign the existing "admin" login account the admin role.
+-- Run this in Supabase SQL Editor AFTER creating the admin user.
 update auth.users
 set raw_app_meta_data = coalesce(raw_app_meta_data, '{}'::jsonb) || '{"role":"admin"}'::jsonb
-where lower(email) = lower('YOUR_ADMIN_USERNAME@aka-logistics-korba.com');
+where lower(email) = lower('admin@aka-logistics-korba.com');
 
 -- Verify the admin account:
 select email, raw_app_meta_data
