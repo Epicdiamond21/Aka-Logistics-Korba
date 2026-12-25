@@ -35,7 +35,61 @@ html,body{width:100%;max-width:100%;overflow-x:hidden}
 #anim .truck{animation-duration:14s;animation-timing-function:linear;animation-iteration-count:infinite}#anim .truck-follow-1{animation-delay:-7s}
 
 @media(max-width:700px){#anim{margin-top:6px}#anim svg{min-height:105px;object-fit:cover}}
-.glass-clock{margin-left:auto;align-self:center;min-width:112px;padding:6px 12px;border:1px solid #ffffff70;border-radius:10px;background:rgba(255,255,255,.22);backdrop-filter:blur(9px);-webkit-backdrop-filter:blur(9px);color:#17324d;text-align:center;box-shadow:0 3px 12px #10243a12;font-variant-numeric:tabular-nums}.glass-clock .clock-time{font-size:19px;font-weight:800;letter-spacing:.6px;line-height:1.2}.glass-clock .clock-date{font-size:10px;opacity:.78;margin-top:2px}@media(max-width:700px){.glass-clock{margin-left:0;min-width:95px;padding:5px 9px}.glass-clock .clock-time{font-size:16px}}</style></head><body>
+.glass-clock{margin-left:auto;align-self:center;min-width:112px;padding:6px 12px;border:1px solid #ffffff70;border-radius:10px;background:rgba(255,255,255,.22);backdrop-filter:blur(9px);-webkit-backdrop-filter:blur(9px);color:#17324d;text-align:center;box-shadow:0 3px 12px #10243a12;font-variant-numeric:tabular-nums}.glass-clock .clock-time{font-size:19px;font-weight:800;letter-spacing:.6px;line-height:1.2}.glass-clock .clock-date{font-size:10px;opacity:.78;margin-top:2px}@media(max-width:700px){.glass-clock{margin-left:0;min-width:95px;padding:5px 9px}.glass-clock .clock-time{font-size:16px}}</style><style>
+/* Timed loading cycle: arrive, stop under shovel, load, depart; second truck follows. */
+#anim .truck{animation:truck-cycle 28s linear infinite!important}
+#anim .truck-follow-1{animation-delay:-14s!important}
+#anim .truck-follow-1 *{animation-delay:-14s!important}
+#anim .truck .l1{animation:coal-stage-1 28s linear infinite!important}
+#anim .truck .l2{animation:coal-stage-2 28s linear infinite!important}
+#anim .truck .l3{animation:coal-stage-3 28s linear infinite!important}
+#anim .truck .wh{animation:wheel-roll 28s linear infinite!important}
+#anim .truck-follow-1 .l1,#anim .truck-follow-1 .l2,#anim .truck-follow-1 .l3,#anim .truck-follow-1 .wh{animation-delay:-14s!important}
+#anim .arm{animation:shovel-arm 28s ease-in-out infinite!important}
+#anim .bk{animation:shovel-bucket 28s ease-in-out infinite!important}
+#anim .bc{animation:bucket-coal 28s ease-in-out infinite!important}
+#anim .fall{animation:coal-fall 28s ease-in-out infinite!important}
+@keyframes truck-cycle{
+  0%{transform:translateX(-270px)}
+  17%{transform:translateX(450px)}
+  49%{transform:translateX(450px)}
+  69%{transform:translateX(1260px)}
+  100%{transform:translateX(1260px)}
+}
+@keyframes coal-stage-1{0%,23%{opacity:0}24%,100%{opacity:1}}
+@keyframes coal-stage-2{0%,31%{opacity:0}32%,100%{opacity:1}}
+@keyframes coal-stage-3{0%,40%{opacity:0}41%,100%{opacity:1}}
+@keyframes wheel-roll{0%,17%{transform:rotate(0deg)}17.1%,49%{transform:rotate(0deg)}49.1%,69%{transform:rotate(1440deg)}69.1%,100%{transform:rotate(1440deg)}}
+@keyframes shovel-arm{
+  0%,17%{transform:rotate(-10deg)}
+  22%{transform:rotate(-29deg)}
+  27%,35%{transform:rotate(-29deg)}
+  41%,49%{transform:rotate(-10deg)}
+  50%,67%{transform:rotate(-10deg)}
+  73%{transform:rotate(-29deg)}
+  78%,86%{transform:rotate(-29deg)}
+  92%,100%{transform:rotate(-10deg)}
+}
+@keyframes shovel-bucket{
+  0%,24%{transform:rotate(0deg)}
+  29%,35%{transform:rotate(-55deg)}
+  41%,52%{transform:rotate(0deg)}
+  53%,75%{transform:rotate(0deg)}
+  80%,86%{transform:rotate(-55deg)}
+  92%,100%{transform:rotate(0deg)}
+}
+@keyframes bucket-coal{
+  0%,24%{opacity:0}
+  25%,34%{opacity:1}
+  35%,100%{opacity:0}
+}
+@keyframes coal-fall{
+  0%,31%{opacity:0;transform:translateY(-12px)}
+  32%{opacity:1;transform:translateY(-8px)}
+  37%{opacity:1;transform:translateY(24px)}
+  38%,100%{opacity:0;transform:translateY(24px)}
+}
+</style></head><body>
 <div class="bar">
 <div class="nav-btns">
 <a class="back-link" href="./index.html" id="backNavBtn" onclick="if(history.length>1){history.back();return false;}">← Back</a>
