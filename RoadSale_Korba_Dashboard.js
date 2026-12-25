@@ -179,7 +179,7 @@ function find(selectedDo){
  const norm=v=>String(v??"").replace(/\s+/g,"").toLowerCase();
  const fullExact=D.O.filter(r=>norm(r[0])===norm(q));
  const suffixHits=/^\d{5}$/.test(norm(q))?D.O.filter(r=>norm(r[0]).endsWith(norm(q))):[];
- const exact=selectedDo?[selectedDo]:(fullExact.length?fullExact:suffixHits);
+ const exact=Array.isArray(selectedDo)&&selectedDo.length?[selectedDo]:(fullExact.length?fullExact:suffixHits);
  const hit=exact.length?exact:D.O.filter(r=>norm(r[0]).includes(norm(q)));
  const H=["SO / DO No","Mine","Destination","Transporter","SO Qty","Lifted","Balance","Validity","Bal Days","Status","Last Lifting","Open Details"];
  if(!hit.length){$("res").innerHTML="<p>Ye DO number DO LIST me nahi mila.</p>";return}
@@ -224,7 +224,7 @@ function saveThisDoImage(){
  const svg='<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="'+height+'"><foreignObject x="0" y="0" width="1500" height="'+height+'">'+html+'</foreignObject></svg>';
  const img=new Image();img.onload=()=>{holder.remove();const c=document.createElement("canvas");c.width=3000;c.height=height*2;const g=c.getContext("2d");g.fillStyle="#fff";g.fillRect(0,0,c.width,c.height);g.drawImage(img,0,0,c.width,c.height);c.toBlob(blob=>{if(blob)save(blob,"AKA_DO_"+String(window.__currentDoNumber||"details")+".png");else alert("Image export failed. Please try again.");},"image/png");};img.onerror=()=>{holder.remove();alert("Image export failed. Please try again.");};img.src="data:image/svg+xml;charset=utf-8,"+encodeURIComponent(svg);
 }
-$("q").oninput=find;
+$("q").oninput=()=>find();
 $("doSearchBtn").onclick=()=>{find();$("res").scrollIntoView({behavior:"smooth",block:"start"});};
 $("q").addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();find();$("res").scrollIntoView({behavior:"smooth",block:"start"});}});
 function init(){const uniq=i=>[...new Set(D.L.map(r=>r[i]).concat(D.O.map(r=>r[i===3?1:2])))].filter(Boolean).sort();
