@@ -45,9 +45,8 @@ html,body{width:100%;max-width:100%;overflow-x:hidden}
 #anim .truck .l3{animation:coal-stage-3 28s linear infinite!important}
 #anim .truck .wh{animation:wheel-roll 28s linear infinite!important}
 #anim .truck-follow-1 .l1,#anim .truck-follow-1 .l2,#anim .truck-follow-1 .l3,#anim .truck-follow-1 .wh{animation-delay:-14s!important}
-/* Excavator has a visible, deliberate scoop-lift-swing-dump motion. */
-#anim .arm{transform-box:view-box;transform-origin:660px 128px;animation:shovel-arm 28s cubic-bezier(.45,0,.25,1) infinite!important}
-#anim .bk{transform-box:view-box;transform-origin:507px 76px;animation:shovel-bucket 28s ease-in-out infinite!important}
+#anim .arm{animation:shovel-arm 28s ease-in-out infinite!important}
+#anim .bk{animation:shovel-bucket 28s ease-in-out infinite!important}
 #anim .bc{animation:bucket-coal 28s ease-in-out infinite!important}
 #anim .fall{animation:coal-fall 28s ease-in-out infinite!important}
 @keyframes truck-cycle{
@@ -62,30 +61,22 @@ html,body{width:100%;max-width:100%;overflow-x:hidden}
 @keyframes coal-stage-3{0%,40%{opacity:0}41%,100%{opacity:1}}
 @keyframes wheel-roll{0%,17%{transform:rotate(0deg)}17.1%,49%{transform:rotate(0deg)}49.1%,69%{transform:rotate(1440deg)}69.1%,100%{transform:rotate(1440deg)}}
 @keyframes shovel-arm{
-  0%,17%{transform:rotate(0deg)}
-  22%{transform:rotate(-12deg)}
-  27%{transform:rotate(-22deg)}
-  31%,35%{transform:rotate(-22deg)}
-  40%{transform:rotate(-8deg)}
-  45%,49%{transform:rotate(0deg)}
-  50%,67%{transform:rotate(0deg)}
-  72%{transform:rotate(-12deg)}
-  77%{transform:rotate(-22deg)}
-  81%,85%{transform:rotate(-22deg)}
-  90%{transform:rotate(-8deg)}
-  95%,100%{transform:rotate(0deg)}
+  0%,17%{transform:rotate(-10deg)}
+  22%{transform:rotate(-29deg)}
+  27%,35%{transform:rotate(-29deg)}
+  41%,49%{transform:rotate(-10deg)}
+  50%,67%{transform:rotate(-10deg)}
+  73%{transform:rotate(-29deg)}
+  78%,86%{transform:rotate(-29deg)}
+  92%,100%{transform:rotate(-10deg)}
 }
 @keyframes shovel-bucket{
-  0%,23%{transform:rotate(0deg)}
-  27%{transform:rotate(18deg)}
-  31%,35%{transform:rotate(42deg)}
-  40%{transform:rotate(20deg)}
-  45%,49%{transform:rotate(0deg)}
-  50%,73%{transform:rotate(0deg)}
-  77%{transform:rotate(18deg)}
-  81%,85%{transform:rotate(42deg)}
-  90%{transform:rotate(20deg)}
-  95%,100%{transform:rotate(0deg)}
+  0%,24%{transform:rotate(0deg)}
+  29%,35%{transform:rotate(-55deg)}
+  41%,52%{transform:rotate(0deg)}
+  53%,75%{transform:rotate(0deg)}
+  80%,86%{transform:rotate(-55deg)}
+  92%,100%{transform:rotate(0deg)}
 }
 @keyframes bucket-coal{
   0%,24%{opacity:0}
