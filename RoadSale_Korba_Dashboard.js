@@ -236,24 +236,93 @@ function renderDOSummary(){
  const mine=$("fn").value,dest=$("fd").value;
  const base=D.O.filter(r=>(!mine||r[1]===mine)&&(!dest||r[2]===dest));
  const groups=[
-  {name:"RUNNING DO's",status:"Running",color:"#087a50"},
-  {name:"NOT STARTED DO's",status:"Not Yet Started",color:"#b45309"},
-  {name:"LAPSED DO's",status:"Lapsed",color:"#dc2626"},
-  {name:"COMPLETED DO's",status:"Completed",color:"#2563eb"}
+  {name:"Running",status:"Running",title:"RUNNING",desc:"Lifting has started and balance quantity is still pending.",color:"#087a50",soft:"#e9f7ef",icon:"▶"},
+  {name:"Not Started",status:"Not Yet Started",title:"NOT STARTED",desc:"No lifting entry has been recorded yet.",color:"#b45309",soft:"#fff7e6",icon:"○"},
+  {name:"Lapsed",status:"Lapsed",title:"LAPSED",desc:"Validity has expired and quantity is still pending.",color:"#dc2626",soft:"#fff0f0",icon:"!"},
+  {name:"Completed",status:"Completed",title:"COMPLETED",desc:"Full DO quantity has been lifted or balance is zero.",color:"#2563eb",soft:"#edf4ff",icon:"✓"}
  ];
  const total=(rows,i)=>rows.reduce((a,r)=>a+(Number(r[i])||0),0);
- let html="<section class='do-result'><h2>DO SUMMARY</h2><p class='do-note'>Current DO position · Click any DO to open its complete details.</p><div class='do-kpis'>";
- groups.forEach(g=>{const rows=base.filter(r=>r[10]===g.status);html+="<div class='do-kpi'><span>"+g.name+"</span><strong>"+rows.length+" DO's</strong><span>Balance: "+f(total(rows,7),2)+" MT</span></div>";});
- html+="</div>";
+ const fmt=n=>f(n,2);
+ const count=base.length,qty=total(base,4),lift=total(base,6),bal=total(base,7);
+ const filterText=[mine&&("Mine: "+mine),dest&&("Destination: "+dest)].filter(Boolean).join("  •  ")||"All Mines & Destinations";
+ const escText=s=>esc(String(s==null?"":s));
+ let html=`<style>
+ .dos-wrap{font-family:Arial,Helvetica,sans-serif;color:#172b45;background:#f7f9fc;border:1px solid #dce5ef;border-radius:16px;padding:clamp(14px,2.5vw,26px);box-shadow:0 8px 28px #17365d12}
+ .dos-head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap;margin-bottom:18px}
+ .dos-eyebrow{font-size:11px;font-weight:800;letter-spacing:1.5px;color:#64748b;margin-bottom:7px}
+ .dos-title{font-size:26px;line-height:1.15;font-weight:800;color:#102b4b;margin:0}
+ .dos-sub{font-size:13px;color:#64748b;margin:8px 0 0}
+ .dos-filter{background:#eef3f9;border:1px solid #dce5ef;color:#425873;padding:9px 12px;border-radius:9px;font-size:12px;font-weight:700}
+ .dos-total{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:18px 0}
+ .dos-total-card{background:#fff;border:1px solid #e1e8f0;border-radius:12px;padding:14px 15px;min-width:0}
+ .dos-total-card small{display:block;color:#64748b;font-size:11px;font-weight:700;margin-bottom:8px}
+ .dos-total-card strong{font-size:clamp(18px,2vw,25px);color:#142f50;display:block;overflow-wrap:anywhere}
+ .dos-total-card span{font-size:11px;color:#64748b;display:block;margin-top:5px}
+ .dos-status-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+ .dos-status-card{background:#fff;border:1px solid #e1e8f0;border-top:4px solid var(--c);border-radius:12px;padding:14px;min-width:0}
+ .dos-status-top{display:flex;align-items:center;gap:8px;color:var(--c);font-size:11px;font-weight:800;letter-spacing:.5px}
+ .dos-status-icon{width:25px;height:25px;display:grid;place-items:center;background:var(--soft);border-radius:8px;font-size:14px}
+ .dos-count{font-size:27px;font-weight:800;color:#172b45;margin:10px 0 2px}
+ .dos-status-card small{color:#64748b;font-size:11px}
+ .dos-status-card .dos-bal{font-size:12px;color:#334b68;margin-top:8px;font-weight:700}
+ .dos-progress{height:6px;background:#edf1f6;border-radius:20px;overflow:hidden;margin-top:11px}
+ .dos-progress i{display:block;height:100%;background:var(--c);border-radius:20px}
+ .dos-help{font-size:12px;color:#61748b;line-height:1.5;margin:15px 2px 20px}
+ .dos-section-title{font-size:16px;font-weight:800;color:#183654;margin:20px 0 10px}
+ .dos-group{background:#fff;border:1px solid #dfe7f0;border-radius:12px;margin:10px 0;overflow:hidden}
+ .dos-group summary{list-style:none;cursor:pointer;padding:14px 16px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+ .dos-group summary::-webkit-details-marker{display:none}
+ .dos-group summary:after{content:"＋";margin-left:auto;color:#64748b;font-size:18px;font-weight:700}
+ .dos-group[open] summary:after{content:"−"}
+ .dos-group-label{font-size:13px;font-weight:800;color:var(--c)}
+ .dos-group-meta{font-size:12px;color:#64748b}
+ .dos-group-desc{font-size:11px;color:#74849a;margin-left:auto}
+ .dos-table-wrap{overflow-x:auto;border-top:1px solid #e8edf3}
+ .dos-table{border-collapse:collapse;width:100%;min-width:760px;font-size:12px}
+ .dos-table th{background:#f1f5f9;color:#52667e;font-size:10px;letter-spacing:.35px;text-transform:uppercase;text-align:left;padding:11px 10px;white-space:nowrap}
+ .dos-table td{padding:10px;border-top:1px solid #edf1f5;color:#31465f;white-space:nowrap}
+ .dos-table tbody tr:hover{background:#f7fbff}
+ .dos-table tfoot td{background:#f1f5f9;font-weight:800;color:#183654}
+ .dos-number{font-weight:800;color:#163c63}
+ .dos-balance{font-weight:800;color:#183654}
+ .dos-open{background:#087a50!important;color:#fff!important;border:0;border-radius:7px;padding:7px 10px;font-size:11px;font-weight:800;cursor:pointer;white-space:nowrap}
+ .dos-open:hover{background:#066440!important}
+ .dos-empty{padding:18px;color:#8190a3;font-size:12px;text-align:center}
+ @media(max-width:760px){.dos-total,.dos-status-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.dos-title{font-size:22px}.dos-group-desc{width:100%;margin-left:37px}}
+ @media(max-width:390px){.dos-total,.dos-status-grid{grid-template-columns:1fr 1fr}.dos-status-card{padding:11px}.dos-count{font-size:23px}}
+ </style><section class="dos-wrap">
+ <div class="dos-head"><div><div class="dos-eyebrow">AKA LOGISTICS • KORBA</div><h2 class="dos-title">DO Status Summary</h2><p class="dos-sub">All DOs at a glance — understand current position and open any DO for complete details.</p></div><div class="dos-filter">Showing: ${escText(filterText)}</div></div>
+ <div class="dos-total">
+  <div class="dos-total-card"><small>TOTAL DOs</small><strong>${f(count)}</strong><span>All status categories</span></div>
+  <div class="dos-total-card"><small>TOTAL DO QUANTITY</small><strong>${fmt(qty)}</strong><span>MT allotted</span></div>
+  <div class="dos-total-card"><small>TOTAL LIFTED</small><strong>${fmt(lift)}</strong><span>MT dispatched</span></div>
+  <div class="dos-total-card"><small>BALANCE TO LIFT</small><strong>${fmt(bal)}</strong><span>MT remaining</span></div>
+ </div>
+ <div class="dos-section-title">Status Breakdown</div><div class="dos-status-grid">`;
+ const statusRows={};
  groups.forEach(g=>{
-  const rows=base.filter(r=>r[10]===g.status).sort((a,b)=>(a[5]||0)-(b[5]||0));
-  html+="<h3 style='color:"+g.color+"'>"+g.name+" ("+rows.length+")</h3>";
-  if(!rows.length){html+="<p class='do-note'>No DO found in this category for selected Mine / Destination.</p>";return;}
-  html+="<div class='table-wrap'><table><thead><tr><th>DO / SO No.</th><th>Mine</th><th>Destination</th><th>Transporter</th><th>DO Qty (MT)</th><th>Lifted (MT)</th><th>Balance (MT)</th><th>Validity</th><th>Open</th></tr></thead><tbody>";
-  rows.forEach((r,i)=>{html+="<tr><td>"+esc(r[0])+"</td><td>"+esc(r[1])+"</td><td>"+esc(r[2])+"</td><td>"+esc(r[3]||"-")+"</td><td>"+f(r[4],2)+"</td><td>"+f(r[6],2)+"</td><td><b>"+f(r[7],2)+"</b></td><td>"+dlab(r[5])+"</td><td><button type='button' class='open-do-detail' data-do='"+esc(r[0])+"'>Full Details</button></td></tr>";});
-  html+="</tbody><tfoot><tr><th colspan='4'>TOTAL</th><th>"+f(total(rows,4),2)+"</th><th>"+f(total(rows,6),2)+"</th><th>"+f(total(rows,7),2)+"</th><th colspan='2'></th></tr></tfoot></table></div>";
+  const rows=base.filter(r=>r[10]===g.status);statusRows[g.status]=rows;
+  const pct=count?rows.length/count*100:0;
+  html+=`<div class="dos-status-card" style="--c:${g.color};--soft:${g.soft}">
+   <div class="dos-status-top"><span class="dos-status-icon">${g.icon}</span>${g.title}</div>
+   <div class="dos-count">${f(rows.length)}</div><small>DOs • ${f(pct,1)}% of total</small>
+   <div class="dos-bal">Balance: ${fmt(total(rows,7))} MT</div>
+   <div class="dos-progress"><i style="width:${pct}%"></i></div>
+  </div>`;
  });
- html+="</section>";$("res").innerHTML=html;
+ html+=`</div><p class="dos-help"><b>How to read:</b> Running = lifting started • Not Started = no lifting yet • Lapsed = validity expired with balance pending • Completed = no balance pending.</p>
+ <div class="dos-section-title">DO-wise Details <span style="font-size:11px;font-weight:500;color:#718096">— select a status to view its DO list</span></div>`;
+ groups.forEach((g,idx)=>{
+  const rows=statusRows[g.status].slice().sort((a,b)=>(a[5]||0)-(b[5]||0));
+  html+=`<details class="dos-group" ${idx<2?"open":""} style="--c:${g.color}">
+   <summary><span class="dos-status-icon" style="background:${g.soft};color:${g.color}">${g.icon}</span><span class="dos-group-label">${g.title}</span><span class="dos-group-meta">${f(rows.length)} DOs • ${fmt(total(rows,7))} MT balance</span><span class="dos-group-desc">${g.desc}</span></summary>`;
+  if(!rows.length){html+=`<div class="dos-empty">No DOs in this category for the selected filters.</div></details>`;return;}
+  html+=`<div class="dos-table-wrap"><table class="dos-table"><thead><tr><th>DO / SO Number</th><th>Mine</th><th>Destination</th><th>DO Qty (MT)</th><th>Lifted (MT)</th><th>Balance (MT)</th><th>Validity</th><th>Details</th></tr></thead><tbody>`;
+  rows.forEach(r=>{html+=`<tr><td class="dos-number">${escText(r[0])}</td><td>${escText(r[1])}</td><td>${escText(r[2])}</td><td>${fmt(r[4])}</td><td>${fmt(r[6])}</td><td class="dos-balance">${fmt(r[7])}</td><td>${dlab(r[5])}</td><td><button type="button" class="dos-open" data-do="${escText(r[0])}">View Full DO →</button></td></tr>`;});
+  html+=`</tbody><tfoot><tr><td colspan="3">STATUS TOTAL (${f(rows.length)} DOs)</td><td>${fmt(total(rows,4))}</td><td>${fmt(total(rows,6))}</td><td>${fmt(total(rows,7))}</td><td colspan="2"></td></tr></tfoot></table></div></details>`;
+ });
+ html+=`</section>`;
+ $("res").innerHTML=html;
  $("res").querySelectorAll("[data-do]").forEach(btn=>btn.addEventListener("click",()=>{$("q").value=btn.dataset.do;find();$("res").scrollIntoView({behavior:"smooth",block:"start"});}));
  $("res").scrollIntoView({behavior:"smooth",block:"start"});
 }
