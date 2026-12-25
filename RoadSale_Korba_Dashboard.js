@@ -222,7 +222,7 @@ function saveThisDoImage(){
  const svg='<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="'+height+'"><foreignObject x="0" y="0" width="1500" height="'+height+'">'+html+'</foreignObject></svg>';
  const img=new Image();img.onload=()=>{holder.remove();const c=document.createElement("canvas");c.width=3000;c.height=height*2;const g=c.getContext("2d");g.fillStyle="#fff";g.fillRect(0,0,c.width,c.height);g.drawImage(img,0,0,c.width,c.height);c.toBlob(blob=>{if(blob)save(blob,"AKA_DO_"+String(window.__currentDoNumber||"details")+".png");else alert("Image export failed. Please try again.");},"image/png");};img.onerror=()=>{holder.remove();alert("Image export failed. Please try again.");};img.src="data:image/svg+xml;charset=utf-8,"+encodeURIComponent(svg);
 }
-$("q").oninput=find;
+$("q").oninput=find;\n$("doSearchBtn").onclick=()=>{find();$("res").scrollIntoView({behavior:"smooth",block:"start"});};\n$("q").addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();find();$("res").scrollIntoView({behavior:"smooth",block:"start"});}});
 function init(){const uniq=i=>[...new Set(D.L.map(r=>r[i]).concat(D.O.map(r=>r[i===3?1:2])))].filter(Boolean).sort();
  const opt=(v,t)=>`<option value="${esc(v)}">${esc(t)}</option>`;
  $("fm").innerHTML=[...new Set(D.L.map(r=>mkey(r[0])))].sort((a,b)=>b-a).map(k=>opt(k,mlab(k))).join("");
