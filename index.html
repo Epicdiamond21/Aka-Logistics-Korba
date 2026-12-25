@@ -304,7 +304,7 @@ function renderHome(){
   ?'<a class="tile" style="--c:'+c+'" href="'+ROAD_URL+'" target="_self" rel="noopener"><i>'+icon+'</i><div><strong>Road MIS ↗</strong><span>'+note+'</span></div></a>'
   :'<button type="button" class="tile" style="--c:'+c+'" data-go="'+s+'"><i>'+icon+'</i><div><strong>'+s+'</strong><span>'+note+' • '+(data[s]||[]).length+' records</span></div></button>').join("")+'</div>').join("");
  $("tiles").querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>openSection(b.dataset.go));
- const h=new Date().getHours();$("greet").textContent=(h<12?"Good morning":h<17?"Good afternoon":"Good evening")+", AKA team! 👋";
+ const h=new Date().getHours();$("greet").textContent=(h<12?"Good morning":h<17?"Good afternoon":"Good evening")+", AKA team!";
 }
 const renderSection=render,renderSectionNav=renderNav;
 renderNav=function(){renderSectionNav();const b=document.createElement("button");b.className="nav"+(active==="Home"?" active":"");b.dataset.s="Home";b.textContent="Home";b.onclick=()=>openSection("Home");$("nav").prepend(b);const road=$("nav").querySelector('[data-s="Road MIS"]');road.onclick=()=>openSection("Road MIS")};
