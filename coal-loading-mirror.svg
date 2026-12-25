@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 650">
+<defs>
+ <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#36c7ed"/><stop offset="1" stop-color="#d5f5ff"/></linearGradient>
+ <linearGradient id="ground" x2="0" y2="1"><stop stop-color="#66717b"/><stop offset="1" stop-color="#252d37"/></linearGradient>
+ <linearGradient id="yellow" x2="0" y2="1"><stop stop-color="#ffd32a"/><stop offset="1" stop-color="#d88b00"/></linearGradient>
+ <linearGradient id="glass" x2="0" y2="1"><stop stop-color="#48c5e9"/><stop offset="1" stop-color="#075477"/></linearGradient>
+</defs>
+<rect width="1600" height="650" fill="url(#sky)"/>
+<circle cx="1370" cy="105" r="54" fill="#fff8cb"/><circle cx="1370" cy="105" r="85" fill="#fff" opacity=".17"/>
+<g fill="#fff" opacity=".8"><path d="M90 155q28-55 75-10 35-55 82 0 55-5 64 35H75q0-20 15-25"/><path d="M1160 210q25-45 64-8 35-50 76-2 44-3 52 30h-210q0-15 18-20"/></g>
+<path d="M0 330L170 235 310 300 480 190 660 310 830 215 1010 305 1190 220 1390 300 1600 220V500H0Z" fill="#36aeb5"/>
+<path d="M0 390L190 300 370 375 550 280 750 385 940 285 1130 390 1330 300 1600 380V530H0Z" fill="#236d79"/>
+<path d="M0 420L160 355 320 420 520 335 720 430 900 350 1100 425 1300 345 1600 420V560H0Z" fill="#29333e"/>
+<path d="M0 475L230 410 420 480 620 405 820 480 1020 410 1230 475 1450 405 1600 455V650H0Z" fill="#151d27"/>
+<path d="M0 505H1600V650H0Z" fill="url(#ground)"/>
+<g fill="#303944"><path d="M0 540l100-35 80 30 100-50 90 55 120-35 95 50 110-40 90 45 120-60 110 45 110-35 110 55 130-40 135 45v90H0z"/></g>
+<path d="M0 565H1600" stroke="#a4adb4" stroke-width="5" opacity=".35"/>
+<!-- conveyor -->
+<path d="M80 340L370 440" stroke="#222d38" stroke-width="13"/><path d="M100 344L370 444" stroke="#9ca9b2" stroke-width="5" stroke-dasharray="16 10"/><path d="M130 360v55M315 425v60" stroke="#303a44" stroke-width="12"/>
+<!-- dump truck on right -->
+<g stroke="#26313c" stroke-width="7" stroke-linejoin="round">
+ <path d="M890 350L1320 350 1370 385 1380 500 870 500Z" fill="url(#yellow)"/>
+ <path d="M900 350L1295 350 1320 390 900 390Z" fill="#f8bd17"/>
+ <path d="M870 390H1320V500H870Z" fill="#f2aa08"/>
+ <path d="M1320 390H1450Q1490 395 1500 440V500H1320Z" fill="url(#yellow)"/>
+ <path d="M1350 405H1440L1470 442H1350Z" fill="url(#glass)"/>
+ <path d="M880 500H1500" stroke="#242d37" stroke-width="16"/>
+ <path d="M920 400v90M1000 400v90M1080 400v90M1160 400v90M1240 400v90" stroke="#d98a00" stroke-width="5"/>
+ <path d="M1490 470h15" stroke="#fff4b0" stroke-width="12"/>
+</g>
+<g fill="#171e27" stroke="#aeb9c4" stroke-width="11"><circle cx="990" cy="510" r="47"/><circle cx="1160" cy="510" r="47"/><circle cx="1400" cy="510" r="47"/></g>
+<g fill="#66727d"><circle cx="990" cy="510" r="19"/><circle cx="1160" cy="510" r="19"/><circle cx="1400" cy="510" r="19"/></g>
+<!-- excavator left, boom and bucket reaching over truck -->
+<g stroke="#26313c" stroke-linejoin="round" stroke-linecap="round">
+ <path d="M125 490H530Q565 490 580 520H95Q95 500 125 490" fill="#202a35" stroke-width="8"/>
+ <path d="M130 465H525" stroke="#8c99a4" stroke-width="12" stroke-dasharray="20 15"/>
+ <rect x="165" y="370" width="330" height="115" rx="22" fill="url(#yellow)" stroke-width="8"/>
+ <path d="M220 380H350L375 465H205Z" fill="url(#glass)" stroke-width="7"/>
+ <path d="M390 390H470V465H390Z" fill="#e99a00" stroke-width="6"/>
+ <path d="M240 360H465" stroke="#f8cf36" stroke-width="14"/>
+ <path d="M330 370L500 220L735 155L1005 250" fill="none" stroke="#e7a10a" stroke-width="54"/>
+ <path d="M330 370L500 220L735 155L1005 250" fill="none" stroke="#ffd12b" stroke-width="39"/>
+ <path d="M500 220L735 155L1005 250" fill="none" stroke="#f8c31e" stroke-width="8"/>
+ <circle cx="500" cy="220" r="18" fill="#424c57" stroke-width="6"/><circle cx="735" cy="155" r="18" fill="#424c57" stroke-width="6"/>
+ <path d="M975 230L1040 245L1025 325Q1000 350 970 325L950 270Z" fill="#414c58" stroke-width="8"/>
+</g>
+<!-- coal stream falling into truck bed -->
+<g fill="#101820"><path d="M1000 326l15 12-8 18-18-6zM1025 340l18 8-5 17-20-4zM1045 350l17 9-9 15-17-7zM1070 359l16 6-6 17-17-6zM1092 370l15 8-10 14-14-9zM1118 377l17 8-8 15-18-7zM1140 383l18 7-7 16-18-8zM1165 386l15 10-11 14-14-8z"/></g>
+<path d="M1010 390Q1100 345 1190 390Q1260 370 1310 395L1310 415H1010Z" fill="#171e26"/>
+<g fill="#151c24"><path d="M60 610l55-30 45 26-35 25zM320 620l65-35 45 28-45 27zM700 615l65-34 50 30-55 25zM1510 610l40-25 50 24-30 30z"/></g>
+</svg>
