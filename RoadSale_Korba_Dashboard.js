@@ -181,13 +181,13 @@ function find(){
  const suffixHits=/^\d{5}$/.test(norm(q))?D.O.filter(r=>norm(r[0]).endsWith(norm(q))):[];
  const exact=fullExact.length?fullExact:suffixHits;
  const hit=exact.length?exact:D.O.filter(r=>norm(r[0]).includes(norm(q)));
- const H=["SO / DO No","Mine","Destination","Transporter","SO Qty","Lifted","Balance","Validity","Bal Days","Status","Last Lifting"];
+ const H=["SO / DO No","Mine","Destination","Transporter","SO Qty","Lifted","Balance","Validity","Bal Days","Status","Last Lifting","Open Details"];
  if(!hit.length){$("res").innerHTML="<p>Ye DO number DO LIST me nahi mila.</p>";return}
  if(!exact.length||exact.length>1){
   const note=exact.length>1?"Last 5 digits se "+exact.length+" DO mile. Poora DO number type karke exact details dekhein:":(hit.length+" DO match hue. Poora DO number ya last 5 digits type karein:");
   const resultRows=hit.slice(0,30);
-  $("res").innerHTML="<p>"+note+" <b>Details kholne ke liye kisi row par click karein.</b></p><table><tr>"+H.map(h=>"<th>"+h+"</th>").join("")+"</tr>"+resultRows.map((r,i)=>"<tr class='do-hit-row' data-index='"+i+"' title='Click to open complete DO details' style='cursor:pointer'>"+[r[0],r[1],r[2],r[3]||"-",f(r[4]),f(r[6],2),f(r[7],2),dlab(r[5]),f(r[8]),r[10],dlab(D.L.reduce((a,l)=>l[1]===r[0]?Math.max(a,l[0]):a,0))].map(v=>"<td>"+esc(v)+"</td>").join("")+"</tr>").join("")+"</table>";
-  $("res").querySelectorAll(".do-hit-row").forEach(row=>row.addEventListener("click",()=>{const selected=resultRows[Number(row.dataset.index)];if(!selected)return;$("q").value=selected[0];find();$("res").scrollIntoView({behavior:"smooth",block:"start"});}));
+  $("res").innerHTML="<p>"+note+" <b>Details kholne ke liye kisi row par click karein.</b></p><table><tr>"+H.map(h=>"<th>"+h+"</th>").join("")+"</tr>"+resultRows.map((r,i)=>"<tr class='do-hit-row' data-index='"+i+"' title='Click to open complete DO details' style='cursor:pointer'>"+[r[0],r[1],r[2],r[3]||"-",f(r[4]),f(r[6],2),f(r[7],2),dlab(r[5]),f(r[8]),r[10],dlab(D.L.reduce((a,l)=>l[1]===r[0]?Math.max(a,l[0]):a,0)),"↗ View Full Details"].map(v=>"<td>"+esc(v)+"</td>").join("")+"</tr>").join("")+"</table>";
+  $("res").querySelectorAll(".do-hit-row").forEach(row=>{row.setAttribute("aria-label","Open full details for DO "+resultRows[Number(row.dataset.index)]?.[0]);row.addEventListener("click",()=>{const selected=resultRows[Number(row.dataset.index)];if(!selected)return;$("q").value=selected[0];find();$("res").scrollIntoView({behavior:"smooth",block:"start"});});});
   return;
  }
  const r=exact[0], lift=D.L.filter(l=>norm(l[1])===norm(r[0])).sort((a,b)=>a[0]-b[0]);
