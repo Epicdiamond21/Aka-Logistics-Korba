@@ -31,8 +31,20 @@ async function readBook(buf){
  }
  const txt=x=>x==null?"":String(x).trim();
  const num=x=>{if(typeof x==="number")return x;const n=Number(txt(x).replace(/,/g,""));return isNaN(n)?0:n};
- /* dates or quantities typed as text are read too (dd-mm-yyyy) */
- const day=x=>{if(typeof x==="number")return x;const m=txt(x).match(/^(\d{1,2})[-\/.](\d{1,2})[-\/.](\d{2}|\d{4})$/);return m?Date.UTC(m[3].length===2?2000+ +m[3]:+m[3],m[2]-1,+m[1])/864e5+25569:null};
+ /* Robust Excel/text date parser: serials, dd-mm-yyyy, dd-MMM-yyyy and ISO dates */
+ const day=x=>{
+  if(x==null||x==="")return null;
+  if(typeof x==="number"&&Number.isFinite(x))return x;
+  const s=txt(x);
+  if(/^\\d+(?:\\.\\d+)?$/.test(s)){const n=Number(s);return n>20000&&n<80000?n:null;}
+  let m=s.match(/^(\\d{1,2})[-\\/.](\\d{1,2})[-\\/.](\\d{2}|\\d{4})$/);
+  if(m){const y=m[3].length===2?2000+ +m[3]:+m[3];return Date.UTC(y,+m[2]-1,+m[1])/864e5+25569;}
+  m=s.match(/^(\\d{1,2})[-\\s]([A-Za-z]{3,9})[-\\s,]+(\\d{4})$/);
+  if(m){const mi=MN.findIndex(v=>v.toLowerCase()===m[2].slice(0,3).toLowerCase());if(mi>=0)return Date.UTC(+m[3],mi,+m[1])/864e5+25569;}
+  m=s.match(/^(\\d{4})[-\\/.](\\d{1,2})[-\\/.](\\d{1,2})$/);
+  if(m)return Date.UTC(+m[1],+m[2]-1,+m[3])/864e5+25569;
+  const d=new Date(s);return Number.isNaN(d.getTime())?null:Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5+25569;
+ };
  const L=(await rows("DAY WISE LIFTING")).filter(o=>o.r>2&&day(o.A)>0&&txt(o.G)!=="")
    .map(o=>[Math.floor(day(o.A)),txt(o.B),txt(o.C),txt(o.D),num(o.F),num(o.G)]);
  const O=(await rows("DO LIST")).filter(o=>o.r>3&&txt(o.H))
