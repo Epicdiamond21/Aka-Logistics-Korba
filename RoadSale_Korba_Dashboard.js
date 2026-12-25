@@ -322,7 +322,8 @@ function renderDOSummary(){
   html+=`</tbody><tfoot><tr><td colspan="3">STATUS TOTAL (${f(rows.length)} DOs)</td><td>${fmt(total(rows,4))}</td><td>${fmt(total(rows,6))}</td><td>${fmt(total(rows,7))}</td><td colspan="2"></td></tr></tfoot></table></div></details>`;
  });
  html+=`</section>`;
- $("res").innerHTML=html;\n document.body.classList.add("dos-only");
+ $("res").innerHTML=html;
+document.body.classList.add("dos-only");
  
  $("res").scrollIntoView({behavior:"smooth",block:"start"});
 }
