@@ -132,11 +132,12 @@
   if(resRoot && !resRoot.dataset.dayTripsClickBound){
     resRoot.dataset.dayTripsClickBound="1";
     resRoot.addEventListener("click",ev=>{
-      const btn=ev.target.closest("button[data-do]");
+      const btn=ev.target.closest("button[data-trip-do]");
       if(!btn || !resRoot.contains(btn)) return;
       ev.preventDefault();
       ev.stopPropagation();
-      selectedDO=btn.getAttribute("data-do") || "";
+      ev.stopImmediatePropagation();
+      selectedDO=btn.getAttribute("data-trip-do") || "";
       try{
         render();
         const detail=$("dtSelectedDetail");
