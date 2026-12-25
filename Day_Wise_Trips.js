@@ -47,7 +47,8 @@
     const rows=allO.filter(o=>{
       const q=values.q.trim().toLowerCase();
       const hit=!q || String(o[0]).toLowerCase().includes(q) || String(o[1]).toLowerCase().includes(q) || String(o[2]).toLowerCase().includes(q);
-      const hasMatchingDate=allL.some(l=>String(l[1])===String(o[0])&&(!values.day||dateKey(l[0])===values.day)&&(!values.month||dateKey(l[0]).startsWith(values.month))&&(!values.year||dateObj(l[0]).getUTCFullYear()===Number(values.year))&&(!values.mine||l[3]===values.mine));\n      const dateFilterActive=!!(values.day||values.month||values.year);\n      return hit && (!values.mine||o[1]===values.mine) && (!dateFilterActive||hasMatchingDate);
+      const hasMatchingDate=allL.some(l=>String(l[1])===String(o[0])&&(!values.day||dateKey(l[0])===values.day)&&(!values.month||dateKey(l[0]).startsWith(values.month))&&(!values.year||dateObj(l[0]).getUTCFullYear()===Number(values.year))&&(!values.mine||l[3]===values.mine));
+      const dateFilterActive=!!(values.day||values.month||values.year);\n      return hit && (!values.mine||o[1]===values.mine) && (!dateFilterActive||hasMatchingDate);
     });
     const html=`
     <style>
