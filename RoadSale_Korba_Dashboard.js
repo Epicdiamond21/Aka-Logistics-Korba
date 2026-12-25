@@ -173,13 +173,13 @@ const act={xl:()=>save(xlBlob(),XLNAME),shxl:()=>share(xlBlob(),XLNAME),png:asyn
  mail:()=>location.href="mailto:?subject="+encodeURIComponent($("ttl").value)+"&body="+encodeURIComponent(summary()),
  shimg:async()=>share(await blobOf(await canvas(),"image/png"),fname("png")),shpdf:async()=>share(await pdfBlob(),fname("pdf"))};
 document.querySelectorAll("button[data-a]").forEach(b=>b.onclick=()=>act[b.dataset.a]());
-function find(){
+function find(selectedDo){
  const q=$("q").value.trim();
  if(!q||!D){$("res").innerHTML="";return}
  const norm=v=>String(v??"").replace(/\s+/g,"").toLowerCase();
  const fullExact=D.O.filter(r=>norm(r[0])===norm(q));
  const suffixHits=/^\d{5}$/.test(norm(q))?D.O.filter(r=>norm(r[0]).endsWith(norm(q))):[];
- const exact=fullExact.length?fullExact:suffixHits;
+ const exact=selectedDo?[selectedDo]:(fullExact.length?fullExact:suffixHits);
  const hit=exact.length?exact:D.O.filter(r=>norm(r[0]).includes(norm(q)));
  const H=["SO / DO No","Mine","Destination","Transporter","SO Qty","Lifted","Balance","Validity","Bal Days","Status","Last Lifting","Open Details"];
  if(!hit.length){$("res").innerHTML="<p>Ye DO number DO LIST me nahi mila.</p>";return}
@@ -187,7 +187,7 @@ function find(){
   const note=exact.length>1?"Last 5 digits se "+exact.length+" DO mile. Poora DO number type karke exact details dekhein:":(hit.length+" DO match hue. Poora DO number ya last 5 digits type karein:");
   const resultRows=hit.slice(0,30);
   $("res").innerHTML="<p>"+note+" <b>Details kholne ke liye kisi row par click karein.</b></p><table><tr>"+H.map(h=>"<th>"+h+"</th>").join("")+"</tr>"+resultRows.map((r,i)=>"<tr class='do-hit-row' data-index='"+i+"' title='Click to open complete DO details' style='cursor:pointer'>"+[r[0],r[1],r[2],r[3]||"-",f(r[4]),f(r[6],2),f(r[7],2),dlab(r[5]),f(r[8]),r[10],dlab(D.L.reduce((a,l)=>l[1]===r[0]?Math.max(a,l[0]):a,0))].map(v=>"<td>"+esc(v)+"</td>").join("")+"<td><button type='button' class='open-do-detail' data-index='"+i+"'>Open Full Details ↗</button></td></tr>").join("")+"</table>";
-  const openDo=(index)=>{const selected=resultRows[Number(index)];if(!selected)return;$("q").value=selected[0];find();$("res").scrollIntoView({behavior:"smooth",block:"start"});}; $("res").querySelectorAll(".do-hit-row").forEach(row=>{row.setAttribute("aria-label","Open full details for DO "+resultRows[Number(row.dataset.index)]?.[0]);row.addEventListener("click",e=>{if(e.target.closest("button"))return;openDo(row.dataset.index);});}); $("res").querySelectorAll(".open-do-detail").forEach(btn=>btn.addEventListener("click",e=>{e.stopPropagation();openDo(btn.dataset.index);}));
+  const openDo=(index)=>{const selected=resultRows[Number(index)];if(!selected)return;$("q").value=selected[0];find(selected);$("res").scrollIntoView({behavior:"smooth",block:"start"});}; $("res").querySelectorAll(".do-hit-row").forEach(row=>{row.setAttribute("aria-label","Open full details for DO "+resultRows[Number(row.dataset.index)]?.[0]);row.addEventListener("click",e=>{if(e.target.closest("button"))return;openDo(row.dataset.index);});}); $("res").querySelectorAll(".open-do-detail").forEach(btn=>btn.addEventListener("click",e=>{e.stopPropagation();openDo(btn.dataset.index);}));
   return;
  }
  const r=exact[0], lift=D.L.filter(l=>norm(l[1])===norm(r[0])).sort((a,b)=>a[0]-b[0]);
