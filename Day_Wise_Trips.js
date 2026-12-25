@@ -89,7 +89,7 @@
       <div id="dtSelectedDetail"></div>
     </section>`;
     $("res").innerHTML=html;
-    $("dtBack").onclick=()=>{document.body.classList.remove("dos-only");$("anim").style.display="";$("view").style.display="";$("updateBanner").style.display="";$("msg").style.display="";$("res").innerHTML="";$("res").style.display="";};
+    $("dtBack").onclick=()=>{document.body.classList.remove("dos-only");$("anim").style.display="";$("view").style.display="";$("updateBanner").style.display="";$("msg").style.display="";$("res").innerHTML="";$("res").style.display="";if(typeof draw==="function")draw();};
     ["dtSearch","dtDay","dtMonth","dtYear","dtMine"].forEach(id=>$(id).addEventListener(id==="dtSearch"?"input":"change",render));
     $("dtClear").onclick=()=>{selectedDO="";render();};
     $("res").querySelectorAll("[data-do]").forEach(b=>b.onclick=()=>{selectedDO=b.dataset.do;render();});
