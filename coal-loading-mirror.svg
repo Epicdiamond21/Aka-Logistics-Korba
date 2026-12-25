@@ -6,15 +6,15 @@
  <linearGradient id="glass" x2="0" y2="1"><stop stop-color="#48c5e9"/><stop offset="1" stop-color="#075477"/></linearGradient>
 </defs>
 <style>
-#truck{animation:truckCycle 22s ease-in-out infinite;transform-box:view-box}
+#truck{animation:truckCycle 22s ease-in-out infinite;transform-box:view-box}\n#loaderArm{transform-box:view-box;transform-origin:330px 370px;animation:armSwing 22s ease-in-out infinite}
 #coalStream{animation:coalPour 22s ease-in-out infinite}
 #coalPile{animation:coalPileBuild 22s ease-in-out infinite}
 #wheelSpin{transform-box:fill-box;transform-origin:center;animation:wheels 22s linear infinite}
 @keyframes truckCycle{0%{transform:translateX(650px)}18%{transform:translateX(0)}62%{transform:translateX(0)}82%{transform:translateX(-700px)}100%{transform:translateX(-700px)}}
-@keyframes coalPour{0%,25%{opacity:0;transform:translateY(-18px)}31%,48%{opacity:1;transform:translateY(0)}55%,100%{opacity:0;transform:translateY(28px)}}
+@keyframes armSwing{0%,24%{transform:rotate(0deg)}32%,46%{transform:rotate(5deg)}54%,100%{transform:rotate(0deg)}}\n@keyframes coalPour{0%,25%{opacity:0;transform:translateY(-18px)}31%,48%{opacity:1;transform:translateY(0)}55%,100%{opacity:0;transform:translateY(28px)}}
 @keyframes coalPileBuild{0%,28%{opacity:0}38%,62%{opacity:1}82%,100%{opacity:0}}
 @keyframes wheels{0%,18%{transform:rotate(0)}18.1%,62%{transform:rotate(0)}62.1%,82%{transform:rotate(900deg)}82.1%,100%{transform:rotate(900deg)}}
-@media(prefers-reduced-motion:reduce){#truck,#coalStream,#coalPile,#wheelSpin{animation:none!important}}
+@media(prefers-reduced-motion:reduce){#truck,#loaderArm,#coalStream,#coalPile,#wheelSpin{animation:none!important}}
 </style>
 <g transform="translate(1600 0) scale(-1 1)">
 <rect width="1600" height="650" fill="url(#sky)"/>
@@ -51,11 +51,11 @@
  <path d="M220 380H350L375 465H205Z" fill="url(#glass)" stroke-width="7"/>
  <path d="M390 390H470V465H390Z" fill="#e99a00" stroke-width="6"/>
  <path d="M240 360H465" stroke="#f8cf36" stroke-width="14"/>
- <path d="M330 370L500 220L735 155L1005 250" fill="none" stroke="#e7a10a" stroke-width="54"/>
+ <g id="loaderArm"><path d="M330 370L500 220L735 155L1005 250" fill="none" stroke="#e7a10a" stroke-width="54"/>
  <path d="M330 370L500 220L735 155L1005 250" fill="none" stroke="#ffd12b" stroke-width="39"/>
  <path d="M500 220L735 155L1005 250" fill="none" stroke="#f8c31e" stroke-width="8"/>
  <circle cx="500" cy="220" r="18" fill="#424c57" stroke-width="6"/><circle cx="735" cy="155" r="18" fill="#424c57" stroke-width="6"/>
- <path d="M975 230L1040 245L1025 325Q1000 350 970 325L950 270Z" fill="#414c58" stroke-width="8"/>
+ <path d="M975 230L1040 245L1025 325Q1000 350 970 325L950 270Z" fill="#414c58" stroke-width="8"/></g>
 </g>
 <!-- coal stream falling into truck bed -->
 <g id="coalStream" fill="#101820"><path d="M1000 326l15 12-8 18-18-6zM1025 340l18 8-5 17-20-4zM1045 350l17 9-9 15-17-7zM1070 359l16 6-6 17-17-6zM1092 370l15 8-10 14-14-9zM1118 377l17 8-8 15-18-7zM1140 383l18 7-7 16-18-8zM1165 386l15 10-11 14-14-8z"/></g>
