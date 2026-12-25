@@ -35,7 +35,7 @@ html,body{width:100%;max-width:100%;overflow-x:hidden}
 #anim .truck{animation-duration:14s;animation-timing-function:linear;animation-iteration-count:infinite}#anim .truck-follow-1{animation-delay:-7s}
 
 @media(max-width:700px){#anim{margin-top:6px}#anim svg{min-height:105px;object-fit:cover}}
-</style></head><body>
+.glass-clock{margin-left:auto;align-self:center;min-width:112px;padding:6px 12px;border:1px solid #ffffff70;border-radius:10px;background:rgba(255,255,255,.22);backdrop-filter:blur(9px);-webkit-backdrop-filter:blur(9px);color:#17324d;text-align:center;box-shadow:0 3px 12px #10243a12;font-variant-numeric:tabular-nums}.glass-clock .clock-time{font-size:19px;font-weight:800;letter-spacing:.6px;line-height:1.2}.glass-clock .clock-date{font-size:10px;opacity:.78;margin-top:2px}@media(max-width:700px){.glass-clock{margin-left:0;min-width:95px;padding:5px 9px}.glass-clock .clock-time{font-size:16px}}</style></head><body>
 <div class="bar">
 <div class="nav-btns">
 <a class="back-link" href="./index.html" id="backNavBtn" onclick="if(history.length>1){history.back();return false;}">← Back</a>
@@ -48,7 +48,7 @@ html,body{width:100%;max-width:100%;overflow-x:hidden}
 <div><label>Destination</label><select id="fd"></select></div>
 <div><label>Heading (editable)</label><input id="ttl" type="text" size="34" value="ROAD SALE EXECUTIVE DASHBOARD - KORBA (SECL)"></div>
 <label style="color:#0f2744;font-size:13px"><input type="checkbox" id="full" checked> Image/PDF me saare DO</label><button data-a="png">Image ⬇</button><button data-a="pdf">PDF ⬇</button><button data-a="csv">CSV ⬇</button>
-<button class="g" data-a="shimg">Share</button></div><div id="updateBanner" style="padding:8px 14px;background:#eaf4ff;color:#16416b;font-size:13px;font-weight:700;border-bottom:1px solid #cfe0f3">Loading report status...</div><div id="msg"></div><div id="res"></div><div id="anim"><svg viewBox="0 0 1200 220" preserveAspectRatio="xMidYMid slice" aria-label="Coal loading animation">
+<button class="g" data-a="shimg">Share</button><div class="glass-clock" aria-label="Current date and time"><div class="clock-time" id="liveClock">--:--:--</div><div class="clock-date" id="liveClockDate">Loading date</div></div></div><div id="updateBanner" style="padding:8px 14px;background:#eaf4ff;color:#16416b;font-size:13px;font-weight:700;border-bottom:1px solid #cfe0f3">Loading report status...</div><div id="msg"></div><div id="res"></div><div id="anim"><svg viewBox="0 0 1200 220" preserveAspectRatio="xMidYMid slice" aria-label="Coal loading animation">
 <rect width="1200" height="220" fill="#8b9aa2"/><rect width="1200" height="115" fill="#aeb9bb" opacity=".38"/><path d="M0 115 Q180 92 350 116 T700 112 T1200 108 V190 H0Z" fill="#555b5b"/>
 <g class="cl" fill="#d6d9d4" opacity=".55"><path d="M120,50a18,18 0 0 1 34-6a22,22 0 0 1 40,8h-86z"/><path d="M880,38a15,15 0 0 1 29-5a18,18 0 0 1 33,7h-70z"/></g>
 <path d="M0 190 0 150 130 78 245 126 345 72 470 135 585 80 710 140 845 66 980 132 1100 76 1200 128 1200 190Z" fill="#6c5546"/><path d="M0 151 130 78 245 126 345 72 470 135 585 80 710 140 845 66 980 132 1100 76 1200 128" fill="none" stroke="#a78a70" stroke-width="7"/><path d="M0 164H120L210 132H360L455 158H610L710 125H870L960 151H1120L1200 130" fill="none" stroke="#9a7a60" stroke-width="13"/><path d="M0 177H170L260 148H420L520 174H690L790 143H960L1060 170H1200" fill="none" stroke="#493d36" stroke-width="12"/><path d="M0 188 95 173 180 188 280 163 390 188 520 172 650 190 790 165 920 190 1040 169 1200 187V200H0Z" fill="#3e3935"/><g fill="#292e31"><rect x="72" y="100" width="7" height="50"/><rect x="65" y="95" width="22" height="8"/><rect x="1070" y="98" width="8" height="42"/><path d="M1064 98h20l-10-16z"/></g><g stroke="#e2b65e" stroke-width="3" opacity=".75"><path d="M80 100v-20h22v20M1075 100V77h22v23"/></g>
@@ -70,4 +70,14 @@ html,body{width:100%;max-width:100%;overflow-x:hidden}
 
 })();
 </script><div id="view"></div>
-<script src="./RoadSale_Korba_Dashboard.js?v=46e471d5" defer></script></body></html>
+<script src="./RoadSale_Korba_Dashboard.js?v=46e471d5" defer></script><script>
+(function(){
+ const timeEl=document.getElementById("liveClock"),dateEl=document.getElementById("liveClockDate");
+ function tick(){
+  const now=new Date();
+  if(timeEl)timeEl.textContent=new Intl.DateTimeFormat("en-IN",{timeZone:"Asia/Kolkata",hour:"2-digit",minute:"2-digit",second:"2-digit",hour12:true}).format(now);
+  if(dateEl)dateEl.textContent=new Intl.DateTimeFormat("en-IN",{timeZone:"Asia/Kolkata",weekday:"short",day:"2-digit",month:"short",year:"numeric"}).format(now);
+ }
+ tick();setInterval(tick,1000);
+})();
+</script></body></html>
