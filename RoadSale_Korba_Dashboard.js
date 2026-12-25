@@ -88,7 +88,8 @@ function calc(){
  const trend=[];for(let k=m-11;k<=m;k++)trend.push([mlab(k),sum(L.filter(r=>mkey(r[0])===k),5)]);
  const daily=[];for(let s=start;s<=end;s++)daily.push([String(s-start+1),sum(M.filter(r=>r[0]===s),5)]);
  const lapsed=D.O.filter(r=>(!mine||r[1]===mine)&&(!dest||r[2]===dest)&&r[10]==="Lapsed");
- return {mine,dest,m,last,asof,active,wk,lapsed,trend,daily,M,
+ const watchlist=D.O.filter(r=>(!mine||r[1]===mine)&&(!dest||r[2]===dest)).sort((a,b)=>(a[5]||0)-(b[5]||0));
+ return {mine,dest,m,last,asof,active,watchlist,wk,lapsed,trend,daily,M,
   qty:sum(M,5),trips:sum(M,4),prev:sum(P,5),dayQty:sum(M.filter(r=>r[0]===asof),5),dayTrips:sum(M.filter(r=>r[0]===asof),4),
   avg:days?sum(M,5)/days:0,week:sum(L.filter(r=>r[0]>last-7),5)/7,need:sum(active,9),bal:sum(active,7),
   mines:group(M,3),dests:group(M,2)};
@@ -126,17 +127,17 @@ function draw(full){full=full===true;
  y+=262;const h=60+24*Math.max(c.mines.length,c.dests.length,1);
  s+=panel(16,y,578,h,"Mine-wise ("+mlab(c.m)+")")+hbars(16,y+44,578,c.mines,"#2563a8");
  s+=panel(606,y,578,h,"Destination-wise ("+mlab(c.m)+")")+hbars(606,y+44,578,c.dests,"#d98324");
- y+=h+12;const th=96+24*Math.max(c.active.length,1);
- s+=panel(16,y,1168,th,"Active DO Watchlist (current position, nearest expiry first)");
+ y+=h+12;const th=96+24*Math.max(c.watchlist.length,1);
+ s+=panel(16,y,1168,th,"DO Status Watchlist (all DOs, nearest expiry first)");
  const X=[32,112,215,370,590,672,752,832,892,975,1060,1085],H=["Mine","SO No","Destination","Transporter","SO Qty","Lifted","Balance","Days","Need/Day","7D Avg","","Status"];
  s+=R(24,y+40,1152,24,"#e4ebf5");
  H.forEach((t,i)=>s+=T(i>=4&&i<=9?X[i]+40:X[i],y+56,t,11,"#0f2744",bd+(i>=4&&i<=9?" "+rt:"")));
- c.active.forEach((r,j)=>{const yy=y+82+j*24,a=c.wk[r[0]]||0,st=r[7]<=0?["Done","#0b7a53"]:a>=r[9]?["On pace","#0b7a53"]:a>0?["Behind","#c0392b"]:["No lifting","#b7791f"];
+ c.watchlist.forEach((r,j)=>{const yy=y+82+j*24,a=c.wk[r[0]]||0,st=({"Running":["RUNNING","#087a50"],"Not Yet Started":["NOT STARTED","#b7791f"],"Lapsed":["LAPSED","#c0392b"],"Completed":["COMPLETED","#2563a8"]})[r[10]]||[String(r[10]||"—").toUpperCase(),"#64748b"];
   const v=[r[1],r[0],r[2].slice(0,22),(r[3]||"-").slice(0,32),f(r[4]),f(r[6]),f(r[7]),f(r[8]),f(r[9]),f(a)];
   v.forEach((t,i)=>s+=T(i>=4?X[i]+40:X[i],yy,t,11,"#0f2744",i>=4?rt:""));
-  s+=R(X[11],yy-13,82,18,st[1],9)+T(X[11]+41,yy,st[0],11,"#fff",mid);
+  s+=R(X[11],yy-13,82,18,st[1],9)+T(X[11]+41,yy,st[0],10,"#fff",mid);
   s+=R(24,yy+7,1152,1,"#e9edf3");});
- if(!c.active.length)s+=T(32,y+82,"No active DO for this filter",12,"#5b6b82");
+ if(!c.watchlist.length)s+=T(32,y+82,"No DO for this filter",12,"#5b6b82");
  y+=th+16;
  if(full){const A=D.O.filter(r=>(!c.mine||r[1]===c.mine)&&(!c.dest||r[2]===c.dest)),ah=82+22*(A.length+1);
   s+=panel(16,y,1168,ah,"All DO List ("+A.length+") - current position");
