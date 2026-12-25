@@ -9,15 +9,23 @@
 
   function init() {
     const bar=document.querySelector(".bar");
-    if(!bar || !Array.isArray(D.L) || !Array.isArray(D.O)) return;
+    if(!Array.isArray(D.L) || !Array.isArray(D.O)) return;
     document.querySelectorAll('button[data-a="csv"],button[data-a="shimg"]').forEach(b=>b.remove());
-    if(!$("dayTripsBtn")) {
+    if(bar && !$("dayTripsBtn")) {
       const b=document.createElement("button");
       b.id="dayTripsBtn"; b.type="button"; b.textContent="📅 Day Wise Trips";
       b.style.cssText="background:#0f766e;font-weight:800";
       b.onclick=showTrips;
       const summary=$("doSummaryBtn");
       if(summary) summary.insertAdjacentElement("afterend",b); else bar.appendChild(b);
+    }
+    const summaryHead=document.querySelector("#res .dos-head");
+    if(summaryHead && !$("dayTripsSummaryBtn")) {
+      const b=document.createElement("button");
+      b.id="dayTripsSummaryBtn"; b.type="button"; b.textContent="📅 Day Wise Trips";
+      b.style.cssText="background:#0f766e;font-weight:800";
+      b.onclick=showTrips;
+      summaryHead.appendChild(b);
     }
   }
 
