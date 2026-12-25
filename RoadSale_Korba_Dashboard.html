@@ -27,7 +27,15 @@ button,.up{padding:8px 12px;border:0;border-radius:6px;background:#0f2744;color:
 .back-link{background:#64748b}
 .back-link:hover{background:#475569}
 .home-link{background:#4338ca}
-.home-link:hover{background:#3730a3}</style></head><body>
+.home-link:hover{background:#3730a3}</style><style>
+/* Full-width responsive loading scene */
+html,body{width:100%;max-width:100%;overflow-x:hidden}
+#anim{width:100%;max-width:none;margin:8px 0 0;border-radius:0;position:relative}
+#anim svg{width:100%;height:auto;min-height:0;display:block}
+#anim .truck-follow-1{animation-delay:4s}
+#anim .truck-follow-2{animation-delay:8s}
+@media(max-width:700px){#anim{margin-top:6px}#anim svg{min-height:105px;object-fit:cover}}
+</style></head><body>
 <div class="bar">
 <div class="nav-btns">
 <a class="back-link" href="./index.html" id="backNavBtn" onclick="if(history.length>1){history.back();return false;}">← Back</a>
@@ -52,5 +60,14 @@ button,.up{padding:8px 12px;border:0;border-radius:6px;background:#0f2744;color:
 <g class="bk"><path d="M512,70 l-34,4 q-4,26 22,30 l18,-18z" fill="#59606c"/><g class="bc"><path d="M488,77 l4.5,-9 l9,-0.9 l4.5,8.1 l-5.3999999999999995,6.3 l-9,0z" fill="#23262d"/><path d="M502,74 l4.0,-8 l8,-0.8 l4.0,7.2 l-4.8,5.6 l-8,0z" fill="#23262d"/></g></g></g>
 <g class="fall"><path d="M482,104 l4.0,-8 l8,-0.8 l4.0,7.2 l-4.8,5.6 l-8,0z" fill="#23262d"/><path d="M495,92 l4.5,-9 l9,-0.9 l4.5,8.1 l-5.3999999999999995,6.3 l-9,0z" fill="#23262d"/><path d="M489,116 l3.5,-7 l7,-0.7000000000000001 l3.5,6.3 l-4.2,4.8999999999999995 l-7,0z" fill="#23262d"/><path d="M506,112 l3.0,-6 l6,-0.6000000000000001 l3.0,5.4 l-3.5999999999999996,4.199999999999999 l-6,0z" fill="#23262d"/></g>
 <g class="truck"><g class="l1"><path d="M27,124 l6.5,-13 l13,-1.3 l6.5,11.700000000000001 l-7.8,9.1 l-13,0z" fill="#23262d"/><path d="M57,124 l6.5,-13 l13,-1.3 l6.5,11.700000000000001 l-7.8,9.1 l-13,0z" fill="#23262d"/><path d="M87,124 l6.5,-13 l13,-1.3 l6.5,11.700000000000001 l-7.8,9.1 l-13,0z" fill="#23262d"/><path d="M117,124 l6.5,-13 l13,-1.3 l6.5,11.700000000000001 l-7.8,9.1 l-13,0z" fill="#23262d"/></g><g class="l2"><path d="M42,112 l6.5,-13 l13,-1.3 l6.5,11.700000000000001 l-7.8,9.1 l-13,0z" fill="#23262d"/><path d="M72,110 l6.5,-13 l13,-1.3 l6.5,11.700000000000001 l-7.8,9.1 l-13,0z" fill="#23262d"/><path d="M102,112 l6.5,-13 l13,-1.3 l6.5,11.700000000000001 l-7.8,9.1 l-13,0z" fill="#23262d"/></g><g class="l3"><path d="M57,99 l6.5,-13 l13,-1.3 l6.5,11.700000000000001 l-7.8,9.1 l-13,0z" fill="#23262d"/><path d="M85,98 l6.5,-13 l13,-1.3 l6.5,11.700000000000001 l-7.8,9.1 l-13,0z" fill="#23262d"/><path d="M72,88 l6.5,-13 l13,-1.3 l6.5,11.700000000000001 l-7.8,9.1 l-13,0z" fill="#23262d"/></g><path d="M5,122h165l-18,44H28z" fill="#f2b705"/><path d="M5,122h165v7H5z" fill="#c99400"/><rect x="25" y="166" width="185" height="12" fill="#2a2e37"/>
-<path d="M172,130h34l16,24v18h-50z" fill="#f2b705"/><path d="M180,136h23l11,17h-34z" fill="#7fb8d8"/><rect x="214" y="160" width="8" height="8" fill="#fff6c2"/><g class="wh" style="transform-origin:50px 184px"><circle cx="50" cy="184" r="18" fill="#1f232b"/><circle cx="50" cy="184" r="8.1" fill="#c9ced8"/><path d="M41.9,184h16.2M50,175.9v16.2" stroke="#5b6472" stroke-width="2"/></g><g class="wh" style="transform-origin:95px 184px"><circle cx="95" cy="184" r="18" fill="#1f232b"/><circle cx="95" cy="184" r="8.1" fill="#c9ced8"/><path d="M86.9,184h16.2M95,175.9v16.2" stroke="#5b6472" stroke-width="2"/></g><g class="wh" style="transform-origin:190px 184px"><circle cx="190" cy="184" r="18" fill="#1f232b"/><circle cx="190" cy="184" r="8.1" fill="#c9ced8"/><path d="M181.9,184h16.2M190,175.9v16.2" stroke="#5b6472" stroke-width="2"/></g></g></svg></div><div id="view"></div>
+<path d="M172,130h34l16,24v18h-50z" fill="#f2b705"/><path d="M180,136h23l11,17h-34z" fill="#7fb8d8"/><rect x="214" y="160" width="8" height="8" fill="#fff6c2"/><g class="wh" style="transform-origin:50px 184px"><circle cx="50" cy="184" r="18" fill="#1f232b"/><circle cx="50" cy="184" r="8.1" fill="#c9ced8"/><path d="M41.9,184h16.2M50,175.9v16.2" stroke="#5b6472" stroke-width="2"/></g><g class="wh" style="transform-origin:95px 184px"><circle cx="95" cy="184" r="18" fill="#1f232b"/><circle cx="95" cy="184" r="8.1" fill="#c9ced8"/><path d="M86.9,184h16.2M95,175.9v16.2" stroke="#5b6472" stroke-width="2"/></g><g class="wh" style="transform-origin:190px 184px"><circle cx="190" cy="184" r="18" fill="#1f232b"/><circle cx="190" cy="184" r="8.1" fill="#c9ced8"/><path d="M181.9,184h16.2M190,175.9v16.2" stroke="#5b6472" stroke-width="2"/></g></g></svg></div><script>
+/* Add two more coal trucks, following the lead truck in sequence. */
+(function(){
+ const svg=document.querySelector("#anim svg");
+ const lead=svg&&svg.querySelector("g.truck");
+ if(!lead||svg.querySelector(".truck-follow-1"))return;
+ const second=lead.cloneNode(true);second.setAttribute("class","truck truck-follow-1");svg.appendChild(second);
+ const third=lead.cloneNode(true);third.setAttribute("class","truck truck-follow-2");svg.appendChild(third);
+})();
+</script><div id="view"></div>
 <script src="./RoadSale_Korba_Dashboard.js?v=46e471d5" defer></script></body></html>
