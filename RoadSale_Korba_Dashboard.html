@@ -8,7 +8,15 @@ select,input[type=text]{padding:7px;border:1px solid #c6cfdc;border-radius:6px;f
 button,.up{padding:8px 12px;border:0;border-radius:6px;background:#0f2744;color:#fff;font-size:13px;cursor:pointer}
 .up{background:#0b7a53;display:inline-block;color:#fff}.g{background:#128c4a}
 #msg{padding:6px 14px;font-size:14px;font-weight:bold}#q{padding:7px;border:1px solid #c6cfdc;border-radius:6px;font-size:13px}#res{max-width:1200px;margin:0 auto;font-size:13px;overflow-x:auto}#res table{width:100%;border-collapse:collapse;background:#fff}#res th,#res td{padding:7px 8px;border-bottom:1px solid #e4ebf5;text-align:left;white-space:nowrap}#res th{background:#e4ebf5}#view{max-width:1200px;margin:8px auto}#view svg{width:100%;height:auto;display:block}
-#anim{max-width:1200px;margin:8px auto 0;border-radius:10px;overflow:hidden}#anim svg{display:block;width:100%;height:auto;min-height:110px}#anim .truck,#anim .arm,#anim .bk,#anim .bc,#anim .fall,#anim [class^=l]{animation-duration:12s;animation-iteration-count:infinite;animation-timing-function:ease-in-out}#anim .truck{animation-name:drive}#anim .arm{animation-name:arm;transform-origin:660px 128px}#anim .bk{animation-name:bk;transform-origin:507px 76px}#anim .bc{animation-name:bc}#anim .fall{animation-name:fall;opacity:0}#anim .l1{animation-name:l1}#anim .l2{animation-name:l2}#anim .l3{animation-name:l3}#anim .wh{animation:spin 12s ease-in-out infinite}#anim .cl{animation:cloud 30s ease-in-out infinite alternate}@keyframes drive{0%{transform:translateX(-260px)}24%{transform:translateX(420px)}75%{transform:translateX(420px)}100%{transform:translateX(1260px)}}@keyframes arm{0%{transform:rotate(-10deg)}20%{transform:rotate(-10deg)}27%{transform:rotate(-35deg)}34%{transform:rotate(0deg)}39%{transform:rotate(0deg)}45%{transform:rotate(-35deg)}51%{transform:rotate(0deg)}56%{transform:rotate(0deg)}62%{transform:rotate(-35deg)}68%{transform:rotate(0deg)}73%{transform:rotate(0deg)}82%{transform:rotate(-10deg)}100%{transform:rotate(-10deg)}}@keyframes bk{0%{transform:rotate(0deg)}34%{transform:rotate(0deg)}36%{transform:rotate(-55deg)}39%{transform:rotate(-55deg)}42%{transform:rotate(0deg)}51%{transform:rotate(0deg)}53%{transform:rotate(-55deg)}56%{transform:rotate(-55deg)}59%{transform:rotate(0deg)}68%{transform:rotate(0deg)}70%{transform:rotate(-55deg)}73%{transform:rotate(-55deg)}76%{transform:rotate(0deg)}100%{transform:rotate(0deg)}}@keyframes bc{0%{opacity:0}27%{opacity:0}28%{opacity:1}35%{opacity:1}36%{opacity:0}45%{opacity:0}46%{opacity:1}52%{opacity:1}53%{opacity:0}62%{opacity:0}63%{opacity:1}69%{opacity:1}70%{opacity:0}100%{opacity:0}}@keyframes fall{0%{opacity:0;transform:translateY(-14px)}34.5%{opacity:0;transform:translateY(-14px)}35%{opacity:1;transform:translateY(-10px)}38%{opacity:1;transform:translateY(22px)}38.5%{opacity:0;transform:translateY(22px)}51.5%{opacity:0;transform:translateY(-14px)}52%{opacity:1;transform:translateY(-10px)}55%{opacity:1;transform:translateY(22px)}55.5%{opacity:0;transform:translateY(22px)}68.5%{opacity:0;transform:translateY(-14px)}69%{opacity:1;transform:translateY(-10px)}72%{opacity:1;transform:translateY(22px)}72.5%{opacity:0;transform:translateY(22px)}100%{opacity:0;transform:translateY(-14px)}}@keyframes l1{0%{opacity:0}37%{opacity:0}38%{opacity:1}100%{opacity:1}}@keyframes l2{0%{opacity:0}54%{opacity:0}55%{opacity:1}100%{opacity:1}}@keyframes l3{0%{opacity:0}71%{opacity:0}72%{opacity:1}100%{opacity:1}}@keyframes spin{0%{transform:rotate(0deg)}24%{transform:rotate(1440deg)}75%{transform:rotate(1440deg)}100%{transform:rotate(3240deg)}}@keyframes cloud{to{transform:translateX(90px)}}</style></head><body>
+#anim{max-width:1200px;margin:8px auto 0;border-radius:10px;overflow:hidden}#anim svg{display:block;width:100%;height:auto;min-height:110px}
+.update-banner{margin:10px 14px;padding:11px 16px;border-radius:10px;background:linear-gradient(90deg,#0f2744,#185b86);color:#fff;font-weight:700;font-size:13px;box-shadow:0 4px 14px #102c4b22}
+.do-result{background:#fff;border:1px solid #dce5ef;border-radius:14px;padding:18px;margin:12px 0;box-shadow:0 8px 24px #0f274410}
+.do-result h2{margin:0 0 14px;color:#0f2744;font-size:20px}.do-result h3{margin:22px 0 10px;color:#17476b}
+.do-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.do-kpi{background:#f2f6fa;border:1px solid #e2eaf2;border-radius:9px;padding:11px;min-width:0}
+.do-kpi span{display:block;color:#62748a;font-size:11px;margin-bottom:6px}.do-kpi strong{font-size:15px;color:#102e4d;overflow-wrap:anywhere}
+.table-wrap{overflow-x:auto}#res table{min-width:760px}#res th{position:sticky;top:0}
+@media(max-width:700px){.bar{align-items:stretch;padding:10px;gap:9px}.bar>div,.bar>label,.bar>button{flex:1 1 140px}.bar input[type=text],.bar select{max-width:100%;box-sizing:border-box}#res{padding:0 8px}.do-result{padding:12px}.do-result h2{font-size:17px}.update-banner{margin:8px;font-size:12px}}#anim .truck,#anim .arm,#anim .bk,#anim .bc,#anim .fall,#anim [class^=l]{animation-duration:12s;animation-iteration-count:infinite;animation-timing-function:ease-in-out}#anim .truck{animation-name:drive}#anim .arm{animation-name:arm;transform-origin:660px 128px}#anim .bk{animation-name:bk;transform-origin:507px 76px}#anim .bc{animation-name:bc}#anim .fall{animation-name:fall;opacity:0}#anim .l1{animation-name:l1}#anim .l2{animation-name:l2}#anim .l3{animation-name:l3}#anim .wh{animation:spin 12s ease-in-out infinite}#anim .cl{animation:cloud 30s ease-in-out infinite alternate}@keyframes drive{0%{transform:translateX(-260px)}24%{transform:translateX(420px)}75%{transform:translateX(420px)}100%{transform:translateX(1260px)}}@keyframes arm{0%{transform:rotate(-10deg)}20%{transform:rotate(-10deg)}27%{transform:rotate(-35deg)}34%{transform:rotate(0deg)}39%{transform:rotate(0deg)}45%{transform:rotate(-35deg)}51%{transform:rotate(0deg)}56%{transform:rotate(0deg)}62%{transform:rotate(-35deg)}68%{transform:rotate(0deg)}73%{transform:rotate(0deg)}82%{transform:rotate(-10deg)}100%{transform:rotate(-10deg)}}@keyframes bk{0%{transform:rotate(0deg)}34%{transform:rotate(0deg)}36%{transform:rotate(-55deg)}39%{transform:rotate(-55deg)}42%{transform:rotate(0deg)}51%{transform:rotate(0deg)}53%{transform:rotate(-55deg)}56%{transform:rotate(-55deg)}59%{transform:rotate(0deg)}68%{transform:rotate(0deg)}70%{transform:rotate(-55deg)}73%{transform:rotate(-55deg)}76%{transform:rotate(0deg)}100%{transform:rotate(0deg)}}@keyframes bc{0%{opacity:0}27%{opacity:0}28%{opacity:1}35%{opacity:1}36%{opacity:0}45%{opacity:0}46%{opacity:1}52%{opacity:1}53%{opacity:0}62%{opacity:0}63%{opacity:1}69%{opacity:1}70%{opacity:0}100%{opacity:0}}@keyframes fall{0%{opacity:0;transform:translateY(-14px)}34.5%{opacity:0;transform:translateY(-14px)}35%{opacity:1;transform:translateY(-10px)}38%{opacity:1;transform:translateY(22px)}38.5%{opacity:0;transform:translateY(22px)}51.5%{opacity:0;transform:translateY(-14px)}52%{opacity:1;transform:translateY(-10px)}55%{opacity:1;transform:translateY(22px)}55.5%{opacity:0;transform:translateY(22px)}68.5%{opacity:0;transform:translateY(-14px)}69%{opacity:1;transform:translateY(-10px)}72%{opacity:1;transform:translateY(22px)}72.5%{opacity:0;transform:translateY(22px)}100%{opacity:0;transform:translateY(-14px)}}@keyframes l1{0%{opacity:0}37%{opacity:0}38%{opacity:1}100%{opacity:1}}@keyframes l2{0%{opacity:0}54%{opacity:0}55%{opacity:1}100%{opacity:1}}@keyframes l3{0%{opacity:0}71%{opacity:0}72%{opacity:1}100%{opacity:1}}@keyframes spin{0%{transform:rotate(0deg)}24%{transform:rotate(1440deg)}75%{transform:rotate(1440deg)}100%{transform:rotate(3240deg)}}@keyframes cloud{to{transform:translateX(90px)}}</style></head><body>
 <div class="bar">
 <label class="up">⬆ Excel Upload<input id="file" type="file" hidden></label>
 <div><label>🔍 DO / SO No.</label><input id="q" type="search" size="14" placeholder="number likhein"></div>
@@ -18,7 +26,7 @@ button,.up{padding:8px 12px;border:0;border-radius:6px;background:#0f2744;color:
 <div><label>Heading (editable)</label><input id="ttl" type="text" size="34" value="ROAD SALE EXECUTIVE DASHBOARD - KORBA (SECL)"></div>
 <label style="color:#0f2744;font-size:13px"><input type="checkbox" id="full" checked> Image/PDF me saare DO</label><button data-a="xl">Excel ⬇</button><button data-a="shxl">Share Excel</button><button data-a="png">Image ⬇</button><button data-a="pdf">PDF ⬇</button><button data-a="csv">CSV ⬇</button>
 <button class="g" data-a="wa">WhatsApp</button><button data-a="mail">Mail</button><button data-a="shimg">Share Image</button><button data-a="shpdf">Share PDF</button>
-</div><div id="msg"></div><div id="res"></div><div id="anim"><svg viewBox="0 0 1200 220" preserveAspectRatio="xMidYMid slice" aria-label="Coal loading animation">
+</div><div id="updateBanner" class="update-banner">📊 Report data checking...</div><div id="msg"></div><div id="res"></div><div id="anim"><svg viewBox="0 0 1200 220" preserveAspectRatio="xMidYMid slice" aria-label="Coal loading animation">
 <rect width="1200" height="220" fill="#cfeafb"/>
 <g class="cl" fill="#fff"><path d="M120,50a18,18 0 0 1 34-6a22,22 0 0 1 40,8h-86z"/><path d="M880,38a15,15 0 0 1 29-5a18,18 0 0 1 33,7h-70z"/></g>
 <path d="M0,190 210,60 420,190z M260,190 560,85 820,190z M700,190 960,55 1200,190z" fill="#9a7b69"/>
@@ -195,12 +203,33 @@ const act={xl:()=>save(xlBlob(),XLNAME),shxl:()=>share(xlBlob(),XLNAME),png:asyn
  mail:()=>location.href="mailto:?subject="+encodeURIComponent($("ttl").value)+"&body="+encodeURIComponent(summary()),
  shimg:async()=>share(await blobOf(await canvas(),"image/png"),fname("png")),shpdf:async()=>share(await pdfBlob(),fname("pdf"))};
 document.querySelectorAll("button[data-a]").forEach(b=>b.onclick=()=>act[b.dataset.a]());
-function find(){const q=$("q").value.trim();if(!q||!D){$("res").innerHTML="";return}
- const hit=D.O.filter(r=>r[0].includes(q));
+function find(){
+ const q=$("q").value.trim();
+ if(!q||!D){$("res").innerHTML="";return}
+ const norm=v=>String(v??"").replace(/\\s+/g,"").toLowerCase();
+ const exact=D.O.filter(r=>norm(r[0])===norm(q));
+ const hit=exact.length?exact:D.O.filter(r=>norm(r[0]).includes(norm(q)));
  const H=["SO / DO No","Mine","Destination","Transporter","SO Qty","Lifted","Balance","Validity","Bal Days","Status","Last Lifting"];
- $("res").innerHTML=hit.length?"<table><tr>"+H.map(h=>"<th>"+h+"</th>").join("")+"</tr>"+hit.slice(0,10).map(r=>{const last=D.L.reduce((a,l)=>l[1]===r[0]?Math.max(a,l[0]):a,0);
-   return "<tr>"+[r[0],r[1],r[2],r[3]||"-",f(r[4]),f(r[6],2),f(r[7],2),dlab(r[5]),f(r[8]),r[10],dlab(last)].map(v=>"<td>"+esc(v)+"</td>").join("")+"</tr>"}).join("")+"</table>"+(hit.length>10?"<p>"+hit.length+" match mile, 10 dikh rahe hain. Poora number likhein.</p>":"")
-  :"<p>Ye number DO LIST me nahi mila.</p>";}
+ if(!hit.length){$("res").innerHTML="<p>Ye DO number DO LIST me nahi mila.</p>";return}
+ if(!exact.length){
+  $("res").innerHTML="<p>"+hit.length+" DO match hue. Poora DO number type karein, tab usi DO ki detail dikhegi.</p><table><tr>"+H.map(h=>"<th>"+h+"</th>").join("")+"</tr>"+hit.slice(0,30).map(r=>"<tr>"+[r[0],r[1],r[2],r[3]||"-",f(r[4]),f(r[6],2),f(r[7],2),dlab(r[5]),f(r[8]),r[10],dlab(D.L.reduce((a,l)=>l[1]===r[0]?Math.max(a,l[0]):a,0))].map(v=>"<td>"+esc(v)+"</td>").join("")+"</tr>").join("")+"</table>";
+  return;
+ }
+ const r=exact[0], lift=D.L.filter(l=>norm(l[1])===norm(r[0])).sort((a,b)=>a[0]-b[0]);
+ const last=lift.reduce((a,l)=>Math.max(a,l[0]),0);
+ const total=lift.reduce((a,l)=>a+l[5],0), trips=lift.reduce((a,l)=>a+l[4],0);
+ const card=(label,value)=>"<div class='do-kpi'><span>"+label+"</span><strong>"+value+"</strong></div>";
+ $("res").innerHTML="<section class='do-result'><h2>DO DETAILS — "+esc(r[0])+"</h2><div class='do-kpis'>"+
+  card("Mine",esc(r[1]))+card("Destination",esc(r[2]))+card("Transporter",esc(r[3]||"-"))+
+  card("SO Quantity",f(r[4])+" MT")+card("Total Lifted (from lifting sheet)",f(total,2)+" MT")+
+  card("Balance (DO List)",f(r[7],2)+" MT")+card("Total Trips",f(trips))+
+  card("Last Lifting",dlab(last))+card("Status",esc(r[10]))+"</div>"+
+  "<h3>Date-wise Lifting ("+lift.length+" entries)</h3>"+
+  (lift.length?"<div class='table-wrap'><table><thead><tr><th>Date</th><th>DO / SO No.</th><th>Destination</th><th>Mine</th><th>Trips</th><th>Lifted Qty (MT)</th></tr></thead><tbody>"+
+  lift.map(l=>"<tr>"+[dlab(l[0]),l[1],l[2],l[3],f(l[4]),f(l[5],2)].map(v=>"<td>"+esc(v)+"</td>").join("")+"</tr>").join("")+
+  "</tbody><tfoot><tr><th colspan='4'>TOTAL</th><th>"+f(trips)+"</th><th>"+f(total,2)+" MT</th></tr></tfoot></table></div>":"<p>Is DO ki date-wise lifting entry nahi mili.</p>")+
+  "</section>";
+}
 $("q").oninput=find;
 function init(){const uniq=i=>[...new Set(D.L.map(r=>r[i]).concat(D.O.map(r=>r[i===3?1:2])))].filter(Boolean).sort();
  const opt=(v,t)=>`<option value="${esc(v)}">${esc(t)}</option>`;
@@ -208,7 +237,11 @@ function init(){const uniq=i=>[...new Set(D.L.map(r=>r[i]).concat(D.O.map(r=>r[i
  find();$("fn").innerHTML=opt("","All")+uniq(3).map(x=>opt(x,x)).join("");$("fd").innerHTML=opt("","All")+uniq(2).map(x=>opt(x,x)).join("");draw();}
 ["fm","fn","fd","ttl"].forEach(i=>$(i).oninput=draw);
 $("file").onchange=async e=>{const file=e.target.files[0];if(!file)return;$("msg").textContent="File padh raha hai...";
- try{const buf=await file.arrayBuffer();D=await readBook(buf);XL=buf;XLNAME=file.name;init();$("msg").textContent=`✔ ${file.name}: ${D.L.length} lifting entries, ${D.O.length} DOs update ho gaye`;}
+ try{const buf=await file.arrayBuffer();D=await readBook(buf);XL=buf;XLNAME=file.name;init();updateAsOf();$("msg").textContent=`✔ ${file.name}: ${D.L.length} lifting entries, ${D.O.length} DOs loaded in this browser. Shared cloud update abhi configure karna baaki hai.`;}
  catch(err){$("msg").textContent="✖ "+err.message+" (purana data dikh raha hai)";}e.target.value="";};
-if(D)init();
+function updateAsOf(){
+ const latest=D&&D.L.length?D.L.reduce((a,r)=>Math.max(a,r[0]),0):0;
+ $("updateBanner").textContent=latest?"📊 REPORT UPDATED THROUGH "+dlab(latest)+"  |  Lifting entries: "+f(D.L.length)+"  |  DO records: "+f(D.O.length):"📊 No report data loaded";
+}
+if(D){updateAsOf();init();}
 </script></body></html>
