@@ -46,20 +46,21 @@ async function readBook(buf){
   const d=new Date(s);return Number.isNaN(d.getTime())?null:Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5+25569;
  };
  /* Columns are found by their header names, so adding a column (e.g. MODE) cannot shift the data */
- async function table(name,need){
+ async function table(name,need,optional=[]){
   const all=await rows(name),key=v=>txt(v).replace(/[^a-z0-9]/gi,"").toUpperCase();
   const head=all.find(o=>Object.keys(o).some(c=>key(o[c])==="SONO"));
   if(!head)throw Error('Sheet "'+name+'" me "SO No" header nahi mila');
   const col={};Object.keys(head).forEach(c=>{if(c!=="r")col[key(head[c])]=c;});
   const cols=need.map(h=>{const c=col[key(h)];if(!c)throw Error('Sheet "'+name+'" me column "'+h+'" nahi mila');return c;});
-  return all.filter(o=>o.r>head.r).map(o=>cols.map(c=>o[c]));
+  const optionalCols=optional.map(h=>{const k=Object.keys(col).find(x=>x.includes(key(h)));return k?col[k]:null;});
+  return all.filter(o=>o.r>head.r).map(o=>cols.concat(optionalCols).map(c=>c?o[c]:""));
  }
  const L=(await table("DAY WISE LIFTING",["Date","SO No.","Plant Name","Mines","Nos of Trips","Lifted Qty(MT)"]))
    .filter(v=>day(v[0])>0&&txt(v[5])!=="")
    .map(v=>[Math.floor(day(v[0])),txt(v[1]),txt(v[2]),txt(v[3]),num(v[4]),num(v[5])]);
- const O=(await table("DO LIST",["SO No","Source / Mine","Destination","Transporter","SO Qty","Validity date","Total Lifted Qty","Balance Quantity","Bal Days","Asking Qty/Day","DO Status","Asking Trip/ Day"]))
+ const O=(await table("DO LIST",["SO No","Source / Mine","Destination","Transporter","SO Qty","Validity date","Total Lifted Qty","Balance Quantity","Bal Days","Asking Qty/Day","DO Status","Asking Trip/ Day"],["FSA"]))
    .filter(v=>txt(v[0]))
-   .map(v=>[txt(v[0]),txt(v[1]),txt(v[2]),txt(v[3]),num(v[4]),num(day(v[5])),num(v[6]),num(v[7]),num(v[8]),num(v[9]),txt(v[10]),num(v[11])]);
+   .map(v=>[txt(v[0]),txt(v[1]),txt(v[2]),txt(v[3]),num(v[4]),num(day(v[5])),num(v[6]),num(v[7]),num(v[8]),num(v[9]),txt(v[10]),num(v[11]),txt(v[12])]);
  if(!L.length)throw Error("Lifting data nahi mila");
  if(O.length&&!O.some(r=>r[10]))throw Error("Formula values khali hain. File ko Excel me khol kar Save karein, phir upload karein");
  return {L,O};
