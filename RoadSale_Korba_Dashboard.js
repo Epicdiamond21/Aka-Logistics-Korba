@@ -352,7 +352,7 @@ $("file").onchange=async e=>{const file=e.target.files[0];if(!file)return;$("msg
  catch(err){$("msg").textContent="✖ "+err.message+" (purana data dikh raha hai)";}e.target.value="";};
 function updateAsOf(){
  const latest=D&&D.L.length?D.L.reduce((a,r)=>Math.max(a,r[0]),0):0;
- $("updateBanner").textContent=latest?"📊 REPORT UPDATED THROUGH "+dlab(latest)+"  |  Lifting entries: "+f(D.L.length)+"  |  DO records: "+f(D.O.length):"📊 No report data loaded";
+ const status=latest?"📊 REPORT UPDATED THROUGH "+dlab(latest)+"  |  LIFTING ENTRIES: "+f(D.L.length)+"  |  DO RECORDS: "+f(D.O.length):"📊 NO REPORT DATA LOADED"; $("updateBanner").innerHTML='<span class="marquee-track">'+status+'　　✦　 AKA LOGISTICS KORBA　　✦　　'+status+'</span>';
 }
 function normalizeDoStatuses(){
  if(!D||!Array.isArray(D.O))return;
