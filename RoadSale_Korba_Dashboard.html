@@ -22,9 +22,17 @@ button,.up{padding:8px 12px;border:0;border-radius:6px;background:#0f2744;color:
 .do-result tfoot th{background:#e7eff8}
 .do-note{font-size:12px;color:#52677d;margin-top:16px}
 .do-search-row{display:flex;gap:6px;align-items:center}.do-search-row input{height:34px;min-width:150px}.do-search-row button{height:34px;background:#087a50;font-weight:700}.do-search-row button:hover{background:#066640}
- #res .open-do-detail{background:#087a50;color:#fff;border:0;border-radius:5px;padding:7px 10px;font-weight:700;cursor:pointer;white-space:nowrap}#res .open-do-detail:hover{background:#065f3e}#res .do-hit-row:hover{background:#eef7ff}#res .do-hit-row td{cursor:pointer}body.doview #anim,body.doview #view,body.doview .bar>:not(.do-search){display:none}.bar{background:linear-gradient(100deg,#eef2ff,#fdf2f8,#fff7ed)}.bar button[data-a],.bar .up{transition:transform .15s}.bar button[data-a]:hover,.bar .up:hover{transform:translateY(-3px)}button[data-a="png"]{background:#2563eb}button[data-a="pdf"]{background:#db2777}button[data-a="csv"]{background:#ea580c}#res th{background:linear-gradient(#ede9fe,#e0e7ff);color:#312e81}.home-link{padding:8px 12px;border-radius:6px;background:#4338ca;color:#fff;font-size:13px;text-decoration:none}</style></head><body>
+ #res .open-do-detail{background:#087a50;color:#fff;border:0;border-radius:5px;padding:7px 10px;font-weight:700;cursor:pointer;white-space:nowrap}#res .open-do-detail:hover{background:#065f3e}#res .do-hit-row:hover{background:#eef7ff}#res .do-hit-row td{cursor:pointer}body.doview #anim,body.doview #view,body.doview .bar>:not(.do-search):not(.nav-btns){display:none}.bar{background:linear-gradient(100deg,#eef2ff,#fdf2f8,#fff7ed)}.bar button[data-a],.bar .up{transition:transform .15s}.bar button[data-a]:hover,.bar .up:hover{transform:translateY(-3px)}button[data-a="png"]{background:#2563eb}button[data-a="pdf"]{background:#db2777}button[data-a="csv"]{background:#ea580c}#res th{background:linear-gradient(#ede9fe,#e0e7ff);color:#312e81}.nav-btns{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.home-link,.back-link{padding:8px 12px;border-radius:6px;color:#fff;font-size:13px;text-decoration:none;font-weight:700;white-space:nowrap;border:0;cursor:pointer;display:inline-block}
+.back-link{background:#64748b}
+.back-link:hover{background:#475569}
+.home-link{background:#4338ca}
+.home-link:hover{background:#3730a3}</style></head><body>
 <div class="bar">
-<a class="home-link" href="./index.html">← Home</a>
+<div class="nav-btns">
+<a class="back-link" href="./index.html" id="backNavBtn" onclick="if(history.length>1){history.back();return false;}">← Back</a>
+<a class="home-link" href="./index.html" id="homeNavBtn">Home</a>
+</div>
 <label class="up">⬆ Excel Upload<input id="file" type="file" hidden></label>
 <div class="do-search"><label>🔍 DO / SO No.</label><div class="do-search-row"><input id="q" type="search" size="14" placeholder="DO number likhein"><button type="button" id="doSearchBtn">Search</button></div></div>
 <div><label>Month</label><select id="fm"></select></div>
