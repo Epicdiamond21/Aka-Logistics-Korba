@@ -231,6 +231,29 @@ function find(selectedDo){
  $("saveThisDoImage").onclick=saveThisDoImage;
  {const back=document.createElement("button");back.type="button";back.className="open-do-detail";back.textContent=DOVIEW?"← Saare DO":"← Back";back.onclick=()=>{$("q").value="";find();};$("res").prepend(back);}
 }
+function renderDOSummary(){
+ const mine=$("fn").value,dest=$("fd").value;
+ const base=D.O.filter(r=>(!mine||r[1]===mine)&&(!dest||r[2]===dest));
+ const groups=[
+  {name:"RUNNING DO's",status:"Running",color:"#087a50"},
+  {name:"YET TO START DO's",status:"Not Yet Started",color:"#b45309"}
+ ];
+ const total=(rows,i)=>rows.reduce((a,r)=>a+(Number(r[i])||0),0);
+ let html="<section class='do-result'><h2>DO SUMMARY</h2><p class='do-note'>Current DO position · Click any DO to open its complete details.</p><div class='do-kpis'>";
+ groups.forEach(g=>{const rows=base.filter(r=>r[10]===g.status);html+="<div class='do-kpi'><span>"+g.name+"</span><strong>"+rows.length+" DO's</strong><span>Balance: "+f(total(rows,7),2)+" MT</span></div>";});
+ html+="</div>";
+ groups.forEach(g=>{
+  const rows=base.filter(r=>r[10]===g.status).sort((a,b)=>(a[5]||0)-(b[5]||0));
+  html+="<h3 style='color:"+g.color+"'>"+g.name+" ("+rows.length+")</h3>";
+  if(!rows.length){html+="<p class='do-note'>No DO found in this category for selected Mine / Destination.</p>";return;}
+  html+="<div class='table-wrap'><table><thead><tr><th>DO / SO No.</th><th>Mine</th><th>Destination</th><th>Transporter</th><th>DO Qty (MT)</th><th>Lifted (MT)</th><th>Balance (MT)</th><th>Validity</th><th>Open</th></tr></thead><tbody>";
+  rows.forEach((r,i)=>{html+="<tr><td>"+esc(r[0])+"</td><td>"+esc(r[1])+"</td><td>"+esc(r[2])+"</td><td>"+esc(r[3]||"-")+"</td><td>"+f(r[4],2)+"</td><td>"+f(r[6],2)+"</td><td><b>"+f(r[7],2)+"</b></td><td>"+dlab(r[5])+"</td><td><button type='button' class='open-do-detail' data-do='"+esc(r[0])+"'>Full Details</button></td></tr>";});
+  html+="</tbody><tfoot><tr><th colspan='4'>TOTAL</th><th>"+f(total(rows,4),2)+"</th><th>"+f(total(rows,6),2)+"</th><th>"+f(total(rows,7),2)+"</th><th colspan='2'></th></tr></tfoot></table></div>";
+ });
+ html+="</section>";$("res").innerHTML=html;
+ $("res").querySelectorAll("[data-do]").forEach(btn=>btn.addEventListener("click",()=>{$("q").value=btn.dataset.do;find();$("res").scrollIntoView({behavior:"smooth",block:"start"});}));
+ $("res").scrollIntoView({behavior:"smooth",block:"start"});
+}
 function saveThisDoImage(){
  const node=document.querySelector("#res .do-result");if(!node)return;
  const clone=node.cloneNode(true);const btn=clone.querySelector("button");if(btn)btn.remove();
@@ -241,6 +264,7 @@ function saveThisDoImage(){
  const svg='<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="'+height+'"><foreignObject x="0" y="0" width="1500" height="'+height+'">'+html+'</foreignObject></svg>';
  const img=new Image();img.onload=()=>{holder.remove();const c=document.createElement("canvas");c.width=3000;c.height=height*2;const g=c.getContext("2d");g.fillStyle="#fff";g.fillRect(0,0,c.width,c.height);g.drawImage(img,0,0,c.width,c.height);c.toBlob(blob=>{if(blob)save(blob,"AKA_DO_"+String(window.__currentDoNumber||"details")+".png");else alert("Image export failed. Please try again.");},"image/png");};img.onerror=()=>{holder.remove();alert("Image export failed. Please try again.");};img.src="data:image/svg+xml;charset=utf-8,"+encodeURIComponent(svg);
 }
+$("doSummaryBtn").onclick=renderDOSummary;
 $("q").oninput=()=>find();
 $("doSearchBtn").onclick=()=>{find();$("res").scrollIntoView({behavior:"smooth",block:"start"});};
 $("q").addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();find();$("res").scrollIntoView({behavior:"smooth",block:"start"});}});
