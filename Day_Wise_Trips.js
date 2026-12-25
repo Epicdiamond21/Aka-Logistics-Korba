@@ -49,8 +49,8 @@
     $("updateBanner")?.style.setProperty("display","none");
     $("msg")?.style.setProperty("display","none");
     $("res").style.display="block";
-    selectedDO="";
-    render();
+    selectedDO=new URLSearchParams(window.location.search).get("do") || "";
+    if(selectedDO) renderSelectedPage(); else render();
     window.scrollTo(0,0);
   }
 
@@ -110,22 +110,38 @@
       <div id="dtSelectedDetail"></div>
     </section>`;
     $("res").innerHTML=html;
-    $("dtBack").onclick=()=>{const url=new URL(window.location.href);url.searchParams.delete("page");url.searchParams.delete("do");window.location.href=url.pathname+url.search+url.hash;};
+    $("dtBack").onclick=()=>{const url=new URL(window.location.href);url.searchParams.delete("do");window.location.href=url.pathname+url.search+url.hash;};
     ["dtSearch","dtDay","dtMonth","dtYear","dtMine"].forEach(id=>$(id).addEventListener(id==="dtSearch"?"input":"change",render));
     $("dtClear").onclick=()=>{selectedDO="";render();};
     if(selectedDO) renderSelected();
   }
 
-  function renderSelected(){
+  function renderSelectedPage(){
     const o=D.O.find(x=>String(x[0])===String(selectedDO));
-    if(!o)return;
-    const v={day:$("dtDay").value,month:$("dtMonth").value,year:$("dtYear").value,mine:$("dtMine").value};
-    const entries=D.L.filter(l=>String(l[1])===String(selectedDO)&&(!v.day||dateKey(l[0])===v.day)&&(!v.month||dateKey(l[0]).startsWith(v.month))&&(!v.year||dateObj(l[0]).getUTCFullYear()===Number(v.year))&&(!v.mine||l[3]===v.mine)).sort((a,b)=>a[0]-b[0]);
-    const byDate=new Map();entries.forEach(l=>{const k=dateKey(l[0]);if(!byDate.has(k))byDate.set(k,{serial:l[0],trips:0,mt:0,rows:[]});const x=byDate.get(k);x.trips+=Number(l[4])||0;x.mt+=Number(l[5])||0;x.rows.push(l);});
-    const totalTrips=entries.reduce((a,l)=>a+(Number(l[4])||0),0),totalMT=entries.reduce((a,l)=>a+(Number(l[5])||0),0);
-    $("dtSelectedDetail").innerHTML='<section class="dt-detail"><h3>DO '+esc(o[0])+' — Day Wise Trips</h3><div class="dt-stats"><div class="dt-stat"><small>TOTAL TRIPS</small><strong>'+fmt(totalTrips)+'</strong></div><div class="dt-stat"><small>TOTAL LIFTED</small><strong>'+fmt(totalMT)+' MT</strong></div><div class="dt-stat"><small>REMAINING BALANCE</small><strong>'+fmt(o[7])+' MT</strong></div></div><div class="dt-table-wrap"><table class="dt-table"><thead><tr><th>Date</th><th>Mine</th><th>Destination</th><th>Trips</th><th>Lifted (MT)</th><th>Running Lift (MT)</th></tr></thead><tbody>'+
-      [...byDate.values()].map(x=>'<tr><td>'+dateLabel(x.serial)+'</td><td>'+esc(o[1])+'</td><td>'+esc(o[2])+'</td><td>'+fmt(x.trips)+'</td><td>'+fmt(x.mt)+'</td><td>'+fmt(entries.filter(l=>l[0]<=x.serial).reduce((a,l)=>a+(Number(l[5])||0),0))+'</td></tr>').join("")+
-      (byDate.size?'':'<tr><td colspan="6" class="dt-empty">Is DO ke liye selected date filter mein lifting entry nahi mili.</td></tr>')+'</tbody></table></div></section>';
+    if(!o){
+      $("res").innerHTML='<section class="dtrips"><div class="dt-head"><h2>DO Details Not Found</h2><button class="dt-back" id="dtBack">← Back to Day Wise Trips</button></div><p class="dt-empty">Selected DO is not present in the loaded report.</p></section>';
+      $("dtBack").onclick=()=>{const u=new URL(location.href);u.searchParams.delete("do");location.href=u.pathname+u.search+u.hash;}; return;
+    }
+    const entries=(D.L||[]).filter(l=>String(l[1])===String(selectedDO)).sort((x,y)=>x[0]-y[0]);
+    let running=0;
+    const trips=entries.reduce((n,l)=>n+(Number(l[4])||0),0), lifted=entries.reduce((n,l)=>n+(Number(l[5])||0),0);
+    const dlabel=s=>{const d=dateObj(s);return String(d.getUTCDate()).padStart(2,"0")+"-"+String(d.getUTCMonth()+1).padStart(2,"0")+"-"+d.getUTCFullYear();};
+    const fields=[
+      ["DO / SO Number",o[0]],["FSA Number",o[12]||"Not available in uploaded report"],["Mine / Source",o[1]],["Destination",o[2]],["Transporter",o[3]],
+      ["DO Quantity",fmt(o[4])+" MT"],["Validity Date",o[5]?dlabel(o[5]):"-"],["Total Lifted (DO List)",fmt(o[6])+" MT"],
+      ["Balance Quantity (DO List)",fmt(o[7])+" MT"],["Balance (Qty - Day-wise Lift)",fmt(Math.max(0,(Number(o[4])||0)-lifted))+" MT"],
+      ["Balance Days",fmt(o[8])],["Asking Qty / Day",fmt(o[9])+" MT"],["DO Status",o[10]||"-"],["Asking Trips / Day",fmt(o[11])]
+    ];
+    const fieldHtml=fields.map(([k,v])=>'<div class="do-full-field"><small>'+esc(k)+'</small><strong>'+esc(v==null||v===""?"-":v)+'</strong></div>').join("");
+    const rowHtml=entries.map(l=>{running+=Number(l[5])||0;return '<tr><td>'+dlabel(l[0])+'</td><td>'+esc(l[1])+'</td><td>'+esc(l[2])+'</td><td>'+esc(l[3])+'</td><td>'+fmt(l[4])+'</td><td>'+fmt(l[5])+'</td><td>'+fmt(running)+'</td><td>'+fmt(Math.max(0,(Number(o[4])||0)-running))+'</td></tr>';}).join("");
+    $("res").innerHTML=
+      '<style>body.day-trips-page{background:#f1f5f9!important;margin:0!important}.dtrips{max-width:none!important;min-height:100vh;box-sizing:border-box;border:0;border-radius:0;margin:0;padding:clamp(14px,2vw,30px);background:#f1f5f9;color:#18324d;font-family:Arial,sans-serif}.dt-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:8px 0 16px;border-bottom:1px solid #dce6ef}.dt-head h2{margin:0;color:#12385e;font-size:26px}.dt-back{background:#475569!important}.do-full-card{margin:18px 0;background:#fff;border:1px solid #dce6ef;border-radius:14px;padding:18px;box-shadow:0 6px 22px #18324d0d}.do-full-card h3{margin:0 0 14px;color:#12385e;font-size:18px}.do-full-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}.do-full-field{background:#f5f8fc;border:1px solid #e2eaf2;border-radius:9px;padding:12px;min-width:0}.do-full-field small{display:block;color:#64748b;font-size:10px;font-weight:800;text-transform:uppercase;margin-bottom:7px}.do-full-field strong{display:block;color:#153b60;font-size:14px;overflow-wrap:anywhere}.dt-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:14px 0}.dt-stat{background:#fff;border:1px solid #e0e8f0;border-radius:10px;padding:13px}.dt-stat small{display:block;color:#64748b;font-size:11px;font-weight:700}.dt-stat strong{display:block;margin-top:6px;font-size:21px;color:#153b60}.dt-table-wrap{overflow:auto;background:#fff;border:1px solid #e0e8f0;border-radius:10px}.dt-table{width:100%;border-collapse:collapse;min-width:850px;font-size:12px}.dt-table th{background:#e8f0f7;color:#425a73;text-align:left;font-size:10px;text-transform:uppercase;padding:11px;white-space:nowrap}.dt-table td{padding:10px 11px;border-top:1px solid #edf1f5;white-space:nowrap}@media(max-width:900px){.do-full-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:560px){.do-full-grid,.dt-stats{grid-template-columns:1fr}.dt-head h2{font-size:21px}}</style>'+
+      '<section class="dtrips"><div class="dt-head"><div><h2>Complete DO / SO Details</h2><p>Full DO record with FSA number and date-wise trip / lifting details.</p></div><button class="dt-back" id="dtBack" type="button">← Back to Day Wise Trips</button></div>'+
+      '<section class="do-full-card"><h3>DO Information — '+esc(o[0])+'</h3><div class="do-full-grid">'+fieldHtml+'</div></section>'+
+      '<div class="dt-stats"><div class="dt-stat"><small>TOTAL TRIPS</small><strong>'+fmt(trips)+'</strong></div><div class="dt-stat"><small>TOTAL LIFTED</small><strong>'+fmt(lifted)+' MT</strong></div><div class="dt-stat"><small>REMAINING BALANCE</small><strong>'+fmt(o[7])+' MT</strong></div></div>'+
+      '<section class="do-full-card"><h3>Complete Day-wise Trips & Lifting ('+entries.length+' records)</h3><div class="dt-table-wrap"><table class="dt-table"><thead><tr><th>Date</th><th>DO / SO No.</th><th>Plant / Destination</th><th>Mine</th><th>Trips</th><th>Lifted (MT)</th><th>Cumulative Lifted (MT)</th><th>Balance (MT)</th></tr></thead><tbody>'+
+      (rowHtml||'<tr><td colspan="8" class="dt-empty">No day-wise lifting entries found for this DO.</td></tr>')+'</tbody></table></div></section></section>';
+    $("dtBack").onclick=()=>{const u=new URL(location.href);u.searchParams.delete("do");location.href=u.pathname+u.search+u.hash;};
   }
 
   // Delegated click handling survives table re-renders.
@@ -139,17 +155,7 @@
       ev.stopPropagation();
       ev.stopImmediatePropagation();
       selectedDO=btn.getAttribute("data-trip-do") || "";
-      try{
-        render();
-        const detail=$("dtSelectedDetail");
-        if(detail){
-          detail.scrollIntoView({behavior:"smooth",block:"start"});
-          if(!detail.innerHTML.trim()) detail.innerHTML='<section class="dt-detail"><h3>DO '+esc(selectedDO)+' — Day Wise Trips</h3><div class="dt-empty">No day-wise lifting entries are available for this DO in the loaded report.</div></section>';
-        }
-      }catch(err){
-        const detail=$("dtSelectedDetail");
-        if(detail) detail.innerHTML='<section class="dt-detail"><h3>Unable to load trip details</h3><div class="dt-empty">'+esc(err && err.message ? err.message : err)+'</div></section>';
-      }
+      const u=new URL(window.location.href);u.searchParams.set("do",selectedDO);window.location.href=u.pathname+u.search+u.hash;
     });
   }
 
