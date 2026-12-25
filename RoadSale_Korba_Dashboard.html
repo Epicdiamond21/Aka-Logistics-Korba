@@ -89,7 +89,11 @@ html,body{width:100%;max-width:100%;overflow-x:hidden}
   37%{opacity:1;transform:translateY(24px)}
   38%,100%{opacity:0;transform:translateY(24px)}
 }
-</style></head><body>
+</style><style>body.dos-only{background:#f7f9fc!important;margin:0!important}
+body.dos-only .bar,body.dos-only #updateBanner,body.dos-only #msg,body.dos-only #anim,body.dos-only #view{display:none!important}
+body.dos-only #res{display:block!important;width:100%;max-width:1500px;margin:0 auto;padding:18px;min-height:100vh}
+body.dos-only .dos-wrap{min-height:calc(100vh - 36px)}
+@media(max-width:600px){body.dos-only #res{padding:8px}}</style></head><body>
 <input id="ttl" type="hidden" value="ROAD SALE EXECUTIVE DASHBOARD - KORBA (SECL)"><input id="full" type="checkbox" checked hidden><div class="bar">
 <div class="nav-btns">
 <a class="back-link" href="./index.html" id="backNavBtn" onclick="if(history.length>1){history.back();return false;}">← Back</a>
