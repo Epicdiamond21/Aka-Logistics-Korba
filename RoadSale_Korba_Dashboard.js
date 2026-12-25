@@ -322,8 +322,8 @@ function renderDOSummary(){
   html+=`</tbody><tfoot><tr><td colspan="3">STATUS TOTAL (${f(rows.length)} DOs)</td><td>${fmt(total(rows,4))}</td><td>${fmt(total(rows,6))}</td><td>${fmt(total(rows,7))}</td><td colspan="2"></td></tr></tfoot></table></div></details>`;
  });
  html+=`</section>`;
- $("res").innerHTML=html;
- $("res").querySelectorAll("[data-do]").forEach(btn=>btn.addEventListener("click",()=>{$("q").value=btn.dataset.do;find();$("res").scrollIntoView({behavior:"smooth",block:"start"});}));
+ $("res").innerHTML=html;\n document.body.classList.add("dos-only");
+ $("res").querySelectorAll("[data-do]").forEach(btn=>btn.addEventListener("click",()=>{$("q").value=btn.dataset.do;find();document.body.classList.remove("dos-only");$("res").scrollIntoView({behavior:"smooth",block:"start"});}));
  $("res").scrollIntoView({behavior:"smooth",block:"start"});
 }
 function saveThisDoImage(){
