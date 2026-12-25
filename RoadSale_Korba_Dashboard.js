@@ -36,7 +36,7 @@ async function readBook(buf){
  const L=(await rows("DAY WISE LIFTING")).filter(o=>o.r>2&&day(o.A)>0&&txt(o.G)!=="")
    .map(o=>[Math.floor(day(o.A)),txt(o.B),txt(o.C),txt(o.D),num(o.F),num(o.G)]);
  const O=(await rows("DO LIST")).filter(o=>o.r>3&&txt(o.H))
-   .map(o=>[txt(o.H),txt(o.B),txt(o.E),txt(o.F),num(o.I),num(day(o.K)),num(o.P),num(o.Q),num(o.R),num(o.S),txt(o.U)]);
+   .map(o=>[txt(o.H),txt(o.B),txt(o.E),txt(o.F),num(o.I),num(day(o.K)),num(o.P),num(o.Q),num(o.R),num(o.S),txt(o.U),num(o.T)]);
  if(!L.length)throw Error("Lifting data nahi mila");
  if(O.length&&!O.some(r=>r[10]))throw Error("Formula values khali hain. File ko Excel me khol kar Save karein, phir upload karein");
  return {L,O};
@@ -188,7 +188,7 @@ function find(){
   card("DO / SO Number",esc(r[0]))+card("Mine",esc(r[1]))+card("Destination",esc(r[2]))+card("Transporter",esc(r[3]||"-"))+
   card("DO Quantity",f(r[4])+" MT")+card("Total Lifted (DO List)",f(r[6],2)+" MT")+
   card("Balance (DO List)",f(r[7],2)+" MT")+card("Balance (Qty - Lifting)",f(balanceFromLifting,2)+" MT")+
-  card("Asking Qty / Day",f(r[9],2)+" MT")+card("Validity Date",dlab(r[5]))+card("Balance Days",f(r[8]))+
+  card("Asking Qty / Day",f(r[9],2)+" MT")+card("Asking Trips / Day",f(r[11]))+card("Validity Date",dlab(r[5]))+card("Balance Days",f(r[8]))+
   card("Total Trips",f(trips))+card("Active Lifting Days",f(activeDays))+card("Average MT / Trip",f(avgTrip,2))+
   card("Average MT / Active Day",f(avgDay,2))+card("First Lifting",first?dlab(first):"-")+
   card("Last Lifting",last?dlab(last):"-")+card("Status",esc(r[10]||"-"))+"</div>"+
