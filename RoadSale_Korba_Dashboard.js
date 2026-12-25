@@ -237,7 +237,9 @@ function renderDOSummary(){
  const base=D.O.filter(r=>(!mine||r[1]===mine)&&(!dest||r[2]===dest));
  const groups=[
   {name:"RUNNING DO's",status:"Running",color:"#087a50"},
-  {name:"YET TO START DO's",status:"Not Yet Started",color:"#b45309"}
+  {name:"NOT STARTED DO's",status:"Not Yet Started",color:"#b45309"},
+  {name:"LAPSED DO's",status:"Lapsed",color:"#dc2626"},
+  {name:"COMPLETED DO's",status:"Completed",color:"#2563eb"}
  ];
  const total=(rows,i)=>rows.reduce((a,r)=>a+(Number(r[i])||0),0);
  let html="<section class='do-result'><h2>DO SUMMARY</h2><p class='do-note'>Current DO position · Click any DO to open its complete details.</p><div class='do-kpis'>";
@@ -275,11 +277,23 @@ function init(){const uniq=i=>[...new Set(D.L.map(r=>r[i]).concat(D.O.map(r=>r[i
  find();$("fn").innerHTML=opt("","All")+uniq(3).map(x=>opt(x,x)).join("");$("fd").innerHTML=opt("","All")+uniq(2).map(x=>opt(x,x)).join("");draw();}
 ["fm","fn","fd","ttl"].forEach(i=>$(i).oninput=draw);
 $("file").onchange=async e=>{const file=e.target.files[0];if(!file)return;$("msg").textContent="File padh raha hai...";
- try{const buf=await file.arrayBuffer();D=await readBook(buf);XL=buf;XLNAME=file.name;init();updateAsOf();$("msg").textContent=`✔ ${file.name}: ${D.L.length} lifting entries, ${D.O.length} DOs loaded in this browser. Shared cloud update abhi configure karna baaki hai.`;}
+ try{const buf=await file.arrayBuffer();D=await readBook(buf);normalizeDoStatuses();XL=buf;XLNAME=file.name;init();updateAsOf();$("msg").textContent=`✔ ${file.name}: ${D.L.length} lifting entries, ${D.O.length} DOs loaded in this browser. Shared cloud update abhi configure karna baaki hai.`;}
  catch(err){$("msg").textContent="✖ "+err.message+" (purana data dikh raha hai)";}e.target.value="";};
 function updateAsOf(){
  const latest=D&&D.L.length?D.L.reduce((a,r)=>Math.max(a,r[0]),0):0;
  $("updateBanner").textContent=latest?"📊 REPORT UPDATED THROUGH "+dlab(latest)+"  |  Lifting entries: "+f(D.L.length)+"  |  DO records: "+f(D.O.length):"📊 No report data loaded";
+}
+function normalizeDoStatuses(){
+ if(!D||!Array.isArray(D.O))return;
+ const now=new Date(),today=serial(now.getFullYear(),now.getMonth(),now.getDate());
+ D.O.forEach(r=>{
+  const qty=Number(r[4])||0,lifted=Number(r[6])||0,balance=Number(r[7]);
+  const remaining=Number.isFinite(balance)?balance:Math.max(0,qty-lifted);
+  if(remaining<=0.01||lifted>=qty-0.01)r[10]="Completed";
+  else if(Number(r[5])>0&&Number(r[5])<today)r[10]="Lapsed";
+  else if(lifted>0.01)r[10]="Running";
+  else r[10]="Not Yet Started";
+ });
 }
 if(D){updateAsOf();init();}
 /* Home page (index.html) ko live summary bhejta hai */
