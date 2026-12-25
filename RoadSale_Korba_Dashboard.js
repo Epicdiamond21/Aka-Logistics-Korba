@@ -164,9 +164,9 @@ document.querySelectorAll("button[data-a]").forEach(b=>b.onclick=()=>act[b.datas
 function find(){
  const q=$("q").value.trim();
  if(!q||!D){$("res").innerHTML="";return}
- const norm=v=>String(v??"").replace(/\\s+/g,"").toLowerCase();
+ const norm=v=>String(v??"").replace(/\s+/g,"").toLowerCase();
  const fullExact=D.O.filter(r=>norm(r[0])===norm(q));
- const suffixHits=/^\\d{5}$/.test(norm(q))?D.O.filter(r=>norm(r[0]).endsWith(norm(q))):[];
+ const suffixHits=/^\d{5}$/.test(norm(q))?D.O.filter(r=>norm(r[0]).endsWith(norm(q))):[];
  const exact=fullExact.length?fullExact:suffixHits;
  const hit=exact.length?exact:D.O.filter(r=>norm(r[0]).includes(norm(q)));
  const H=["SO / DO No","Mine","Destination","Transporter","SO Qty","Lifted","Balance","Validity","Bal Days","Status","Last Lifting"];
@@ -177,27 +177,36 @@ function find(){
   return;
  }
  const r=exact[0], lift=D.L.filter(l=>norm(l[1])===norm(r[0])).sort((a,b)=>a[0]-b[0]);
- const last=lift.reduce((a,l)=>Math.max(a,l[0]),0);
+ const last=lift.reduce((a,l)=>Math.max(a,l[0]),0), first=lift.length?lift[0][0]:0;
  const total=lift.reduce((a,l)=>a+l[5],0), trips=lift.reduce((a,l)=>a+l[4],0);
+ const activeDays=new Set(lift.map(l=>l[0])).size, avgTrip=trips?total/trips:0, avgDay=activeDays?total/activeDays:0;
+ const balanceFromLifting=Math.max(0,Number(r[4]||0)-total);
+ let running=0;
  const card=(label,value)=>"<div class='do-kpi'><span>"+label+"</span><strong>"+value+"</strong></div>";
- $("res").innerHTML="<section class='do-result'><h2>DO DETAILS — "+esc(r[0])+"</h2><button type='button' id='saveThisDoImage'>Save This DO as Image</button><div class='do-kpis'>"+
-  card("Mine",esc(r[1]))+card("Destination",esc(r[2]))+card("Transporter",esc(r[3]||"-"))+
-  card("SO Quantity",f(r[4])+" MT")+card("Total Lifted (from lifting sheet)",f(total,2)+" MT")+
-  card("Balance (DO List)",f(r[7],2)+" MT")+card("Validity",dlab(r[5]))+card("Balance Days",f(r[8]))+card("Total Trips",f(trips))+
-  card("Last Lifting",dlab(last))+card("Status",esc(r[10]))+"</div>"+
-  "<h3>Date-wise Lifting ("+lift.length+" entries)</h3>"+
-  (lift.length?"<div class='table-wrap'><table><thead><tr><th>Date</th><th>DO / SO No.</th><th>Destination</th><th>Mine</th><th>Trips</th><th>Lifted Qty (MT)</th></tr></thead><tbody>"+
-  lift.map(l=>"<tr>"+[dlab(l[0]),l[1],l[2],l[3],f(l[4]),f(l[5],2)].map(v=>"<td>"+esc(v)+"</td>").join("")+"</tr>").join("")+
-  "</tbody><tfoot><tr><th colspan='4'>TOTAL</th><th>"+f(trips)+"</th><th>"+f(total,2)+" MT</th></tr></tfoot></table></div>":"<p>Is DO ki date-wise lifting entry nahi mili.</p>")+
+ window.__currentDoNumber=String(r[0]);
+ $("res").innerHTML="<section class='do-result'><h2>DO FULL DETAILS — "+esc(r[0])+"</h2><button type='button' id='saveThisDoImage'>⬇ Save This DO as Image</button><div class='do-kpis'>"+
+  card("DO / SO Number",esc(r[0]))+card("Mine",esc(r[1]))+card("Destination",esc(r[2]))+card("Transporter",esc(r[3]||"-"))+
+  card("DO Quantity",f(r[4])+" MT")+card("Total Lifted (DO List)",f(r[6],2)+" MT")+
+  card("Balance (DO List)",f(r[7],2)+" MT")+card("Balance (Qty - Lifting)",f(balanceFromLifting,2)+" MT")+
+  card("Asking Qty / Day",f(r[9],2)+" MT")+card("Validity Date",dlab(r[5]))+card("Balance Days",f(r[8]))+
+  card("Total Trips",f(trips))+card("Active Lifting Days",f(activeDays))+card("Average MT / Trip",f(avgTrip,2))+
+  card("Average MT / Active Day",f(avgDay,2))+card("First Lifting",first?dlab(first):"-")+
+  card("Last Lifting",last?dlab(last):"-")+card("Status",esc(r[10]||"-"))+"</div>"+
+  "<h3>Complete Day-wise Lifting & Running Balance ("+lift.length+" entries)</h3>"+
+  (lift.length?"<div class='table-wrap'><table><thead><tr><th>Date</th><th>DO / SO No.</th><th>Destination</th><th>Mine / Plant</th><th>Trips</th><th>Daily Lifted (MT)</th><th>Cumulative Lifted (MT)</th><th>Balance (MT)</th></tr></thead><tbody>"+
+  lift.map(l=>{running+=l[5];return "<tr>"+[dlab(l[0]),l[1],l[2],l[3],f(l[4]),f(l[5],2),f(running,2),f(Math.max(0,Number(r[4]||0)-running),2)].map(v=>"<td>"+esc(v)+"</td>").join("")+"</tr>";}).join("")+
+  "</tbody><tfoot><tr><th colspan='4'>TOTAL</th><th>"+f(trips)+"</th><th>"+f(total,2)+" MT</th><th>"+f(total,2)+" MT</th><th>"+f(balanceFromLifting,2)+" MT</th></tr></tfoot></table></div>":"<p>Is DO ki date-wise lifting entry nahi mili.</p>")+
+  "<p class='do-note'>Balance (DO List) source workbook se liya gaya hai. Balance (Qty - Lifting) DO Quantity minus DAY WISE LIFTING total se calculate kiya gaya hai. Dono source values alag hon to verification zaroor karein.</p>"+
   "</section>";
  $("saveThisDoImage").onclick=saveThisDoImage;
 }
 function saveThisDoImage(){
  const node=document.querySelector("#res .do-result");if(!node)return;
  const clone=node.cloneNode(true);const btn=clone.querySelector("button");if(btn)btn.remove();
- const html=new XMLSerializer().serializeToString(clone);
- const svg='<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1000"><foreignObject width="1200" height="1000"><div xmlns="http://www.w3.org/1999/xhtml" style="background:white;padding:24px;font-family:Arial;color:#102943;width:1150px">'+html+'</div></foreignObject></svg>';
- const img=new Image();img.onload=()=>{const c=document.createElement("canvas");c.width=2400;c.height=2000;const g=c.getContext("2d");g.fillStyle="#fff";g.fillRect(0,0,c.width,c.height);g.drawImage(img,0,0,2400,2000);c.toBlob(blob=>save(blob,"AKA_DO_"+String(window.__currentDoNumber||"details")+".png"),"image/png");};img.onerror=()=>alert("Image export failed. Please try again.");img.src="data:image/svg+xml;charset=utf-8,"+encodeURIComponent(svg);
+ const css="*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;color:#102943}.do-result{background:#fff;padding:28px;width:1500px}.do-result h2{font-size:30px;margin:0 0 22px;color:#12385e}.do-result h3{font-size:21px;margin:28px 0 12px}.do-kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.do-kpi{border:1px solid #dbe5f0;border-radius:10px;padding:14px;background:#f5f8fc;min-height:78px}.do-kpi span{display:block;font-size:13px;color:#60748b;margin-bottom:8px}.do-kpi strong{font-size:18px;color:#12385e;overflow-wrap:anywhere}.table-wrap{overflow:visible}table{border-collapse:collapse;width:100%;font-size:13px}th,td{border:1px solid #dce4ed;padding:9px 7px;text-align:left;white-space:nowrap}th{background:#e8eff7;color:#183b60}tfoot th{background:#dce9f6}.do-note{margin-top:20px;font-size:12px;color:#52677d}";
+ const html='<html xmlns="http://www.w3.org/1999/xhtml"><head><meta charset="utf-8"/><style>'+css+'</style></head><body>'+new XMLSerializer().serializeToString(clone)+'</body></html>';
+ const svg='<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="1000"><foreignObject width="1500" height="100%">'+html+'</foreignObject></svg>';
+ const img=new Image();img.onload=()=>{const ratio=img.naturalHeight/img.naturalWidth||1;const c=document.createElement("canvas");c.width=3000;c.height=Math.max(1200,Math.ceil(3000*ratio));const g=c.getContext("2d");g.fillStyle="#fff";g.fillRect(0,0,c.width,c.height);g.drawImage(img,0,0,c.width,c.height);c.toBlob(blob=>{if(blob)save(blob,"AKA_DO_"+String(window.__currentDoNumber||"details")+".png");else alert("Image export failed. Please try again.");},"image/png");};img.onerror=()=>alert("Image export failed. Please try again.");img.src="data:image/svg+xml;charset=utf-8,"+encodeURIComponent(svg);
 }
 $("q").oninput=find;
 function init(){const uniq=i=>[...new Set(D.L.map(r=>r[i]).concat(D.O.map(r=>r[i===3?1:2])))].filter(Boolean).sort();
