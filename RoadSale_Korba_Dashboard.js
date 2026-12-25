@@ -257,3 +257,10 @@ function updateAsOf(){
  $("updateBanner").textContent=latest?"📊 REPORT UPDATED THROUGH "+dlab(latest)+"  |  Lifting entries: "+f(D.L.length)+"  |  DO records: "+f(D.O.length):"📊 No report data loaded";
 }
 if(D){updateAsOf();init();}
+/* Home page (index.html) ko live summary bhejta hai */
+if(DOVIEW&&D&&window.parent!==window){
+ const last=D.L.reduce((a,r)=>Math.max(a,r[0]),0),M=D.L.filter(r=>mkey(r[0])===mkey(last));
+ const act=D.O.filter(r=>r[10]==="Running"||r[10]==="Not Yet Started"),mines={};M.forEach(r=>mines[r[3]]=(mines[r[3]]||0)+r[5]);
+ window.parent.postMessage({aka:"summary",upto:dlab(last),month:mlab(mkey(last)),monthQty:sum(M,5),dayQty:sum(M.filter(r=>r[0]===last),5),
+  running:D.O.filter(r=>r[10]==="Running").length,balance:sum(act,7),mines:Object.entries(mines).sort((a,b)=>b[1]-a[1])},"*");
+}

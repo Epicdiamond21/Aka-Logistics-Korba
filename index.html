@@ -152,6 +152,35 @@ html[data-theme="dark"] .empty{color:#aab9cf}
 html[data-theme="dark"] .aiWelcome,html[data-theme="dark"] .aiMsg.bot{background:#263750;color:#e1eaff}
 @media(max-width:560px){#aiFab{right:14px;bottom:14px}#aiPanel{right:14px;bottom:72px}}
 
+
+/* Colourful home */
+body{background:linear-gradient(135deg,#eef2ff 0,#fdf2f8 45%,#ecfeff 100%) fixed}
+html[data-theme="dark"] body{background:linear-gradient(135deg,#0c1424,#1b1433 50%,#0a2230) fixed}
+header{background:linear-gradient(100deg,#4338ca,#7c3aed 40%,#db2777 75%,#f97316)}
+.auth{border-top:6px solid transparent;border-image:linear-gradient(90deg,#4338ca,#db2777,#f97316) 1;border-radius:0}
+#home{display:none}
+.hero{position:relative;overflow:hidden;border-radius:24px;padding:30px clamp(18px,4vw,44px) 96px;color:#fff;background:linear-gradient(120deg,#312e81,#6d28d9 45%,#be185d);box-shadow:0 18px 45px #6d28d940}
+.hero h1{margin:0;font-size:clamp(25px,4vw,40px);line-height:1.15}.hero p{margin:8px 0 0;color:#ede9fe}
+.road{position:absolute;left:0;right:0;bottom:0;height:18px;background:repeating-linear-gradient(90deg,#fde68a 0 26px,transparent 26px 52px) center/100% 3px no-repeat,#1f2937}
+.truck{position:absolute;bottom:10px;left:-150px;width:130px;animation:drive 11s linear infinite}
+@keyframes drive{to{left:105%}}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:18px 0}
+.kpi{border-radius:18px;padding:18px;color:#fff;box-shadow:0 10px 26px #0000001f}
+.kpi small{font-weight:700;font-size:12px}.kpi b{display:block;font-size:clamp(22px,3vw,32px);margin-top:4px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px;margin:10px 0 24px}
+.tile{display:flex;align-items:center;gap:13px;text-align:left;width:100%;padding:18px;border-radius:18px;background:#fff;color:#1e293b;border:1px solid #e5e7eb;border-bottom:4px solid var(--c);box-shadow:0 8px 22px #1d35570f;text-decoration:none;font:inherit;cursor:pointer;transition:transform .2s,box-shadow .2s}
+.tile:hover{transform:translateY(-6px) scale(1.02);box-shadow:0 18px 34px #1d355726}
+.tile i{flex:0 0 48px;height:48px;border-radius:14px;display:grid;place-items:center;font-style:normal;font-size:24px;background:var(--c)}
+.tile strong{display:block;font-size:15px}.tile span{display:block;font-size:12px;color:#64748b;font-weight:400}
+html[data-theme="dark"] .tile{background:#152238;color:#e7edf8;border-color:#293951;border-bottom-color:var(--c)}
+.group{margin:8px 0 0;font-size:17px}
+.bar-row{display:grid;grid-template-columns:110px 1fr 100px;align-items:center;gap:10px;width:100%;background:none;color:inherit;padding:8px 0;text-align:left;font-weight:600}
+.bar-row em{display:block;height:16px;border-radius:9px;width:0;background:var(--c);transition:width 1.2s ease}
+.bar-row u{text-decoration:none;text-align:right;font-size:13px}
+#mineNote{font-size:13px;color:var(--muted);min-height:20px}
+.nav[data-s="Home"]:before{content:'⌂'}
+@media(max-width:760px){.kpis{grid-template-columns:repeat(2,1fr)}.bar-row{grid-template-columns:90px 1fr 80px}}
+@media(prefers-reduced-motion:reduce){.truck{animation:none;left:60%}}
 </style>
 </head>
 <body>
@@ -161,7 +190,15 @@ html[data-theme="dark"] .aiWelcome,html[data-theme="dark"] .aiMsg.bot{background
 <label>Password</label><div class="password-wrap"><input id="password" type="password" autocomplete="current-password" placeholder="At least 8 characters"><button type="button" id="togglePassword" class="secondary password-toggle" aria-label="Show password">Show</button></div>
 <div class="actions"><button id="loginBtn">Login</button><button id="signupBtn" class="secondary">Register New User</button></div><p id="authMsg" role="status"></p></section>
 <div id="app" class="wrap">
-<section class="welcome"><div><span class="welcome-kicker">OPERATIONS OVERVIEW</span><h1>Manage your logistics,<br><em>with clarity.</em></h1><p>One workspace for road movement, rail dispatch and daily operations.</p></div><div class="welcome-mark" aria-hidden="true"><span>AKA</span><small>LOGISTICS<br>KORBA</small></div></section>
+<section id="home">
+<div class="hero"><h1 id="greet">Namaste!</h1><p id="upto">DO data load ho raha hai...</p><svg class="truck" viewBox="0 0 130 70" aria-hidden="true"><path d="M8 24l12-12 10 6 12-12 12 10 10-6 14 14z" fill="#111827"/><path d="M4 22h80l-6 32H10z" fill="#facc15"/><path d="M84 30h24l18 18v8H84z" fill="#fb923c"/><path d="M90 35h15l11 12H90z" fill="#bae6fd"/><g fill="#111827" stroke="#e5e7eb" stroke-width="4"><circle cx="26" cy="57" r="10"/><circle cx="52" cy="57" r="10"/><circle cx="106" cy="57" r="10"/></g></svg><div class="road"></div></div>
+<div class="kpis">
+<div class="kpi" style="background:linear-gradient(135deg,#2563eb,#06b6d4)"><small id="kMonthLabel">MONTH LIFTING (MT)</small><b id="kMonth">–</b></div>
+<div class="kpi" style="background:linear-gradient(135deg,#059669,#84cc16)"><small>LAST DAY LIFTING (MT)</small><b id="kDay">–</b></div>
+<div class="kpi" style="background:linear-gradient(135deg,#7c3aed,#ec4899)"><small>RUNNING DO</small><b id="kRun">–</b></div>
+<div class="kpi" style="background:linear-gradient(135deg,#ea580c,#f59e0b)"><small>ACTIVE DO BALANCE (MT)</small><b id="kBal">–</b></div></div>
+<div class="panel"><div class="panelhead"><h2>Mine-wise Lifting</h2><span class="sub" style="color:var(--muted)">Bar par click karein</span></div><div id="mineBars">Loading...</div><div id="mineNote"></div></div>
+<div id="tiles"></div></section>
 <div class="toolbar"><input id="search" placeholder="Search records in this section..."><button class="secondary" id="exportBtn">Export CSV</button><button id="addBtn">+ Add Record</button></div>
 <div class="layout"><aside class="side" id="nav"></aside><main><section class="stats"><div class="stat"><small>Total Records</small><strong id="total">0</strong></div><div class="stat"><small>Road MIS</small><strong id="road">0</strong></div><div class="stat"><small>Rail MIS</small><strong id="rail">0</strong></div><div class="stat"><small>Follow-ups</small><strong id="follow">0</strong></div></section>
 <section class="panel" id="doPanel" style="display:none;margin-bottom:20px"><div class="panelhead"><h2>DO Details</h2><a href="./RoadSale_Korba_Dashboard.html" target="_blank" rel="noopener">Poora dashboard kholein ↗</a></div><iframe id="doFrame" title="DO Details" data-src="./RoadSale_Korba_Dashboard.html?view=do" style="width:100%;height:75vh;min-height:460px;border:0;border-radius:10px;background:#fff"></iframe></section>
@@ -176,7 +213,7 @@ const SUPABASE_URL="https://ghpxourwyrrmsdlutvbw.supabase.co";
 const SUPABASE_KEY="sb_publishable_pL9McHPedfVjEGgIw2wY9w_tZraWoQJ";
 const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 const sections={"Road MIS":["Date","DO No.","Vehicle No.","Party","Plant/Area","Material","Quantity","Driver","Status","Remarks"],"Rail MIS":["Date","Rake No.","RR No.","Party","Loading Point","Destination","Material","Quantity","Wagon Count","Status","Remarks"],"Source Data":["Date","Source","Reference No.","Vehicle/Trip","Quantity","Rate","Remarks"],"Daily Work":["Date","Work Details","Assigned To","Priority","Status","Remarks"],"Follow-up":["Date","Party/Contact","Subject","Next Follow-up","Assigned To","Status","Remarks"],"Notices":["Date","Notice Type","Reference No.","Due Date","Status","Remarks"],"Backlog":["Date","Pending Work","Department","Priority","Target Date","Status","Remarks"],"Billing":["Date","Invoice No.","Party","Amount","Due Date","Payment Status","Remarks"]};
-let active=Object.keys(sections)[0],data={},editId=null;
+let active="Home",data={},editId=null;
 const $=id=>document.getElementById(id);
 function esc(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 function msg(t){$("authMsg").textContent=t}
@@ -235,5 +272,35 @@ $("aiForm").onsubmit=async e=>{
  finally{$("aiSend").disabled=false;$("aiMessages").scrollTop=$("aiMessages").scrollHeight}
 };
 
+/* ---------- Home page ---------- */
+const GROUPS=[["Road & Rail",[["Road MIS","🚚","#93c5fd","DO details aur road entries"],["Rail MIS","🚆","#c4b5fd","Rake aur RR entries"],["DASH","📊","#f9a8d4","Road Sale dashboard"]]],
+ ["Daily kaam",[["Daily Work","✅","#86efac","Aaj ke kaam"],["Source Data","🗂️","#67e8f9","Trip aur rate data"]]],
+ ["Follow-up",[["Follow-up","📞","#fdba74","Party follow-up"],["Notices","📢","#fde047","Notice aur due date"],["Backlog","⏳","#fca5a5","Pending kaam"],["Billing","💰","#5eead4","Bill records"]]]];
+const openSection=s=>{active=s;$("search").value="";render();window.scrollTo({top:0,behavior:"smooth"})};
+function renderHome(){
+ $("tiles").innerHTML=GROUPS.map(([g,items])=>'<h3 class="group">'+g+'</h3><div class="tiles">'+items.map(([s,icon,c,note])=>s==="DASH"
+  ?'<a class="tile" style="--c:'+c+'" href="./RoadSale_Korba_Dashboard.html" target="_blank" rel="noopener"><i>'+icon+'</i><div><strong>Full Dashboard ↗</strong><span>'+note+'</span></div></a>'
+  :'<button type="button" class="tile" style="--c:'+c+'" data-go="'+s+'"><i>'+icon+'</i><div><strong>'+s+'</strong><span>'+note+' • '+(data[s]||[]).length+' records</span></div></button>').join("")+'</div>').join("");
+ $("tiles").querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>openSection(b.dataset.go));
+ const h=new Date().getHours();$("greet").textContent=(h<12?"Good morning":h<17?"Good afternoon":"Good evening")+", AKA team! 👋";
+}
+const renderSection=render,renderSectionNav=renderNav;
+renderNav=function(){renderSectionNav();const b=document.createElement("button");b.className="nav"+(active==="Home"?" active":"");b.dataset.s="Home";b.textContent="Home";b.onclick=()=>openSection("Home");$("nav").prepend(b)};
+render=function(){
+ const home=active==="Home";$("home").style.display=home?"block":"none";
+ document.querySelector("#app .toolbar").style.display=home?"none":"";document.querySelector("#app .layout").style.display=home?"none":"";
+ if(!$("doFrame").getAttribute("src"))$("doFrame").src=$("doFrame").dataset.src;
+ if(home)renderHome();else renderSection();
+};
+function countUp(el,to){const t0=performance.now(),step=t=>{const p=Math.min(1,(t-t0)/1200);el.textContent=Math.round(to*(1-Math.pow(1-p,3))).toLocaleString("en-IN");if(p<1)requestAnimationFrame(step)};requestAnimationFrame(step)}
+window.addEventListener("message",e=>{
+ const s=e.data;if(e.source!==$("doFrame").contentWindow||s?.aka!=="summary")return;
+ $("upto").textContent="Road Sale data "+s.upto+" tak updated hai";$("kMonthLabel").textContent=s.month.toUpperCase()+" LIFTING (MT)";
+ countUp($("kMonth"),s.monthQty);countUp($("kDay"),s.dayQty);countUp($("kRun"),s.running);countUp($("kBal"),s.balance);
+ const max=Math.max(1,...s.mines.map(m=>m[1])),total=s.mines.reduce((a,m)=>a+m[1],0)||1,cols=["#6366f1","#ec4899","#f59e0b","#10b981","#06b6d4"];
+ $("mineBars").innerHTML=s.mines.map((m,i)=>'<button type="button" class="bar-row" data-i="'+i+'"><span>'+esc(m[0])+'</span><span><em style="--c:'+cols[i%5]+'" data-w="'+(m[1]/max*100)+'"></em></span><u>'+Math.round(m[1]).toLocaleString("en-IN")+' MT</u></button>').join("");
+ setTimeout(()=>$("mineBars").querySelectorAll("em").forEach(x=>x.style.width=x.dataset.w+"%"),80);
+ $("mineBars").querySelectorAll("button").forEach(b=>b.onclick=()=>{const m=s.mines[b.dataset.i];$("mineNote").textContent=m[0]+": "+s.month+" ki total lifting ka "+(m[1]/total*100).toFixed(1)+"% hissa"});
+});
 db.auth.onAuthStateChange(()=>{setTimeout(checkSession,0)});checkSession();
 </script></body></html>
