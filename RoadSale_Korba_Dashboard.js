@@ -347,9 +347,9 @@ function init(){const uniq=i=>[...new Set(D.L.map(r=>r[i]).concat(D.O.map(r=>r[i
  $("fm").innerHTML=[...new Set(D.L.map(r=>mkey(r[0])))].sort((a,b)=>b-a).map(k=>opt(k,mlab(k))).join("");
  find();$("fn").innerHTML=opt("","All")+uniq(3).map(x=>opt(x,x)).join("");$("fd").innerHTML=opt("","All")+uniq(2).map(x=>opt(x,x)).join("");draw();}
 ["fm","fn","fd","ttl"].forEach(i=>$(i).oninput=draw);
-$("file").onchange=async e=>{const file=e.target.files[0];if(!file)return;$("msg").textContent="File padh raha hai...";
- try{const buf=await file.arrayBuffer();D=await readBook(buf);normalizeDoStatuses();XL=buf;XLNAME=file.name;init();updateAsOf();$("msg").textContent=`✔ ${file.name}: ${D.L.length} lifting entries, ${D.O.length} DOs loaded in this browser. Shared cloud update abhi configure karna baaki hai.`;}
- catch(err){$("msg").textContent="✖ "+err.message+" (purana data dikh raha hai)";}e.target.value="";};
+$("file").onchange=async e=>{const file=e.target.files[0];if(!file)return;$("msg").textContent="Reading Excel report...";
+ try{const buf=await file.arrayBuffer(),next=await readBook(buf);normalizeDoStatusesFor(next);$("msg").textContent="Saving report to shared cloud...";await saveRoadReport(next,file.name);D=next;XL=buf;XLNAME=file.name;init();updateAsOf();$("msg").textContent="✔ "+file.name+" uploaded to shared cloud. "+D.L.length+" lifting entries and "+D.O.length+" DO records are now available to all logged-in employees.";}
+ catch(err){$("msg").textContent="✖ "+(err.message||"Upload failed")+". Existing report remains unchanged.";}e.target.value="";};
 function updateAsOf(){
  const latest=D&&D.L.length?D.L.reduce((a,r)=>Math.max(a,r[0]),0):0;
  const status=latest?"📊 REPORT UPDATED THROUGH "+dlab(latest)+"  |  LIFTING ENTRIES: "+f(D.L.length)+"  |  DO RECORDS: "+f(D.O.length):"📊 NO REPORT DATA LOADED"; $("updateBanner").innerHTML='<span class="marquee-track">'+status+'　　✦　 AKA LOGISTICS KORBA　　✦　　'+status+'</span>';
@@ -366,7 +366,47 @@ function normalizeDoStatuses(){
   else r[10]="Not Yet Started";
  });
 }
+
+async function saveRoadReport(report,fileName){
+ const {data:{session},error:sessionError}=await roadDb.auth.getSession();
+ if(sessionError)throw sessionError;
+ if(!session)throw new Error("Please log in to the AKA portal before uploading.");
+ const {error}=await roadDb.from("road_mis_reports").upsert({
+  id:"current",report_data:report,file_name:fileName,
+  uploaded_by:session.user.id,uploaded_at:new Date().toISOString()
+ },{onConflict:"id"});
+ if(error)throw error;
+}
+function normalizeDoStatusesFor(report){
+ if(!report||!Array.isArray(report.O))return;
+ const now=new Date(),today=serial(now.getFullYear(),now.getMonth(),now.getDate());
+ report.O.forEach(r=>{
+  const qty=Number(r[4])||0,lifted=Number(r[6])||0,balance=Number(r[7]);
+  const remaining=Number.isFinite(balance)?balance:Math.max(0,qty-lifted);
+  if(remaining<=0.01||lifted>=qty-0.01)r[10]="Completed";
+  else if(Number(r[5])>0&&Number(r[5])<today)r[10]="Lapsed";
+  else if(lifted>0.01)r[10]="Running";
+  else r[10]="Not Yet Started";
+ });
+}
+async function loadRoadReport(){
+ try{
+  const {data:{session},error:sessionError}=await roadDb.auth.getSession();
+  if(sessionError)throw sessionError;
+  if(!session){$("msg").textContent="Log in through the AKA portal to access shared Road MIS data.";return;}
+  const {data,error}=await roadDb.from("road_mis_reports").select("report_data,file_name,uploaded_at").eq("id","current").maybeSingle();
+  if(error)throw error;
+  if(!data||!data.report_data)return;
+  if(!Array.isArray(data.report_data.L)||!Array.isArray(data.report_data.O))throw new Error("Cloud report format is invalid.");
+  D=data.report_data;normalizeDoStatuses();init();updateAsOf();
+  const stamp=data.uploaded_at?new Date(data.uploaded_at).toLocaleString("en-IN"):"";
+  $("msg").textContent="☁ Shared cloud report loaded"+(data.file_name?" • "+data.file_name:"")+(stamp?" • Uploaded "+stamp:"")+".";
+ }catch(err){$("msg").textContent="Cloud sync unavailable: "+(err.message||"Please refresh or contact admin")+". Showing the currently bundled report.";}
+}
+const roadDb=window.supabase.createClient("https://ghpxourwyrrmsdlutvbw.supabase.co","sb_publishable_pL9McHPedfVjEGgIw2wY9w_tZraWoQJ");
+
 if(D){updateAsOf();init();}
+loadRoadReport();
 /* Home page (index.html) ko live summary bhejta hai */
 if(DOVIEW&&D&&window.parent!==window){
  const last=D.L.reduce((a,r)=>Math.max(a,r[0]),0),M=D.L.filter(r=>mkey(r[0])===mkey(last));
