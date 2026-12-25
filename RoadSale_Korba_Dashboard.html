@@ -62,7 +62,22 @@ html,body{width:100%;max-width:100%;overflow-x:hidden}
 body.dos-only .bar,body.dos-only #updateBanner,body.dos-only #msg,body.dos-only #anim,body.dos-only #view{display:none!important}
 body.dos-only #res{display:block!important;width:100%;max-width:1500px;margin:0 auto;padding:18px;min-height:100vh}
 body.dos-only .dos-wrap{min-height:calc(100vh - 36px)}
-@media(max-width:600px){body.dos-only #res{padding:8px}}</style></head><body>
+@media(max-width:600px){body.dos-only #res{padding:8px}}</style><style>
+#anim{position:relative;width:100%;margin:8px 0 0;overflow:hidden;background:#263442}
+#anim svg{display:block;width:100%;height:auto;min-height:145px}
+#anim .truck-main{animation:dashboardTruck 22s linear infinite;transform-box:view-box}
+#anim .load{opacity:0;animation:coalPile 22s linear infinite}
+#anim .load-two{animation-delay:0s}.anim-caption{display:flex;justify-content:space-between;gap:12px;padding:7px 14px;background:#172b46;color:#f8fafc;font-size:10px;font-weight:800;letter-spacing:1px}
+.anim-caption span{color:#fbbf24}
+#anim .loader-arm{transform-box:fill-box;transform-origin:0% 0%;animation:loaderMove 22s ease-in-out infinite}
+#anim .coal-drop{opacity:0;animation:coalPour 22s ease-in-out infinite}
+@keyframes dashboardTruck{0%{transform:translateX(-760px)}20%{transform:translateX(0)}58%{transform:translateX(0)}78%{transform:translateX(780px)}100%{transform:translateX(780px)}}
+@keyframes coalPile{0%,30%{opacity:0}34%,58%{opacity:1}78%,100%{opacity:0}}
+@keyframes loaderMove{0%,27%{transform:rotate(0)}34%,47%{transform:rotate(-23deg)}55%,100%{transform:rotate(0)}}
+@keyframes coalPour{0%,34%{opacity:0;transform:translateY(-16px)}38%,48%{opacity:1;transform:translateY(8px)}52%,100%{opacity:0;transform:translateY(28px)}}
+@media(max-width:650px){#anim svg{min-height:110px}.anim-caption{font-size:9px} .anim-caption span{display:none}}
+@media(prefers-reduced-motion:reduce){#anim .truck-main,#anim .load,#anim .loader-arm,#anim .coal-drop{animation:none!important}}
+</style></head><body>
 <input id="ttl" type="hidden" value="ROAD SALE EXECUTIVE DASHBOARD - KORBA (SECL)"><input id="full" type="checkbox" checked hidden><div class="bar">
 <div class="nav-btns">
 <a class="back-link" href="./index.html" id="backNavBtn" onclick="if(history.length>1){history.back();return false;}">← Back</a>
@@ -75,7 +90,27 @@ body.dos-only .dos-wrap{min-height:calc(100vh - 36px)}
 <div><label>Destination</label><select id="fd"></select></div>
 <button type="button" id="doSummaryBtn" style="background:#6d28d9">DO Summary</button>
 <button data-a="png">Image ⬇</button><button data-a="pdf">PDF ⬇</button><button data-a="csv">CSV ⬇</button>
-<button class="g" data-a="shimg">Share</button></div><div id="updateBanner" style="padding:8px 14px;background:#eaf4ff;color:#16416b;font-size:13px;font-weight:700;border-bottom:1px solid #cfe0f3">Loading report status...</div><div id="msg"></div><div id="res"></div><script>
+<button class="g" data-a="shimg">Share</button></div><div id="updateBanner" style="padding:8px 14px;background:#eaf4ff;color:#16416b;font-size:13px;font-weight:700;border-bottom:1px solid #cfe0f3">Loading report status...</div><div id="anim" aria-label="Animated coal loading scene">
+<svg viewBox="0 0 1200 220" role="img" aria-label="Coal trucks arrive, stop under the loader, get loaded and drive away">
+<defs>
+ <linearGradient id="skyA" x2="0" y2="1"><stop stop-color="#172b46"/><stop offset="1" stop-color="#526477"/></linearGradient>
+ <linearGradient id="coalA" x2="0" y2="1"><stop stop-color="#59616a"/><stop offset="1" stop-color="#171c22"/></linearGradient>
+</defs>
+<rect width="1200" height="220" fill="url(#skyA)"/>
+<path d="M0 145L140 72 260 130 390 58 530 140 670 70 820 138 960 66 1110 132 1200 88V220H0Z" fill="#263442"/>
+<path d="M0 177H1200V220H0Z" fill="#252b31"/><path d="M0 194H1200" stroke="#e6c76a" stroke-width="3" stroke-dasharray="34 28" opacity=".8"/>
+<g opacity=".85"><path d="M770 20h245v10H770zM790 30v68M1000 30v68" stroke="#aab8c5" stroke-width="8" fill="none"/><path d="M790 32l95 44 85-44" stroke="#aab8c5" stroke-width="5" fill="none"/></g>
+<g class="loader-arm" transform="translate(890 40)"><path d="M0 0L-95 46L-130 96" stroke="#f2b544" stroke-width="17" stroke-linecap="round" fill="none"/><path d="M-130 96l-22 17 30 13 22-18z" fill="#303943" stroke="#e5a735" stroke-width="4"/></g>
+<g class="coal-drop"><circle cx="735" cy="138" r="7" fill="#171b20"/><circle cx="750" cy="151" r="6" fill="#30363d"/><circle cx="766" cy="164" r="8" fill="#11161b"/><circle cx="780" cy="176" r="6" fill="#343b42"/></g>
+<g class="truck truck-main" transform="translate(0 0)">
+ <rect x="330" y="135" width="300" height="49" rx="5" fill="#d97706"/><path d="M330 135h300v-17H350l-20 17" fill="#f59e0b"/><path d="M350 136l20-14h240v14z" fill="#374151"/>
+ <path d="M630 143h76l38 30v11H630z" fill="#e5e7eb"/><path d="M662 147h37l25 22h-62z" fill="#9bd3ec"/><rect x="704" y="176" width="28" height="8" fill="#b45309"/>
+ <path class="load load-one" d="M350 132q35-34 68 0z" fill="url(#coalA)"/><path class="load load-two" d="M420 132q35-42 70 0z" fill="url(#coalA)"/><path class="load load-three" d="M490 132q35-35 70 0z" fill="url(#coalA)"/>
+ <circle cx="405" cy="188" r="17" fill="#101820" stroke="#aab4be" stroke-width="5"/><circle cx="405" cy="188" r="5" fill="#dbe3eb"/><circle cx="670" cy="188" r="17" fill="#101820" stroke="#aab4be" stroke-width="5"/><circle cx="670" cy="188" r="5" fill="#dbe3eb"/>
+</g>
+<text x="24" y="32" fill="#fff" font-size="17" font-weight="700" letter-spacing="1.5">SECL • COAL LOADING OPERATIONS</text>
+<text x="24" y="54" fill="#cbd5e1" font-size="12">Truck arrives  →  stops for loading  →  coal loaded  →  departs</text>
+</svg><div class="anim-caption">LIVE LOADING CYCLE <span>TRUCK ARRIVAL • COAL LOADING • DISPATCH</span></div></div><div id="msg"></div><div id="res"></div><script>
 /* Add two more coal trucks, following the lead truck in sequence. */
 (function(){
  const svg=document.querySelector("#anim svg");
