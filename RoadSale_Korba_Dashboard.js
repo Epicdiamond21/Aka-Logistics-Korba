@@ -117,7 +117,7 @@ function draw(full){full=full===true;
   ["AVG PER LIFTING DAY",f(c.avg),"MT in "+mlab(c.m)],
   ["LAST 7 DAYS AVG / DAY",f(c.week),"Upto "+dlab(c.last)],
   ["REQUIRED / DAY",f(c.need),(gap>=0?"Surplus ":"Shortfall ")+f(Math.abs(gap))+" MT/day",gap>=0?"#0b7a53":"#c0392b"],
-  ["ACTIVE DO BALANCE (MT)",f(c.bal),c.active.length+" active DOs"],
+  ["ACTIVE DO BALANCE (MT)",f(c.bal),c.active.length+" Active DOs  |  Running: "+c.active.filter(r=>r[10]==="Running").length+"  |  Not Started: "+c.active.filter(r=>r[10]==="Not Yet Started").length],
   ["LAPSED BALANCE (MT)",f(sum(c.lapsed,7)),c.lapsed.length+" lapsed DOs","#b7791f"]];
  K.forEach((k,i)=>{const x=16+(i%4)*295,y=110+Math.floor(i/4)*104;s+=R(x,y,283,94,"#fff",10)+R(x,y+12,5,70,k[3]||"#2563a8")+T(x+18,y+24,k[0],11,"#5b6b82",bd)+T(x+18,y+60,k[1],30,"#0f2744",bd)+T(x+18,y+82,k[2],11,k[3]||"#5b6b82");});
  let y=322;
