@@ -204,7 +204,7 @@ header>div:last-child{display:flex;align-items:center;justify-content:flex-end;g
 </style>
 </head>
 <body>
-<header><div><div class="brand">AKA LOGISTICS, KORBA</div><div class="sub">Operations & Data Management Desk</div></div><div><div class="status" id="topStatus">Secure Cloud Data</div><div class="header-clock" aria-label="India local time"><div class="live-clock" id="liveClock" aria-live="polite">
+<header><div><div class="brand">AKA LOGISTICS, KORBA</div><div class="sub">Operations & Data Management Desk</div></div><div><div class="status" id="topStatus">Secure Access</div><div class="header-clock" aria-label="India local time"><div class="live-clock" id="liveClock" aria-live="polite">
 <span class="clk-day" id="clkDay">—</span>
 <span class="clk-time" id="clkTime">--:--:--</span>
 <span class="clk-date" id="clkDate">—</span>
@@ -240,7 +240,7 @@ function esc(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&l
 function msg(t){$("authMsg").textContent=t}
 async function loadRecords(){const {data:rows,error}=await db.from("aka_records").select("*").order("created_at",{ascending:false});if(error)throw error;data={};Object.keys(sections).forEach(s=>data[s]=[]);rows.forEach(r=>{if(data[r.section])data[r.section].push({id:r.id,...r.data})});render()}
 $("togglePassword").onclick=()=>{const p=$("password"),b=$("togglePassword");const show=p.type==="password";p.type=show?"text":"password";b.textContent=show?"Hide":"Show";b.setAttribute("aria-label",show?"Hide password":"Show password")};
-async function checkSession(){const {data:{session}}=await db.auth.getSession();if(session){$("authBox").style.display="none";$("app").style.display="block";$("logout").style.display="inline-block";$("adminBtn").style.display=session.user.app_metadata?.role==="admin"?"inline-block":"none";$("topStatus").textContent="Logged in • Cloud database";try{await loadRecords()}catch(e){alert("Database load error: "+e.message)}}else{$("authBox").style.display="block";$("app").style.display="none";$("logout").style.display="none";$("adminBtn").style.display="none";$("topStatus").textContent="Secure Cloud Data"}}
+async function checkSession(){const {data:{session}}=await db.auth.getSession();if(session){$("authBox").style.display="none";$("app").style.display="block";$("logout").style.display="inline-block";$("adminBtn").style.display=session.user.app_metadata?.role==="admin"?"inline-block":"none";$("topStatus").textContent="Logged in";try{await loadRecords()}catch(e){alert("Database load error: "+e.message)}}else{$("authBox").style.display="block";$("app").style.display="none";$("logout").style.display="none";$("adminBtn").style.display="none";$("topStatus").textContent="Secure Access"}}
 const USER_EMAIL_DOMAIN="aka-logistics-korba.com";
 function usernameToEmail(){const u=$("username").value.trim().toLowerCase();if(!/^[a-z0-9._]{3,24}$/.test(u)){msg("Username must be 3-24 characters and contain only a-z, 0-9, dots or underscores.");return null}return u+"@"+USER_EMAIL_DOMAIN}
 $("loginBtn").onclick=async()=>{const email=usernameToEmail();if(!email)return;const password=$("password").value;if(!password){msg("Please enter your password.");return}msg("Logging in...");const {error}=await db.auth.signInWithPassword({email,password});msg(error?"Login failed. Please check your username and password.":"Login successful.");if(!error)await checkSession()};
