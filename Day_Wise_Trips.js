@@ -110,7 +110,7 @@
       <div id="dtSelectedDetail"></div>
     </section>`;
     $("res").innerHTML=html;
-    $("dtBack").onclick=()=>{const url=new URL(window.location.href);url.searchParams.delete("do");window.location.href=url.pathname+url.search+url.hash;};
+    $("dtBack").onclick=()=>{const url=new URL(window.location.href);url.searchParams.delete("do");url.searchParams.delete("page");window.location.href=url.pathname+url.search+url.hash;};
     ["dtSearch","dtDay","dtMonth","dtYear","dtMine"].forEach(id=>$(id).addEventListener(id==="dtSearch"?"input":"change",render));
     $("dtClear").onclick=()=>{selectedDO="";render();};
     if(selectedDO) renderSelected();
