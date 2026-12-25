@@ -1,0 +1,113 @@
+(() => {
+  const $ = (id) => document.getElementById(id);
+  const esc = (v) => String(v == null ? "" : v).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  const fmt = n => (Number(n)||0).toLocaleString("en-IN",{maximumFractionDigits:2});
+  const dateObj = serial => new Date(Date.UTC(1899,11,30) + Number(serial)*86400000);
+  const dateKey = serial => { const d=dateObj(serial); return d.getUTCFullYear()+"-"+String(d.getUTCMonth()+1).padStart(2,"0")+"-"+String(d.getUTCDate()).padStart(2,"0"); };
+  const dateLabel = serial => { const d=dateObj(serial); return String(d.getUTCDate()).padStart(2,"0")+"-"+String(d.getUTCMonth()+1).padStart(2,"0")+"-"+d.getUTCFullYear(); };
+  let selectedDO = "";
+
+  function init() {
+    const bar=document.querySelector(".bar");
+    if(!bar || !Array.isArray(D.L) || !Array.isArray(D.O)) return;
+    document.querySelectorAll('button[data-a="csv"],button[data-a="shimg"]').forEach(b=>b.remove());
+    if(!$("dayTripsBtn")) {
+      const b=document.createElement("button");
+      b.id="dayTripsBtn"; b.type="button"; b.textContent="📅 Day Wise Trips";
+      b.style.cssText="background:#0f766e;font-weight:800";
+      b.onclick=showTrips;
+      const summary=$("doSummaryBtn");
+      if(summary) summary.insertAdjacentElement("afterend",b); else bar.appendChild(b);
+    }
+  }
+
+  function showTrips(){
+    document.body.classList.remove("dos-only","doview");
+    document.querySelectorAll(".bar > *").forEach(el=>{el.style.display="";});
+    $("anim")?.style.setProperty("display","none");
+    $("view")?.style.setProperty("display","none");
+    $("updateBanner")?.style.setProperty("display","none");
+    $("msg")?.style.setProperty("display","none");
+    $("res").style.display="block";
+    selectedDO="";
+    render();
+    $("res").scrollIntoView({behavior:"smooth",block:"start"});
+  }
+
+  function render(){
+    const allL=D.L||[], allO=D.O||[];
+    const years=[...new Set(allL.map(x=>dateObj(x[0]).getUTCFullYear()))].sort((a,b)=>b-a);
+    const months=[...new Set(allL.map(x=>dateKey(x[0]).slice(0,7)))].sort().reverse();
+    const mines=[...new Set(allO.map(x=>x[1]).concat(allL.map(x=>x[3])).filter(Boolean))].sort();
+    const old=$("dayTripsFilters");
+    const values=old?{
+      q:$("dtSearch").value,day:$("dtDay").value,month:$("dtMonth").value,
+      year:$("dtYear").value,mine:$("dtMine").value
+    }:{q:"",day:"",month:"",year:"",mine:""};
+    const rows=allO.filter(o=>{
+      const q=values.q.trim().toLowerCase();
+      const hit=!q || String(o[0]).toLowerCase().includes(q) || String(o[1]).toLowerCase().includes(q) || String(o[2]).toLowerCase().includes(q);
+      return hit && (!values.mine||o[1]===values.mine);
+    });
+    const html=`
+    <style>
+      .dtrips{font-family:Arial,sans-serif;max-width:1450px;margin:18px auto;padding:clamp(12px,2vw,24px);background:#f7fafc;border:1px solid #dce6ef;border-radius:16px;color:#18324d;box-shadow:0 8px 26px #18324d12}
+      .dt-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+      .dt-head h2{margin:0;color:#12385e;font-size:25px}.dt-head p{margin:6px 0 0;color:#64748b;font-size:13px}
+      .dt-back{background:#475569!important}
+      .dt-filters{display:grid;grid-template-columns:repeat(6,minmax(130px,1fr));gap:9px;margin:18px 0;padding:14px;background:#edf3f8;border-radius:12px}
+      .dt-filters label{font-size:11px;font-weight:700;color:#53677d}.dt-filters input,.dt-filters select{display:block;width:100%;box-sizing:border-box;margin-top:5px;padding:9px;border:1px solid #cbd7e3;border-radius:7px;background:white;color:#1e344d;font-size:13px}
+      .dt-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:12px 0}
+      .dt-stat{background:#fff;border:1px solid #e0e8f0;border-radius:10px;padding:13px}.dt-stat small{display:block;color:#64748b;font-size:11px;font-weight:700}.dt-stat strong{display:block;margin-top:6px;font-size:21px;color:#153b60}
+      .dt-table-wrap{overflow:auto;background:#fff;border:1px solid #e0e8f0;border-radius:10px}
+      .dt-table{width:100%;border-collapse:collapse;min-width:760px;font-size:12px}.dt-table th{background:#e8f0f7;color:#425a73;text-align:left;font-size:10px;letter-spacing:.4px;text-transform:uppercase;padding:11px;white-space:nowrap}.dt-table td{padding:10px 11px;border-top:1px solid #edf1f5;white-space:nowrap}
+      .dt-open{background:#087a50!important;color:white!important;border-radius:7px;padding:7px 11px;font-weight:700}.dt-do{font-weight:800;color:#14518a}
+      .dt-detail{margin-top:18px;background:white;border:1px solid #dce6ef;border-radius:12px;padding:16px}.dt-detail h3{margin:0 0 12px;color:#12385e}
+      .dt-empty{padding:20px;text-align:center;color:#718096}
+      @media(max-width:900px){.dt-filters{grid-template-columns:repeat(3,minmax(0,1fr))}}
+      @media(max-width:560px){.dt-filters{grid-template-columns:repeat(2,minmax(0,1fr))}.dt-stats{grid-template-columns:1fr}.dt-head h2{font-size:21px}}
+    </style>
+    <section class="dtrips">
+      <div class="dt-head"><div><h2>Day Wise Trips</h2><p>Search any DO and view its complete date-wise trip and lifting record.</p></div><button class="dt-back" id="dtBack" type="button">← Back to Dashboard</button></div>
+      <div class="dt-filters" id="dayTripsFilters">
+        <label>Search DO / SO / Party<input id="dtSearch" type="search" placeholder="Enter DO number..." value="${esc(values.q)}"></label>
+        <label>Day Wise Date<input id="dtDay" type="date" value="${esc(values.day)}"></label>
+        <label>Month Wise<select id="dtMonth"><option value="">All Months</option>${months.map(m=>'<option value="'+m+'" '+(values.month===m?'selected':'')+'>'+new Date(m+"-02").toLocaleString("en-IN",{month:"long",year:"numeric"})+'</option>').join("")}</select></label>
+        <label>Year Wise<select id="dtYear"><option value="">All Years</option>${years.map(y=>'<option '+(String(values.year)===String(y)?'selected':'')+'>'+y+'</option>').join("")}</select></label>
+        <label>Mine Wise<select id="dtMine"><option value="">All Mines</option>${mines.map(m=>'<option '+(values.mine===m?'selected':'')+'>'+esc(m)+'</option>').join("")}</select></label>
+        <label>&nbsp;<button id="dtClear" type="button" style="width:100%;background:#64748b">Clear Filters</button></label>
+      </div>
+      <div class="dt-stats">
+        <div class="dt-stat"><small>DOs MATCHING SEARCH</small><strong>${rows.length}</strong></div>
+        <div class="dt-stat"><small>TRIPS IN SELECTED DATE FILTER</small><strong>${allL.filter(l=>(!values.day||dateKey(l[0])===values.day)&&(!values.month||dateKey(l[0]).startsWith(values.month))&&(!values.year||dateObj(l[0]).getUTCFullYear()===Number(values.year))&&(!values.mine||l[3]===values.mine)).reduce((a,l)=>a+(Number(l[4])||0),0).toLocaleString("en-IN")}</strong></div>
+        <div class="dt-stat"><small>LIFTED QUANTITY IN FILTER</small><strong>${fmt(allL.filter(l=>(!values.day||dateKey(l[0])===values.day)&&(!values.month||dateKey(l[0]).startsWith(values.month))&&(!values.year||dateObj(l[0]).getUTCFullYear()===Number(values.year))&&(!values.mine||l[3]===values.mine)).reduce((a,l)=>a+(Number(l[5])||0),0))} MT</strong></div>
+      </div>
+      <div class="dt-table-wrap"><table class="dt-table"><thead><tr><th>DO / SO Number</th><th>Mine</th><th>Destination</th><th>DO Qty (MT)</th><th>Total Trips</th><th>Lifted (MT)</th><th>Balance (MT)</th><th>Open Trips</th></tr></thead><tbody>
+      ${rows.map(o=>{const lifts=allL.filter(l=>String(l[1])===String(o[0])&&(!values.day||dateKey(l[0])===values.day)&&(!values.month||dateKey(l[0]).startsWith(values.month))&&(!values.year||dateObj(l[0]).getUTCFullYear()===Number(values.year))&&(!values.mine||l[3]===values.mine));return '<tr><td class="dt-do">'+esc(o[0])+'</td><td>'+esc(o[1])+'</td><td>'+esc(o[2])+'</td><td>'+fmt(o[4])+'</td><td>'+fmt(lifts.reduce((a,l)=>a+(Number(l[4])||0),0))+'</td><td>'+fmt(lifts.reduce((a,l)=>a+(Number(l[5])||0),0))+'</td><td>'+fmt(o[7])+'</td><td><button class="dt-open" type="button" data-do="'+esc(o[0])+'">View Day Wise Trips</button></td></tr>';}).join("") || '<tr><td colspan="8" class="dt-empty">No DO found for these filters.</td></tr>'}
+      </tbody></table></div>
+      <div id="dtSelectedDetail"></div>
+    </section>`;
+    $("res").innerHTML=html;
+    $("dtBack").onclick=()=>{document.body.classList.remove("dos-only");$("anim").style.display="";$("view").style.display="";$("updateBanner").style.display="";$("msg").style.display="";$("res").innerHTML="";$("res").style.display="";};
+    ["dtSearch","dtDay","dtMonth","dtYear","dtMine"].forEach(id=>$(id).addEventListener(id==="dtSearch"?"input":"change",render));
+    $("dtClear").onclick=()=>{selectedDO="";render();};
+    $("res").querySelectorAll("[data-do]").forEach(b=>b.onclick=()=>{selectedDO=b.dataset.do;render();});
+    if(selectedDO) renderSelected();
+  }
+
+  function renderSelected(){
+    const o=D.O.find(x=>String(x[0])===String(selectedDO));
+    if(!o)return;
+    const v={day:$("dtDay").value,month:$("dtMonth").value,year:$("dtYear").value,mine:$("dtMine").value};
+    const entries=D.L.filter(l=>String(l[1])===String(selectedDO)&&(!v.day||dateKey(l[0])===v.day)&&(!v.month||dateKey(l[0]).startsWith(v.month))&&(!v.year||dateObj(l[0]).getUTCFullYear()===Number(v.year))&&(!v.mine||l[3]===v.mine)).sort((a,b)=>a[0]-b[0]);
+    const byDate=new Map();entries.forEach(l=>{const k=dateKey(l[0]);if(!byDate.has(k))byDate.set(k,{serial:l[0],trips:0,mt:0,rows:[]});const x=byDate.get(k);x.trips+=Number(l[4])||0;x.mt+=Number(l[5])||0;x.rows.push(l);});
+    const totalTrips=entries.reduce((a,l)=>a+(Number(l[4])||0),0),totalMT=entries.reduce((a,l)=>a+(Number(l[5])||0),0);
+    $("dtSelectedDetail").innerHTML='<section class="dt-detail"><h3>DO '+esc(o[0])+' — Day Wise Trips</h3><div class="dt-stats"><div class="dt-stat"><small>TOTAL TRIPS</small><strong>'+fmt(totalTrips)+'</strong></div><div class="dt-stat"><small>TOTAL LIFTED</small><strong>'+fmt(totalMT)+' MT</strong></div><div class="dt-stat"><small>REMAINING BALANCE</small><strong>'+fmt(o[7])+' MT</strong></div></div><div class="dt-table-wrap"><table class="dt-table"><thead><tr><th>Date</th><th>Mine</th><th>Destination</th><th>Trips</th><th>Lifted (MT)</th><th>Running Lift (MT)</th></tr></thead><tbody>'+
+      [...byDate.values()].map(x=>'<tr><td>'+dateLabel(x.serial)+'</td><td>'+esc(o[1])+'</td><td>'+esc(o[2])+'</td><td>'+fmt(x.trips)+'</td><td>'+fmt(x.mt)+'</td><td>'+fmt(entries.filter(l=>l[0]<=x.serial).reduce((a,l)=>a+(Number(l[5])||0),0))+'</td></tr>').join("")+
+      (byDate.size?'':'<tr><td colspan="6" class="dt-empty">Is DO ke liye selected date filter mein lifting entry nahi mili.</td></tr>')+'</tbody></table></div></section>';
+  }
+
+  const observer=new MutationObserver(init);
+  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init);else init();
+  observer.observe(document.documentElement,{childList:true,subtree:true});
+})();
