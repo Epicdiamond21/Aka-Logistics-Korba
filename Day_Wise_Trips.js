@@ -42,6 +42,7 @@
 
   function showTrips(){
     document.body.classList.remove("dos-only","doview");
+    document.body.classList.add("day-trips-page");
     document.querySelectorAll(".bar > *").forEach(el=>{el.style.display="";});
     $("anim")?.style.setProperty("display","none");
     $("view")?.style.setProperty("display","none");
@@ -50,7 +51,7 @@
     $("res").style.display="block";
     selectedDO="";
     render();
-    $("res").scrollIntoView({behavior:"smooth",block:"start"});
+    window.scrollTo(0,0);
   }
 
   function render(){
@@ -72,9 +73,9 @@
     });
     const html=`
     <style>
-      .dtrips{font-family:Arial,sans-serif;max-width:1450px;margin:18px auto;padding:clamp(12px,2vw,24px);background:#f7fafc;border:1px solid #dce6ef;border-radius:16px;color:#18324d;box-shadow:0 8px 26px #18324d12}
+      body.day-trips-page{margin:0!important;background:#f1f5f9!important;overflow-x:hidden}body.day-trips-page .bar,body.day-trips-page #anim,body.day-trips-page #view,body.day-trips-page #updateBanner,body.day-trips-page #msg{display:none!important}body.day-trips-page #res{display:block!important;width:100%!important;max-width:none!important;margin:0!important;padding:0!important;overflow:visible!important;font-size:14px!important}body.day-trips-page .dtrips{min-height:100vh;box-sizing:border-box;border:0;border-radius:0;box-shadow:none;margin:0 auto;max-width:none;padding:clamp(14px,2vw,28px);background:#f1f5f9;color:#18324d} .dtrips{font-family:Arial,sans-serif;max-width:1450px;margin:18px auto;padding:clamp(12px,2vw,24px);background:#f7fafc;border:1px solid #dce6ef;border-radius:16px;color:#18324d;box-shadow:0 8px 26px #18324d12}
       .dt-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
-      .dt-head h2{margin:0;color:#12385e;font-size:25px}.dt-head p{margin:6px 0 0;color:#64748b;font-size:13px}
+      .dt-head{position:sticky;top:0;z-index:5;background:#f1f5f9;padding:8px 0 14px;border-bottom:1px solid #dce6ef}.dt-head h2{margin:0;color:#12385e;font-size:28px}.dt-head p{margin:6px 0 0;color:#64748b;font-size:13px}
       .dt-back{background:#475569!important}
       .dt-filters{display:grid;grid-template-columns:repeat(6,minmax(130px,1fr));gap:9px;margin:18px 0;padding:14px;background:#edf3f8;border-radius:12px}
       .dt-filters label{font-size:11px;font-weight:700;color:#53677d}.dt-filters input,.dt-filters select{display:block;width:100%;box-sizing:border-box;margin-top:5px;padding:9px;border:1px solid #cbd7e3;border-radius:7px;background:white;color:#1e344d;font-size:13px}
