@@ -6,6 +6,13 @@
   const dateKey = serial => { const d=dateObj(serial); return d.getUTCFullYear()+"-"+String(d.getUTCMonth()+1).padStart(2,"0")+"-"+String(d.getUTCDate()).padStart(2,"0"); };
   const dateLabel = serial => { const d=dateObj(serial); return String(d.getUTCDate()).padStart(2,"0")+"-"+String(d.getUTCMonth()+1).padStart(2,"0")+"-"+d.getUTCFullYear(); };
   let selectedDO = "";
+  let tripsPageOpened = false;
+
+  function openTripsPage(){
+    const url=new URL(window.location.href);
+    url.searchParams.set("page","day-wise-trips");
+    window.location.href=url.pathname+url.search+url.hash;
+  }
 
   function init() {
     const bar=document.querySelector(".bar");
@@ -15,7 +22,7 @@
       const b=document.createElement("button");
       b.id="dayTripsBtn"; b.type="button"; b.textContent="📅 Day Wise Trips";
       b.style.cssText="background:#0f766e;font-weight:800";
-      b.onclick=showTrips;
+      b.onclick=openTripsPage;
       const summary=$("doSummaryBtn");
       if(summary) summary.insertAdjacentElement("afterend",b); else bar.appendChild(b);
     }
@@ -24,8 +31,12 @@
       const b=document.createElement("button");
       b.id="dayTripsSummaryBtn"; b.type="button"; b.textContent="📅 Day Wise Trips";
       b.style.cssText="background:#0f766e;font-weight:800";
-      b.onclick=showTrips;
+      b.onclick=openTripsPage;
       summaryHead.appendChild(b);
+    }
+    if(new URLSearchParams(window.location.search).get("page")==="day-wise-trips" && !tripsPageOpened){
+      tripsPageOpened=true;
+      showTrips();
     }
   }
 
@@ -98,7 +109,7 @@
       <div id="dtSelectedDetail"></div>
     </section>`;
     $("res").innerHTML=html;
-    $("dtBack").onclick=()=>{document.body.classList.remove("dos-only");$("anim").style.display="";$("view").style.display="";$("updateBanner").style.display="";$("msg").style.display="";$("res").innerHTML="";$("res").style.display="";if(typeof draw==="function")draw();};
+    $("dtBack").onclick=()=>{const url=new URL(window.location.href);url.searchParams.delete("page");url.searchParams.delete("do");window.location.href=url.pathname+url.search+url.hash;};
     ["dtSearch","dtDay","dtMonth","dtYear","dtMine"].forEach(id=>$(id).addEventListener(id==="dtSearch"?"input":"change",render));
     $("dtClear").onclick=()=>{selectedDO="";render();};
     if(selectedDO) renderSelected();
