@@ -6,12 +6,15 @@
  <linearGradient id="glass" x2="0" y2="1"><stop stop-color="#48c5e9"/><stop offset="1" stop-color="#075477"/></linearGradient>
 </defs>
 <style>
-#truck{animation:truckCycle 22s ease-in-out infinite;transform-box:view-box}\n#loaderArm{transform-box:view-box;transform-origin:330px 370px;animation:armSwing 22s ease-in-out infinite}
+#truck{animation:truckCycle 22s ease-in-out infinite;transform-box:view-box}
+#truck2{transform-box:view-box;transform-origin:0 0}
+#loaderArm{transform-box:view-box;transform-origin:330px 370px;animation:armSwing 22s ease-in-out infinite}
 #coalStream{animation:coalPour 22s ease-in-out infinite}
 #coalPile{animation:coalPileBuild 22s ease-in-out infinite}
 #wheelSpin{transform-box:fill-box;transform-origin:center;animation:wheels 22s linear infinite}
 @keyframes truckCycle{0%{transform:translateX(650px)}18%{transform:translateX(0)}62%{transform:translateX(0)}82%{transform:translateX(-700px)}100%{transform:translateX(-700px)}}
-@keyframes armSwing{0%,24%{transform:rotate(0deg)}32%,46%{transform:rotate(5deg)}54%,100%{transform:rotate(0deg)}}\n@keyframes coalPour{0%,25%{opacity:0;transform:translateY(-18px)}31%,48%{opacity:1;transform:translateY(0)}55%,100%{opacity:0;transform:translateY(28px)}}
+@keyframes armSwing{0%,24%{transform:rotate(0deg)}32%,46%{transform:rotate(5deg)}54%,100%{transform:rotate(0deg)}}
+@keyframes coalPour{0%,25%{opacity:0;transform:translateY(-18px)}31%,48%{opacity:1;transform:translateY(0)}55%,100%{opacity:0;transform:translateY(28px)}}
 @keyframes coalPileBuild{0%,28%{opacity:0}38%,62%{opacity:1}82%,100%{opacity:0}}
 @keyframes wheels{0%,18%{transform:rotate(0)}18.1%,62%{transform:rotate(0)}62.1%,82%{transform:rotate(900deg)}82.1%,100%{transform:rotate(900deg)}}
 @media(prefers-reduced-motion:reduce){#truck,#loaderArm,#coalStream,#coalPile,#wheelSpin{animation:none!important}}
@@ -43,7 +46,10 @@
 </g>
 <g id="wheelSpin" fill="#171e27" stroke="#aeb9c4" stroke-width="11"><circle cx="990" cy="510" r="47"/><circle cx="1160" cy="510" r="47"/><circle cx="1400" cy="510" r="47"/></g>
 <g fill="#66727d"><circle cx="990" cy="510" r="19"/><circle cx="1160" cy="510" r="19"/><circle cx="1400" cy="510" r="19"/></g>
-</g><!-- excavator left, boom and bucket reaching over truck -->
+</g>
+<!-- Second truck follows on a staggered loading cycle -->
+<use id="truck2" href="#truck" style="animation:truckCycle 22s ease-in-out infinite;animation-delay:-11s"/>
+<!-- excavator left, boom and bucket reaching over truck -->
 <g stroke="#26313c" stroke-linejoin="round" stroke-linecap="round">
  <path d="M125 490H530Q565 490 580 520H95Q95 500 125 490" fill="#202a35" stroke-width="8"/>
  <path d="M130 465H525" stroke="#8c99a4" stroke-width="12" stroke-dasharray="20 15"/>
