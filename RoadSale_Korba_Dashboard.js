@@ -229,7 +229,7 @@ function find(selectedDo){
   "<p class='do-note'>Balance (DO List) source workbook se liya gaya hai. Balance (Qty - Lifting) DO Quantity minus DAY WISE LIFTING total se calculate kiya gaya hai. Dono source values alag hon to verification zaroor karein.</p>"+
   "</section>";
  $("saveThisDoImage").onclick=saveThisDoImage;
- if(DOVIEW){const back=document.createElement("button");back.type="button";back.className="open-do-detail";back.textContent="← Saare DO";back.onclick=()=>{$("q").value="";find();};$("res").prepend(back);}
+ {const back=document.createElement("button");back.type="button";back.className="open-do-detail";back.textContent=DOVIEW?"← Saare DO":"← Back";back.onclick=()=>{$("q").value="";find();};$("res").prepend(back);}
 }
 function saveThisDoImage(){
  const node=document.querySelector("#res .do-result");if(!node)return;
