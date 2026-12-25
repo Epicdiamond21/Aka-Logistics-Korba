@@ -101,7 +101,6 @@
     $("dtBack").onclick=()=>{document.body.classList.remove("dos-only");$("anim").style.display="";$("view").style.display="";$("updateBanner").style.display="";$("msg").style.display="";$("res").innerHTML="";$("res").style.display="";if(typeof draw==="function")draw();};
     ["dtSearch","dtDay","dtMonth","dtYear","dtMine"].forEach(id=>$(id).addEventListener(id==="dtSearch"?"input":"change",render));
     $("dtClear").onclick=()=>{selectedDO="";render();};
-    $("res").querySelectorAll("[data-do]").forEach(b=>b.onclick=()=>{selectedDO=b.dataset.do;render();});
     if(selectedDO) renderSelected();
   }
 
@@ -115,6 +114,30 @@
     $("dtSelectedDetail").innerHTML='<section class="dt-detail"><h3>DO '+esc(o[0])+' — Day Wise Trips</h3><div class="dt-stats"><div class="dt-stat"><small>TOTAL TRIPS</small><strong>'+fmt(totalTrips)+'</strong></div><div class="dt-stat"><small>TOTAL LIFTED</small><strong>'+fmt(totalMT)+' MT</strong></div><div class="dt-stat"><small>REMAINING BALANCE</small><strong>'+fmt(o[7])+' MT</strong></div></div><div class="dt-table-wrap"><table class="dt-table"><thead><tr><th>Date</th><th>Mine</th><th>Destination</th><th>Trips</th><th>Lifted (MT)</th><th>Running Lift (MT)</th></tr></thead><tbody>'+
       [...byDate.values()].map(x=>'<tr><td>'+dateLabel(x.serial)+'</td><td>'+esc(o[1])+'</td><td>'+esc(o[2])+'</td><td>'+fmt(x.trips)+'</td><td>'+fmt(x.mt)+'</td><td>'+fmt(entries.filter(l=>l[0]<=x.serial).reduce((a,l)=>a+(Number(l[5])||0),0))+'</td></tr>').join("")+
       (byDate.size?'':'<tr><td colspan="6" class="dt-empty">Is DO ke liye selected date filter mein lifting entry nahi mili.</td></tr>')+'</tbody></table></div></section>';
+  }
+
+  // Delegated click handling survives table re-renders.
+  const resRoot=$("res");
+  if(resRoot && !resRoot.dataset.dayTripsClickBound){
+    resRoot.dataset.dayTripsClickBound="1";
+    resRoot.addEventListener("click",ev=>{
+      const btn=ev.target.closest("button[data-do]");
+      if(!btn || !resRoot.contains(btn)) return;
+      ev.preventDefault();
+      ev.stopPropagation();
+      selectedDO=btn.getAttribute("data-do") || "";
+      try{
+        render();
+        const detail=$("dtSelectedDetail");
+        if(detail){
+          detail.scrollIntoView({behavior:"smooth",block:"start"});
+          if(!detail.innerHTML.trim()) detail.innerHTML='<section class="dt-detail"><h3>DO '+esc(selectedDO)+' — Day Wise Trips</h3><div class="dt-empty">No day-wise lifting entries are available for this DO in the loaded report.</div></section>';
+        }
+      }catch(err){
+        const detail=$("dtSelectedDetail");
+        if(detail) detail.innerHTML='<section class="dt-detail"><h3>Unable to load trip details</h3><div class="dt-empty">'+esc(err && err.message ? err.message : err)+'</div></section>';
+      }
+    });
   }
 
   const observer=new MutationObserver(init);
