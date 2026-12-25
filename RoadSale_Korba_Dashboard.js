@@ -184,19 +184,24 @@ const act={xl:()=>save(xlBlob(),XLNAME),shxl:()=>share(xlBlob(),XLNAME),png:asyn
  mail:()=>location.href="mailto:?subject="+encodeURIComponent($("ttl").value)+"&body="+encodeURIComponent(summary()),
  shimg:async()=>share(await blobOf(await canvas(),"image/png"),fname("png")),shpdf:async()=>share(await pdfBlob(),fname("pdf"))};
 document.querySelectorAll("button[data-a]").forEach(b=>b.onclick=()=>act[b.dataset.a]());
+/* ?view=do : sirf DO list aur details (Road MIS ke andar dikhane ke liye) */
+const DOVIEW=new URLSearchParams(location.search).get("view")==="do";
+if(DOVIEW)document.body.classList.add("doview");
+const RANK={"Running":0,"Not Yet Started":1,"Lapsed":2,"Completed":3};
 function find(selectedDo){
  const q=$("q").value.trim();
- if(!q||!D){$("res").innerHTML="";return}
+ if(!D||(!q&&!DOVIEW)){$("res").innerHTML="";return}
  const norm=v=>String(v??"").replace(/\s+/g,"").toLowerCase();
  const fullExact=D.O.filter(r=>norm(r[0])===norm(q));
  const suffixHits=/^\d{5}$/.test(norm(q))?D.O.filter(r=>norm(r[0]).endsWith(norm(q))):[];
  const exact=selectedDo?[selectedDo]:(fullExact.length?fullExact:suffixHits);
  const hit=exact.length?exact:D.O.filter(r=>norm(r[0]).includes(norm(q)));
+ if(DOVIEW&&!q)hit.sort((a,b)=>(RANK[a[10]]??4)-(RANK[b[10]]??4));
  const H=["SO / DO No","Mine","Destination","Transporter","SO Qty","Lifted","Balance","Validity","Bal Days","Status","Last Lifting","Open Details"];
  if(!hit.length){$("res").innerHTML="<p>Ye DO number DO LIST me nahi mila.</p>";return}
  if(!exact.length||exact.length>1){
-  const note=exact.length>1?"Last 5 digits se "+exact.length+" DO mile. Poora DO number type karke exact details dekhein:":(hit.length+" DO match hue. Poora DO number ya last 5 digits type karein:");
-  const resultRows=hit.slice(0,30);
+  const note=!q?"Saare "+hit.length+" DO (Running sabse upar):":exact.length>1?"Last 5 digits se "+exact.length+" DO mile. Poora DO number type karke exact details dekhein:":(hit.length+" DO match hue. Poora DO number ya last 5 digits type karein:");
+  const resultRows=DOVIEW?hit:hit.slice(0,30);
   $("res").innerHTML="<p>"+note+" <b>Details kholne ke liye kisi row par click karein.</b></p><table><tr>"+H.map(h=>"<th>"+h+"</th>").join("")+"</tr>"+resultRows.map((r,i)=>"<tr class='do-hit-row' data-index='"+i+"' title='Click to open complete DO details' style='cursor:pointer'>"+[r[0],r[1],r[2],r[3]||"-",f(r[4]),f(r[6],2),f(r[7],2),dlab(r[5]),f(r[8]),r[10],dlab(D.L.reduce((a,l)=>l[1]===r[0]?Math.max(a,l[0]):a,0))].map(v=>"<td>"+esc(v)+"</td>").join("")+"<td><button type='button' class='open-do-detail' data-index='"+i+"'>Open Full Details ↗</button></td></tr>").join("")+"</table>";
   const openDo=(index)=>{const selected=resultRows[Number(index)];if(!selected)return;$("q").value=selected[0];find(selected);$("res").scrollIntoView({behavior:"smooth",block:"start"});}; $("res").querySelectorAll(".do-hit-row").forEach(row=>{row.setAttribute("aria-label","Open full details for DO "+resultRows[Number(row.dataset.index)]?.[0]);row.addEventListener("click",e=>{if(e.target.closest("button"))return;openDo(row.dataset.index);});}); $("res").querySelectorAll(".open-do-detail").forEach(btn=>btn.addEventListener("click",e=>{e.stopPropagation();openDo(btn.dataset.index);}));
   return;
@@ -224,6 +229,7 @@ function find(selectedDo){
   "<p class='do-note'>Balance (DO List) source workbook se liya gaya hai. Balance (Qty - Lifting) DO Quantity minus DAY WISE LIFTING total se calculate kiya gaya hai. Dono source values alag hon to verification zaroor karein.</p>"+
   "</section>";
  $("saveThisDoImage").onclick=saveThisDoImage;
+ if(DOVIEW){const back=document.createElement("button");back.type="button";back.className="open-do-detail";back.textContent="← Saare DO";back.onclick=()=>{$("q").value="";find();};$("res").prepend(back);}
 }
 function saveThisDoImage(){
  const node=document.querySelector("#res .do-result");if(!node)return;
