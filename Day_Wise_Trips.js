@@ -87,6 +87,12 @@
       .dt-open{background:#087a50!important;color:white!important;border-radius:7px;padding:7px 11px;font-weight:700}.dt-do{font-weight:800;color:#14518a}
       .dt-detail{margin-top:18px;background:white;border:1px solid #dce6ef;border-radius:12px;padding:16px}.dt-detail h3{margin:0 0 12px;color:#12385e}
       .dt-empty{padding:20px;text-align:center;color:#718096}
+      .dt-suggestions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:-7px 0 16px}
+      .dt-suggestion{display:flex;align-items:center;gap:10px;justify-content:space-between;text-align:left;background:#fff!important;color:#18324d!important;border:1px solid #d8e3ed!important;border-radius:9px;padding:11px 12px;cursor:pointer;min-width:0}
+      .dt-suggestion strong{color:#14518a;font-size:13px;overflow-wrap:anywhere}
+      .dt-suggestion span{color:#64748b;font-size:11px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1}
+      .dt-suggestion b{color:#087a50;font-size:11px;white-space:nowrap}
+      @media(max-width:560px){.dt-suggestions{grid-template-columns:1fr}}
       @media(max-width:900px){.dt-filters{grid-template-columns:repeat(3,minmax(0,1fr))}}
       @media(max-width:560px){.dt-filters{grid-template-columns:repeat(2,minmax(0,1fr))}.dt-stats{grid-template-columns:1fr}.dt-head h2{font-size:21px}}
     </style>
@@ -99,6 +105,9 @@
         <label>Year Wise<select id="dtYear"><option value="">All Years</option>${years.map(y=>'<option '+(String(values.year)===String(y)?'selected':'')+'>'+y+'</option>').join("")}</select></label>
         <label>Mine Wise<select id="dtMine"><option value="">All Mines</option>${mines.map(m=>'<option '+(values.mine===m?'selected':'')+'>'+esc(m)+'</option>').join("")}</select></label>
         <label>&nbsp;<button id="dtClear" type="button" style="width:100%;background:#64748b">Clear Filters</button></label>
+      </div>
+      <div id="dtSuggestions" class="dt-suggestions" aria-live="polite">
+        \${rows.length ? rows.slice(0,12).map(o=>'<button type="button" class="dt-suggestion" data-trip-do="'+esc(o[0])+'"><strong>'+esc(o[0])+'</strong><span>'+esc(o[1])+' · '+esc(o[2])+'</span><b>Open →</b></button>').join("") : '<div class="dt-empty">No matching DO number found. Check the number and try again.</div>'}
       </div>
       <div class="dt-stats">
         <div class="dt-stat"><small>DOs MATCHING SEARCH</small><strong>${rows.length}</strong></div>
