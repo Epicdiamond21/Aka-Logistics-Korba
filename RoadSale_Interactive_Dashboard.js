@@ -16,6 +16,8 @@ root.innerHTML='<header class="ad-hero"><h1>AKA LOGISTICS · DASHBOARD</h1><p>Ko
 anchor.insertAdjacentElement('afterend',root);
 // Keep the legacy DO summary panel out of the unified dashboard view.
 const summaryStyle=document.createElement('style');summaryStyle.id='aka-hide-legacy-summary';summaryStyle.textContent='body.dos-only #res:has(.dos-wrap),#res:has(.dos-wrap){display:none!important;visibility:hidden!important;height:0!important;min-height:0!important;margin:0!important;padding:0!important;overflow:hidden!important}';document.head.appendChild(summaryStyle);
+// Hide the legacy Road Sale Executive Dashboard visual below the unified dashboard.
+const legacyViewStyle=document.createElement('style');legacyViewStyle.id='aka-hide-legacy-view';legacyViewStyle.textContent='#view{display:none!important}';document.head.appendChild(legacyViewStyle);
 const $=id=>document.getElementById(id),fmt=n=>(Number(n)||0).toLocaleString('en-IN',{maximumFractionDigits:2}),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const dateVal=s=>{const d=new Date(Date.UTC(1899,11,30)+Number(s)*86400000);return isNaN(d)?'':d.toISOString().slice(0,10)},pretty=s=>{const d=new Date(Date.UTC(1899,11,30)+Number(s)*86400000);return isNaN(d)?'-':d.toLocaleDateString('en-IN',{day:'2-digit',month:'short',year:'numeric',timeZone:'UTC'})};
 const rows=()=>Array.isArray(D?.L)?D.L:[],dos=()=>Array.isArray(D?.O)?D.O:[];let ready=false,sig='';
