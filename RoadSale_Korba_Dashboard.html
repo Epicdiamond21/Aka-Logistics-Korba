@@ -200,6 +200,18 @@ body .bar .up{position:relative!important}
  body .bar>div:not(.do-search):not(.nav-btns){flex:1 1 28%!important;justify-content:space-between!important}
  body .bar select{max-width:100px!important}
 }
+</style><style id="aka-toolbar-two-row">
+body .bar{display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:6px!important;padding:8px 12px!important;background:#f8fafc!important;border-bottom:1px solid #e2e8f0!important}
+.aka-search-row,.aka-action-row{display:flex;align-items:center;gap:7px;min-width:0}
+.aka-search-row{justify-content:flex-start;flex-wrap:wrap;padding-bottom:5px;border-bottom:1px solid #e8edf3}
+.aka-action-row{justify-content:space-between;flex-wrap:wrap}
+.aka-action-left,.aka-action-right{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.aka-action-right{margin-left:auto;justify-content:flex-end}
+body .bar button,body .bar .up,body .bar .home-link,body .bar .back-link{height:29px!important;min-height:29px!important;padding:0 9px!important;border-radius:6px!important;font:600 10.5px/1 Arial,sans-serif!important;box-shadow:0 1px 2px rgba(15,39,68,.05)!important;transform:none!important}
+body .bar .do-search,body .bar>div:not(.do-search):not(.nav-btns):not(.aka-search-row):not(.aka-action-row):not(.aka-action-left):not(.aka-action-right){height:29px!important;min-height:29px!important;padding:2px 5px!important;border:1px solid #e0e7ef!important;border-radius:6px!important;background:#fff!important;display:flex!important;align-items:center!important;gap:5px!important;box-shadow:none!important}
+body .bar .do-search-row input,body .bar #q,body .bar select{height:23px!important;min-height:23px!important;font-size:10.5px!important}
+body .bar .do-search>label,body .bar>div>label{font-size:9.5px!important}
+@media(max-width:650px){.aka-search-row{gap:5px}.aka-action-row{align-items:flex-start}.aka-action-left,.aka-action-right{gap:5px}.aka-action-right{margin-left:0;justify-content:flex-start}body .bar .do-search{flex:1 1 100%!important}body .bar .do-search-row{flex:1}body .bar .do-search-row input{width:100%!important}}
 </style></head><body>
 <input id="ttl" type="hidden" value="ROAD SALE EXECUTIVE DASHBOARD - KORBA (SECL)"><input id="full" type="checkbox" checked hidden><div class="bar">
 <div class="nav-btns">
@@ -219,7 +231,31 @@ body .bar .up{position:relative!important}
 <script src="./DO_Summary_Enhancements.js?v=20261226-0115" defer></script>
 <script src="./Day_Wise_Trips.js?v=20261226-0118" defer></script>
 <script src="./Lifting_MIS_Centre.js?v=20261227-0002" defer></script>
-</body></html>
+<script>
+(function(){
+ const bar=document.querySelector('.bar');if(!bar)return;
+ let top=bar.querySelector('.aka-search-row'),bottom=bar.querySelector('.aka-action-row');
+ if(!top){top=document.createElement('div');top.className='aka-search-row';bar.appendChild(top)}
+ if(!bottom){bottom=document.createElement('div');bottom.className='aka-action-row';bar.appendChild(bottom)}
+ let left=bottom.querySelector('.aka-action-left'),right=bottom.querySelector('.aka-action-right');
+ if(!left){left=document.createElement('div');left.className='aka-action-left';bottom.appendChild(left)}
+ if(!right){right=document.createElement('div');right.className='aka-action-right';bottom.appendChild(right)}
+ function arrange(){
+  observer.disconnect();
+  Array.from(bar.children).forEach(el=>{
+   if(el===top||el===bottom)return;
+   if(el.matches('.do-search')||el.querySelector('select'))top.appendChild(el);
+   else if(el.matches('.nav-btns,.up'))left.appendChild(el);
+   else right.appendChild(el);
+  });
+  // Collect any action controls added later by dashboard modules.
+  Array.from(bar.querySelectorAll(':scope > button,:scope > a:not(.home-link):not(.back-link)')).forEach(el=>right.appendChild(el));
+  observer.observe(bar,{childList:true,subtree:true});
+ }
+ const observer=new MutationObserver(()=>arrange());
+ arrange();
+})();
+</script></body></html>
 <style>
 /* Final aligned truck-and-loader animation */
 #anim svg{min-height:190px}
