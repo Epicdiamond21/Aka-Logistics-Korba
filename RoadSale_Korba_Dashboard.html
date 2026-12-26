@@ -130,6 +130,76 @@ body.dos-only .dos-wrap{min-height:calc(100vh - 36px)}
 .bar button:focus-visible,.bar a:focus-visible,.bar .up:focus-within{outline:2px solid #0e7490!important;outline-offset:2px!important}
 @media(max-width:760px){.bar{gap:6px!important;padding:8px!important}.bar button,.bar .up,.bar .home-link,.bar .back-link{height:31px!important;min-height:31px!important;padding:5px 8px!important;font-size:10px!important}.bar>div:not(.do-search):not(.nav-btns){flex:1 1 90px}.bar select{width:100%;min-width:0}.bar .do-search{flex:1 1 170px}.bar .do-search-row input{min-width:0;width:100%}}
 @media(prefers-reduced-motion:reduce){.bar button,.bar .up,.bar .home-link,.bar .back-link{transition:none!important}}
+</style><style id="aka-toolbar-final-layout">
+/* Final compact, aligned toolbar — overrides legacy and injected styles */
+body .bar{
+ display:flex!important;flex-wrap:wrap!important;align-items:center!important;
+ gap:7px!important;padding:9px 12px!important;margin:0!important;
+ background:#f7f9fc!important;border-bottom:1px solid #dbe3ec!important;
+ box-shadow:0 2px 7px rgba(20,45,75,.07)!important;
+}
+body .bar .nav-btns{display:flex!important;align-items:center!important;gap:5px!important}
+body .bar button,body .bar a.home-link,body .bar a.back-link,body .bar .up{
+ box-sizing:border-box!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;
+ height:32px!important;min-height:32px!important;max-height:32px!important;
+ padding:0 10px!important;margin:0!important;border-radius:6px!important;
+ font:600 11px/1 Arial,Helvetica,sans-serif!important;letter-spacing:0!important;
+ box-shadow:0 1px 3px rgba(15,39,68,.13)!important;border:1px solid transparent!important;
+ transform:none!important;white-space:nowrap!important;cursor:pointer!important;
+}
+body .bar button:hover,body .bar a.home-link:hover,body .bar a.back-link:hover,body .bar .up:hover{
+ transform:translateY(-1px)!important;filter:brightness(1.04)!important;
+ box-shadow:0 3px 7px rgba(15,39,68,.16)!important;
+}
+body .bar .back-link{background:#64748b!important;color:#fff!important}
+body .bar .home-link{background:#23466b!important;color:#fff!important}
+body .bar .up{background:#167456!important;color:#fff!important}
+body .bar #doSearchBtn{background:#176b78!important;color:#fff!important}
+body .bar #doSummaryBtn{background:#514783!important;color:#fff!important}
+body .bar #liftingMisBtn{height:32px!important;min-height:32px!important;background:#176b68!important;color:#fff!important}
+body .bar button[data-a="png"]{background:#315f91!important;color:#fff!important}
+body .bar button[data-a="pdf"]{background:#914957!important;color:#fff!important}
+body .bar button[data-a="csv"]{background:#8a642f!important;color:#fff!important}
+body .bar button[data-a="shimg"]{background:#526273!important;color:#fff!important}
+body .bar .do-search{
+ display:flex!important;align-items:center!important;gap:7px!important;
+ height:32px!important;box-sizing:border-box!important;padding:3px 6px!important;
+ background:#fff!important;border:1px solid #dce4ed!important;border-radius:7px!important;
+ box-shadow:none!important;
+}
+body .bar .do-search>label{margin:0!important;font-size:10px!important;font-weight:700!important;color:#52677f!important;white-space:nowrap!important}
+body .bar .do-search-row{display:flex!important;align-items:center!important;gap:4px!important}
+body .bar .do-search-row input,body .bar #q{
+ box-sizing:border-box!important;width:150px!important;height:26px!important;min-height:26px!important;
+ padding:3px 7px!important;border:1px solid #cbd5e1!important;border-radius:5px!important;
+ font-size:11px!important;box-shadow:none!important;
+}
+body .bar>div:not(.do-search):not(.nav-btns){
+ display:flex!important;align-items:center!important;gap:6px!important;
+ height:32px!important;box-sizing:border-box!important;padding:3px 6px!important;
+ background:#fff!important;border:1px solid #e0e6ee!important;border-radius:7px!important;
+}
+body .bar>div>label{margin:0!important;font-size:10px!important;font-weight:700!important;color:#5c6d80!important;white-space:nowrap!important}
+body .bar select{
+ box-sizing:border-box!important;height:26px!important;min-height:26px!important;
+ padding:2px 22px 2px 7px!important;border:1px solid #cbd5e1!important;
+ border-radius:5px!important;background:#fff!important;font-size:11px!important;
+}
+body .bar .up{position:relative!important}
+@media(max-width:900px){
+ body .bar{gap:6px!important;padding:8px!important}
+ body .bar .do-search{flex:1 1 210px!important}
+ body .bar .do-search-row{flex:1!important}
+ body .bar .do-search-row input,body .bar #q{width:100%!important;min-width:70px!important}
+ body .bar>div:not(.do-search):not(.nav-btns){flex:0 1 auto!important}
+}
+@media(max-width:560px){
+ body .bar{gap:5px!important;padding:7px!important}
+ body .bar button,body .bar a.home-link,body .bar a.back-link,body .bar .up{height:30px!important;min-height:30px!important;padding:0 8px!important;font-size:10px!important}
+ body .bar .do-search{flex:1 1 100%!important;order:3!important}
+ body .bar>div:not(.do-search):not(.nav-btns){flex:1 1 28%!important;justify-content:space-between!important}
+ body .bar select{max-width:100px!important}
+}
 </style></head><body>
 <input id="ttl" type="hidden" value="ROAD SALE EXECUTIVE DASHBOARD - KORBA (SECL)"><input id="full" type="checkbox" checked hidden><div class="bar">
 <div class="nav-btns">
