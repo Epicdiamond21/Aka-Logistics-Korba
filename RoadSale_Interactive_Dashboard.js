@@ -85,5 +85,5 @@ const max=rows().reduce((a,r)=>Math.max(a,r[0]),0);$('adAsOf').textContent=max?'
 }
 ['adMonth','adMine','adDest','adFrom','adTo','adStatus'].forEach(id=>$(id).addEventListener('change',render));
 $('adReset').addEventListener('click',()=>{['adMonth','adMine','adDest','adFrom','adTo','adStatus'].forEach(id=>$(id).value='');render()});
-let tries=0;const timer=setInterval(()=>{tries++;if(typeof D!=='undefined'&&D&&Array.isArray(D.L)){initFilters();render();clearInterval(timer)}else if(tries>80)clearInterval(timer)},250);
+let tries=0;const timer=setInterval(()=>{tries++;if(typeof D!=='undefined'&&D&&Array.isArray(D.L)){initFilters();render();clearInterval(timer)}else if(tries>80)clearInterval(timer)},250);setInterval(()=>{if(typeof D!=='undefined'&&D&&Array.isArray(D.L)){initFilters();render()}},3000);
 })();
