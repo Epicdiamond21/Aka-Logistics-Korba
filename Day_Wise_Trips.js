@@ -107,7 +107,7 @@
         <label>&nbsp;<button id="dtClear" type="button" style="width:100%;background:#64748b">Clear Filters</button></label>
       </div>
       <div id="dtSuggestions" class="dt-suggestions" aria-live="polite">
-        \${rows.length ? rows.slice(0,12).map(o=>'<button type="button" class="dt-suggestion" data-trip-do="'+esc(o[0])+'"><strong>'+esc(o[0])+'</strong><span>'+esc(o[1])+' · '+esc(o[2])+'</span><b>Open →</b></button>').join("") : '<div class="dt-empty">No matching DO number found. Check the number and try again.</div>'}
+        ${rows.length ? rows.slice(0,12).map(o=>'<button type="button" class="dt-suggestion" data-trip-do="'+esc(o[0])+'"><strong>'+esc(o[0])+'</strong><span>'+esc(o[1])+' · '+esc(o[2])+'</span><b>Open →</b></button>').join("") : '<div class="dt-empty">No matching DO number found. Check the number and try again.</div>'}
       </div>
       <div class="dt-stats">
         <div class="dt-stat"><small>DOs MATCHING SEARCH</small><strong>${rows.length}</strong></div>
