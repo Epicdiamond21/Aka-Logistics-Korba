@@ -319,7 +319,7 @@ function renderDOSummary(){
    <summary><span class="dos-status-icon" style="background:${g.soft};color:${g.color}">${g.icon}</span><span class="dos-group-label">${g.title}</span><span class="dos-group-meta">${f(rows.length)} DOs • ${fmt(total(rows,7))} MT balance</span><span class="dos-group-desc">${g.desc}</span></summary>`;
   if(!rows.length){html+=`<div class="dos-empty">No DOs in this category for the selected filters.</div></details>`;return;}
   html+=`<div class="dos-table-wrap"><table class="dos-table"><thead><tr><th>DO / SO Number</th><th>Mine</th><th>Destination</th><th>DO Qty (MT)</th><th>Lifted (MT)</th><th>Balance (MT)</th><th>Validity</th><th>Details</th></tr></thead><tbody>`;
-  rows.forEach(r=>{html+=`<tr><td class="dos-number">${escText(r[0])}</td><td>${escText(r[1])}</td><td>${escText(r[2])}</td><td>${fmt(r[4])}</td><td>${fmt(r[6])}</td><td class="dos-balance">${fmt(r[7])}</td><td>${dlab(r[5])}</td><td>—</td></tr>`;});
+  rows.forEach(r=>{html+=`<tr><td class="dos-number">${escText(r[0])}</td><td>${escText(r[1])}</td><td>${escText(r[2])}</td><td>${fmt(r[4])}</td><td>${fmt(r[6])}</td><td class="dos-balance">${fmt(r[7])}</td><td>${dlab(r[5])}</td><td><button type="button" class="dos-open" data-trip-do="${escText(r[0])}">View Day Wise Trips</button></td></tr>`;});
   html+=`</tbody><tfoot><tr><td colspan="3">STATUS TOTAL (${f(rows.length)} DOs)</td><td>${fmt(total(rows,4))}</td><td>${fmt(total(rows,6))}</td><td>${fmt(total(rows,7))}</td><td colspan="2"></td></tr></tfoot></table></div></details>`;
  });
  html+=`</section>`;
