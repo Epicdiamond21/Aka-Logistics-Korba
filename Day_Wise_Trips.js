@@ -9,9 +9,8 @@
   let tripsPageOpened = false;
 
   function openTripsPage(){
-    const url=new URL(window.location.href);
-    url.searchParams.set("page","day-wise-trips");
-    window.location.href=url.pathname+url.search+url.hash;
+    selectedDO="";
+    showTrips();
   }
 
   function init() {
@@ -40,16 +39,18 @@
     }
   }
 
+  function closeTripsBox(){
+    document.body.classList.remove("day-trips-page");
+    $("res").innerHTML="";
+    $("res").style.display="";
+    selectedDO="";
+  }
+
   function showTrips(){
     document.body.classList.remove("dos-only","doview");
     document.body.classList.add("day-trips-page");
-    document.querySelectorAll(".bar > *").forEach(el=>{el.style.display="";});
-    $("anim")?.style.setProperty("display","none");
-    $("view")?.style.setProperty("display","none");
-    $("updateBanner")?.style.setProperty("display","none");
-    $("msg")?.style.setProperty("display","none");
     $("res").style.display="block";
-    selectedDO=new URLSearchParams(window.location.search).get("do") || "";
+    selectedDO="";
     if(selectedDO) renderSelectedPage(); else render();
     window.scrollTo(0,0);
   }
@@ -73,7 +74,7 @@
     });
     const html=`
     <style>
-      body.day-trips-page{margin:0!important;background:#f1f5f9!important;overflow-x:hidden}body.day-trips-page .bar,body.day-trips-page #anim,body.day-trips-page #view,body.day-trips-page #updateBanner,body.day-trips-page #msg{display:none!important}body.day-trips-page #res{display:block!important;width:100%!important;max-width:none!important;margin:0!important;padding:0!important;overflow:visible!important;font-size:14px!important}body.day-trips-page .dtrips{min-height:100vh;box-sizing:border-box;border:0;border-radius:0;box-shadow:none;margin:0 auto;max-width:none;padding:clamp(14px,2vw,28px);background:#f1f5f9;color:#18324d} .dtrips{font-family:Arial,sans-serif;max-width:1450px;margin:18px auto;padding:clamp(12px,2vw,24px);background:#f7fafc;border:1px solid #dce6ef;border-radius:16px;color:#18324d;box-shadow:0 8px 26px #18324d12}
+      body.day-trips-page{overflow:hidden!important}body.day-trips-page #res{display:block!important;position:fixed!important;inset:0!important;z-index:99999!important;width:100%!important;max-width:none!important;margin:0!important;padding:24px!important;box-sizing:border-box!important;overflow-y:auto!important;background:#10243b99!important;backdrop-filter:blur(3px);font-size:14px!important}body.day-trips-page .dtrips{min-height:0;box-sizing:border-box;border:1px solid #d5dfeb;border-radius:16px;box-shadow:0 20px 70px #07172b55;margin:2vh auto;max-width:1500px;padding:clamp(14px,2vw,28px);background:#f1f5f9;color:#18324d;max-height:92vh;overflow-y:auto} .dtrips{font-family:Arial,sans-serif;max-width:1450px;margin:18px auto;padding:clamp(12px,2vw,24px);background:#f7fafc;border:1px solid #dce6ef;border-radius:16px;color:#18324d;box-shadow:0 8px 26px #18324d12}
       .dt-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
       .dt-head{position:sticky;top:0;z-index:5;background:#f1f5f9;padding:8px 0 14px;border-bottom:1px solid #dce6ef}.dt-head h2{margin:0;color:#12385e;font-size:28px}.dt-head p{margin:6px 0 0;color:#64748b;font-size:13px}
       .dt-back{background:#475569!important}
@@ -110,7 +111,7 @@
       <div id="dtSelectedDetail"></div>
     </section>`;
     $("res").innerHTML=html;
-    $("dtBack").onclick=()=>{const url=new URL(window.location.href);url.searchParams.delete("do");url.searchParams.delete("page");window.location.href=url.pathname+url.search+url.hash;};
+    $("dtBack").onclick=closeTripsBox;
     ["dtSearch","dtDay","dtMonth","dtYear","dtMine"].forEach(id=>$(id).addEventListener(id==="dtSearch"?"input":"change",render));
     $("dtClear").onclick=()=>{selectedDO="";render();};
     if(selectedDO) renderSelected();
@@ -120,7 +121,7 @@
     const o=D.O.find(x=>String(x[0])===String(selectedDO));
     if(!o){
       $("res").innerHTML='<section class="dtrips"><div class="dt-head"><h2>DO Details Not Found</h2><button class="dt-back" id="dtBack">← Back to Day Wise Trips</button></div><p class="dt-empty">Selected DO is not present in the loaded report.</p></section>';
-      $("dtBack").onclick=()=>{const u=new URL(location.href);u.searchParams.delete("do");location.href=u.pathname+u.search+u.hash;}; return;
+      $("dtBack").onclick=()=>{selectedDO="";render();}; return;
     }
     const entries=(D.L||[]).filter(l=>String(l[1])===String(selectedDO)).sort((x,y)=>x[0]-y[0]);
     let running=0;
@@ -155,7 +156,7 @@
       ev.stopPropagation();
       ev.stopImmediatePropagation();
       selectedDO=btn.getAttribute("data-trip-do") || "";
-      const u=new URL(window.location.href);u.searchParams.set("do",selectedDO);window.location.href=u.pathname+u.search+u.hash;
+      renderSelectedPage();
     });
   }
 
