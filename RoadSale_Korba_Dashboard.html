@@ -255,7 +255,19 @@ body .bar .do-search>label,body .bar>div>label{font-size:9.5px!important}
  const observer=new MutationObserver(()=>arrange());
  arrange();
 })();
-</script></body></html>
+</script><style id="aka-toolbar-roomy">
+/* Roomier top toolbar with balanced two-row spacing */
+body .bar{min-height:112px!important;box-sizing:border-box!important;padding:13px 20px!important;gap:10px!important;background:#f8fafc!important}
+body .aka-search-row{min-height:38px!important;gap:9px!important;padding:0 0 9px!important;align-items:center!important}
+body .aka-action-row{min-height:38px!important;gap:10px!important;align-items:center!important;padding-top:1px!important}
+body .aka-action-left,body .aka-action-right{gap:8px!important;align-items:center!important}
+body .bar button,body .bar .up,body .bar .home-link,body .bar .back-link{height:34px!important;min-height:34px!important;padding:0 12px!important;border-radius:7px!important;font-size:11px!important}
+body .bar .do-search,body .bar>div:not(.do-search):not(.nav-btns):not(.aka-search-row):not(.aka-action-row):not(.aka-action-left):not(.aka-action-right){height:34px!important;min-height:34px!important;padding:3px 8px!important;gap:7px!important}
+body .bar .do-search-row input,body .bar #q,body .bar select{height:27px!important;min-height:27px!important;font-size:11px!important}
+body .bar .do-search-row input,body .bar #q{width:165px!important}
+body .bar .do-search>label,body .bar>div>label{font-size:10px!important}
+@media(max-width:760px){body .bar{min-height:0!important;padding:10px!important;gap:8px!important}body .aka-search-row{min-height:0!important;gap:6px!important;padding-bottom:7px!important}body .aka-action-row{min-height:0!important;gap:7px!important}body .aka-action-left,body .aka-action-right{gap:6px!important}body .bar button,body .bar .up,body .bar .home-link,body .bar .back-link{height:32px!important;min-height:32px!important;padding:0 9px!important;font-size:10px!important}body .bar .do-search-row input,body .bar #q{width:125px!important}}
+</style></body></html>
 <style>
 /* Final aligned truck-and-loader animation */
 #anim svg{min-height:190px}
